@@ -117,6 +117,9 @@ textarea{min-height:80px;resize:vertical}
 .pickrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--bg)}.pickrow input[type=number]{min-height:38px;padding:6px 8px}
 .toggles .switch{margin-top:8px;font-weight:500}
 .install{border:2px solid var(--acc)}
+.mlist{list-style:none;margin:8px 0 0;padding:0}.mrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:17px}
+.mstats{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft);margin-top:2px}.mstats .good{color:var(--ok);font-weight:600}
 .dhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}.dhead select{width:auto;max-width:55%}
 .dstats{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--soft);font-weight:600}.dstats .good{color:var(--ok)}
 .rank{font-family:"Barlow Condensed";font-weight:700;font-size:18px;color:var(--ink)}
@@ -338,6 +341,14 @@ function makeDemo(kind){
         case 'rate_session': { const x = sessions.find(q => q.id === a.p_id); if (!x || x.t > Date.now()) throw new Error('Bewerten geht erst ab Trainingsbeginn.');
           x.ratings[me] = [a.p_stars, a.p_comment || null]; return null; }
         case 'team_preview': return null;
+        case 'team_overview': { const th = team.threshold, reached = p => p.votes.length >= th || p.status === 'adopted';
+          const ms = members.map(x => { const ps = posts.filter(p => p.by === x.id && (!p.anonymous || coach || x.id === me));
+            const up = ps.reduce((a, p) => a + p.votes.length, 0), ad = ps.filter(p => p.status === 'adopted').length;
+            return {name:x.name, role:x.role, me:x.id === me, videos:ps.length, upvotes_received:up, reached:ps.filter(reached).length, adopted:ad,
+              upvotes_given:posts.filter(p => p.votes.includes(x.id)).length, done:logs.filter(l => l.by === x.id).length, score:up + 3 * ad + ps.length}; })
+            .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+          return {threshold:th, members:ms, totals:{members:members.length, videos:posts.length, upvotes:posts.reduce((a, p) => a + p.votes.length, 0),
+            reached:posts.filter(reached).length, adopted:posts.filter(p => p.status === 'adopted').length, done:logs.length}}; }
         case 'discover_sports': return [{sport:team.sport, teams:4}, {sport:'Fußball', teams:12}, {sport:'Handball', teams:3}];
         case 'set_share_discover': if (!coach) throw new Error(ERR.coach_only); team.share_discover = a.p_on; return null;
         case 'discover': { const sp = a.p_sport || team.sport;
@@ -507,6 +518,7 @@ async function load(){
     }
     if (S.tab === 'training' && S.me.team.mode === 'team') S.sessions = await api.call('list_sessions', {p_token:token()});
     if (S.tab === 'team' && S.me.team.mode === 'team' && !demo) S.prefs = await api.call('get_notify_prefs', {p_token:token()}).catch(() => null);
+    if (S.tab === 'team' && S.me.team.mode === 'team') S.overview = await api.call('team_overview', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team' && S.me.role === 'coach') S.members = await api.call('list_members', {p_token:token()}).catch(() => null);
     if (!load.told) { load.told = true; nativeLoggedIn(); }
     render();
@@ -645,7 +657,7 @@ function sessionsBlock(coach){
   const upcoming = ss.filter(s => end(s) >= now).sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at));
   const past = ss.filter(s => end(s) < now);
   const head = `<div class="row" style="justify-content:space-between;margin:14px 2px 10px"><h2 style="font-size:26px">Trainingsplan</h2>
-    ${coach ? '<button class="btn" id="newSess">+ Neue Einheit</button>' : ''}</div>`;
+    ${coach ? '<div class="row"><button class="btn alt" id="randSess" title="Zufällige Einheit aus beliebten Videos">🎲 Zufall</button><button class="btn" id="newSess">+ Neue Einheit</button></div>' : ''}</div>`;
   if (!ss.length) return head + `<p class="hint" style="margin-top:0">${coach ? 'Stell aus den aufgenommenen Videos eine Einheit zusammen und veröffentliche sie. Die Mannschaft sieht dann, was als Nächstes kommt.' : 'Noch kein Training geplant. Sobald der Coach eine Einheit veröffentlicht, steht sie hier.'}</p>`;
   return head + upcoming.map((s, i) => sessCard(s, coach, i === 0 ? 'Nächstes Training' : '')).join('')
     + (past.length ? `<h3 style="font-size:20px;margin:18px 2px 10px">Vergangene Einheiten</h3>` + past.map(s => sessCard(s, coach, '')).join('') : '');
@@ -672,6 +684,7 @@ function sessCard(s, coach, label){
 function bindSessions(){
   const run = async (fn, args, msg) => { try { await api.call(fn, {p_token:token(), ...args}); if (msg) toast(msg); await load(); } catch (e) { toast(e.message); } };
   const n = $('#newSess'); if (n) n.onclick = () => openSessionEditor(null);
+  const r = $('#randSess'); if (r) r.onclick = () => openRandom();
   document.querySelectorAll('[data-edsess]').forEach(b => b.onclick = () => openSessionEditor(S.sessions.find(s => s.id === b.dataset.edsess)));
   document.querySelectorAll('[data-pub]').forEach(b => b.onclick = () => confirmSheet('Einheit veröffentlichen?', 'Die ganze Mannschaft sieht sie dann im Trainingsplan.', 'Veröffentlichen',
     () => run('publish_session', {p_id:b.dataset.pub}, 'Veröffentlicht')));
@@ -680,11 +693,49 @@ function bindSessions(){
   document.querySelectorAll('[data-rates]').forEach(b => b.onclick = () => openRateSession(S.sessions.find(s => s.id === b.dataset.rates)));
 }
 const toLocalInput = d => new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+// ---------- random training: pick videos with enough upvotes, ordered by the team's category order ----------
+function randomPick(minUp, count, onlyAdopted){
+  const cats = S.me.team.categories || [];
+  const cand = S.posts.filter(p => p.status !== 'rejected' && (onlyAdopted ? p.status === 'adopted' : (p.upvotes >= minUp || p.status === 'adopted')));
+  const shuffled = cand.map(p => [Math.random(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const pick = [], seen = new Set();
+  for (const p of shuffled) if (pick.length < count && !seen.has(p.category || '')) { seen.add(p.category || ''); pick.push(p); }  // variety first
+  for (const p of shuffled) if (pick.length < count && !pick.includes(p)) pick.push(p);
+  const rank = p => { const i = cats.findIndex(c => c.toLowerCase() === (p.category || '').toLowerCase()); return i < 0 ? cats.length / 2 : i; };
+  return {pick:pick.sort((a, b) => rank(a) - rank(b)), total:cand.length};
+}
+function openRandom(){
+  const R = S.rand || (S.rand = {minUp:Math.max(1, Math.min(3, S.me.team.threshold)), count:5, dur:90, adopted:false});
+  const avail = () => randomPick(R.minUp, 999, R.adopted).total;
+  sheet(`<h2>🎲 Zufallstraining</h2><p class="small">Die App stellt eine Einheit aus beliebten Videos zusammen, sortiert nach euren Kategorien (Aufwärmen zuerst). Du kannst danach alles ändern.</p>
+    <div class="row" style="align-items:flex-end">
+      <div style="flex:1;min-width:120px"><label for="rd_u">Mindestens Upvotes</label><input id="rd_u" type="number" min="0" max="100" value="${R.minUp}"></div>
+      <div style="flex:1;min-width:120px"><label for="rd_n">Anzahl Übungen</label><input id="rd_n" type="number" min="1" max="15" value="${R.count}"></div>
+      <div style="flex:1;min-width:120px"><label for="rd_d">Dauer (Min.)</label><input id="rd_d" type="number" min="10" max="600" value="${R.dur}"></div></div>
+    <label class="switch"><input type="checkbox" id="rd_a" ${R.adopted ? 'checked' : ''}> Nur Videos, die schon „Ins Training“ genommen wurden</label>
+    <p class="small" id="rd_info"></p>
+    <div class="row" style="margin-top:14px"><button class="btn acc" id="rd_go">Würfeln</button><button class="btn alt" data-close>Abbrechen</button></div>`);
+  const read = () => { R.minUp = Math.max(0, parseInt($('#rd_u').value, 10) || 0); R.count = Math.min(15, Math.max(1, parseInt($('#rd_n').value, 10) || 5));
+    R.dur = Math.max(10, parseInt($('#rd_d').value, 10) || 90); R.adopted = $('#rd_a').checked;
+    const n = avail(); $('#rd_info').textContent = n ? `${n} passende ${n === 1 ? 'Video' : 'Videos'} im Pool.` : 'Kein Video passt. Weniger Upvotes verlangen?'; return n; };
+  ['#rd_u', '#rd_n', '#rd_d', '#rd_a'].forEach(id => $(id).oninput = $(id).onchange = read); read();
+  $('#rd_go').onclick = () => { if (!read()) return toast('Kein Video passt zu den Vorgaben.'); rollRandom(); };
+}
+function rollRandom(){
+  const R = S.rand, {pick} = randomPick(R.minUp, R.count, R.adopted);
+  const per = Math.max(5, Math.round(R.dur / pick.length / 5) * 5);
+  const d = new Date(); d.setDate(d.getDate() + 1); d.setHours(18, 0, 0, 0);
+  openSessionEditor({id:null, rand:true, title:'Zufallstraining', starts_at:d.toISOString(), duration_min:R.dur, place:'', note:'', status:'draft',
+    items:pick.map(p => ({post_id:p.id, minutes:per}))});
+}
 function openSessionEditor(s){
-  const pool = S.posts.filter(p => p.status === 'adopted' || (s && s.items.some(i => i.post_id === p.id)));
+  const inS = p => s && s.items.some(i => i.post_id === p.id);
+  const pool = S.posts.filter(p => p.status === 'adopted' || inS(p));
+  if (s && s.rand) pool.sort((a, b) => (inS(b) - inS(a)) || (s.items.findIndex(i => i.post_id === a.id) - s.items.findIndex(i => i.post_id === b.id)));
   const chosen = new Map((s ? s.items : []).map(i => [i.post_id, i]));
   const def = new Date(); def.setDate(def.getDate() + 1); def.setHours(18, 0, 0, 0);
-  sheet(`<h2>${s ? 'Einheit bearbeiten' : 'Neue Einheit'}</h2>
+  sheet(`<h2>${s && s.rand ? '🎲 Zufallstraining' : s ? 'Einheit bearbeiten' : 'Neue Einheit'}</h2>
+    ${s && s.rand ? `<div class="row" style="justify-content:space-between"><p class="small" style="margin:0">${s.items.length < S.rand.count ? `Nur ${s.items.length} von ${S.rand.count} Videos gefunden` : `${s.items.length} Videos`} mit mindestens ${S.rand.minUp} Upvotes. Passt was nicht? Haken weg oder neu würfeln.</p><button class="btn alt" type="button" id="reroll">🎲 Neu würfeln</button></div>` : ''}
     <form id="sessForm">
       <label for="se_t">Titel</label><input id="se_t" type="text" maxlength="80" required value="${esc(s ? s.title : 'Training')}">
       <div class="row" style="align-items:flex-end">
@@ -702,6 +753,7 @@ function openSessionEditor(s){
         <button class="btn alt" type="button" data-close>Abbrechen</button></div>
     </form>`);
   let pub = false;
+  const rr = $('#reroll'); if (rr) rr.onclick = () => rollRandom();
   document.querySelectorAll('#sessForm [type=submit]').forEach(b => b.onclick = () => { pub = !!b.dataset.andpub; });
   $('#sessForm').onsubmit = async e => { e.preventDefault();
     const items = [...document.querySelectorAll('[data-sp]')].filter(c => c.checked).map(c => ({post_id:c.dataset.sp, minutes:(document.querySelector(`[data-spm="${c.dataset.sp}"]`) || {}).value || null}));
@@ -859,13 +911,28 @@ function teamView(coach){
           <li>Fertig. Zum Weitergeben: Kurzbefehl teilen → <b>iCloud-Link kopieren</b>. Vorher beim Feld p_key „Beim Import fragen“ einstellen, dann fragt der Kurzbefehl jeden nach seinem eigenen Schlüssel.</li></ol></details></section>`;
   const membersBox = coach && !solo ? `<section class="card"><h2 style="font-size:26px">Mitglieder${S.members ? ` (${S.members.length})` : ''}</h2>
       ${S.members ? membersList() : '<p class="small">Wird geladen …</p>'}</section>` : '';
-  return `${invite}${membersBox}${access}${notifyBox()}${coachBox}${IS_ANDROID || IN_APP ? '' : shortcut}
+  return `${solo ? '' : teamOverview()}${invite}${membersBox}${access}${notifyBox()}${coachBox}${IS_ANDROID || IN_APP ? '' : shortcut}
     <section class="card"><h2 style="font-size:26px">So speicherst du ein Video</h2>
       <p><b>Android:</b> App installieren (Chrome-Menü ⋮ → „App installieren“). Danach in TikTok oder Instagram auf <i>Teilen</i> tippen und <b>Hear Me Coach</b> wählen.</p>
       <p><b>iPhone:</b> Kurzbefehl „Hear Me Coach“ nutzen (siehe oben) oder im Video <i>Teilen → Link kopieren</i> und hier „${solo ? '+ Video speichern' : '+ Link teilen'}“ antippen. Dort auf „Einfügen“ tippen.</p>
       ${solo ? '' : '<p class="small">Anonym geteilte Links zeigen Mitspielern keinen Namen. Der Coach sieht immer, wer etwas geteilt hat.</p>'}</section>
     <section class="card"><button class="btn alt" id="leave">${solo ? 'Sammlung löschen' : 'Mannschaft verlassen'}</button>
       <p class="small">${solo ? 'Löscht dein Profil, deine Videos und deine Statistik.' : 'Löscht dein Profil und deine geteilten Links.'}</p></section>`;
+}
+function teamOverview(){
+  const o = S.overview; if (!o) return '';
+  const t = o.totals, pl = (n, a, b) => `${n} ${n === 1 ? a : b}`;
+  const top = o.members.find(m => m.score > 0);
+  return `<section class="card"><h2 style="font-size:26px">Mannschaft (${t.members})</h2>
+    <div class="kpis"><div><b>${t.videos}</b><span>Videos geteilt</span></div><div><b>${t.upvotes}</b><span>Upvotes</span></div>
+      <div><b>${t.reached}</b><span>mit ${o.threshold}+ Upvotes</span></div><div><b>${t.adopted}</b><span>im Training</span></div></div>
+    <ul class="mlist">${o.members.map((m, i) => `<li class="mrow">
+      <span class="avatar" aria-hidden="true">${esc((m.name.trim()[0] || '?').toUpperCase())}</span>
+      <div style="flex:1;min-width:0"><b>${esc(m.name)}</b>${m.role === 'coach' ? ' <span class="chip s-relevant">Coach</span>' : ''}${m.me ? ' <span class="small">(du)</span>' : ''}${top === m ? ' <span class="chip s-adopted">Top-Scout</span>' : ''}
+        <div class="mstats">${m.videos ? `<span>${pl(m.videos, 'Video', 'Videos')}</span><span>▲ ${m.upvotes_received} erhalten</span>` : '<span>noch kein Video</span>'}
+          ${m.reached ? `<span>${m.reached}× genug Upvotes</span>` : ''}${m.adopted ? `<span class="good">${m.adopted}× im Training</span>` : ''}
+          ${m.upvotes_given ? `<span>${pl(m.upvotes_given, 'Upvote', 'Upvotes')} vergeben</span>` : ''}${m.done ? `<span>✓ ${m.done}× gemacht</span>` : ''}</div></div></li>`).join('')}</ul>
+    <p class="small">Anonym geteilte Videos zählen hier nicht beim Namen mit${S.me.role === 'coach' ? ' (außer für dich als Coach)' : ''}.</p></section>`;
 }
 const NOTIFY = [['new_post','Neues Video im Pool'], ['upvotes','Upvotes für meine Videos (gebündelt)'], ['coach_queue','Videos mit genug Upvotes (für Coaches)'],
   ['adopted','Mein Video kommt ins Training'], ['new_session','Neuer Trainingsplan'], ['rate_reminder','Nach dem Training: zur Bewertung erinnern'],

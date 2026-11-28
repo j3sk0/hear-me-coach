@@ -41,6 +41,11 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 - Neues Video, Upvotes (gebündelt über 10 Minuten), Videos mit genug Upvotes (Coach, gebündelt), Video ins Training aufgenommen, neuer Trainingsplan, Erinnerung zur Bewertung nach dem Training, Ergebnis 24 Stunden später
 - Jede Art einzeln abschaltbar, Nachtruhe 22–7 Uhr
 
+### Mannschaft und Zufallstraining
+- Unter „Team“ sehen alle, wer in der Mannschaft ist: geteilte Videos, erhaltene Upvotes, wie oft die Schwelle erreicht wurde, wie oft im Training, vergebene Upvotes, gemachte Übungen. Kennzahlen fürs ganze Team und ein „Top-Scout“.
+- Anonym geteilte Videos zählen für Mitspieler nicht beim Namen mit (der Coach sieht sie wie bisher).
+- 🎲 Zufallstraining (Coach, Tab Training): Mindest-Upvotes, Anzahl Übungen und Dauer wählen, optional nur bereits aufgenommene Videos. Die App mischt möglichst verschiedene Kategorien, sortiert nach der Kategorie-Reihenfolge des Teams, verteilt die Minuten und öffnet die Einheit zum Anpassen, neu Würfeln oder Veröffentlichen.
+
 ### Entdecken (mannschaftsübergreifend)
 - Pro Sportart: welche Videos über alle Mannschaften gerade die meisten Upvotes haben und welche wirklich ins Training übernommen werden. Sortierung Beliebt / Im Training / Neu, Zeitraum 7 Tage / 30 Tage / immer.
 - Gleiche Videos aus verschiedenen Mannschaften werden zusammengefasst (normalisierter Link).
@@ -57,7 +62,7 @@ mobile/                   Native App (Expo SDK 58): WebView auf die Web-App + Te
   app.json / app.config.js  App-Konfiguration, Teilen-Erweiterung, Icons
   plugins/                eigener Config-Plugin (Name der iOS-Teilen-Erweiterung)
   eas.json                Build-Profile (preview = APK, production = Stores)
-supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0012
+supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0013
 .github/workflows/        „App bauen“ (Expo-Cloud) und „Datenbank wach halten“ (alle 3 Tage)
 SPEC.md                   Lastenheft
 ANLEITUNG-APP.md          Konten anlegen, App bauen, verteilen
@@ -82,6 +87,7 @@ Die native App lädt die Web-App. Änderungen an der Web-App sind deshalb sofort
 | Coach | `list_members`, `merge_members`, `remove_member`, `review_post`, `rate_post`, `set_threshold`, `set_team`, `set_team_style`, `add_category`, `delete_category` |
 | Training | `list_sessions`, `save_session`, `publish_session`, `delete_session`, `rate_session`, `log_workout`, `undo_workout`, `list_my_log` |
 | Teilen per Schlüssel | `new_share_key`, `share_link` |
+| Mannschaft | `team_overview` |
 | Entdecken | `discover`, `discover_sports`, `set_share_discover` |
 | Benachrichtigungen | `register_push`, `unregister_push`, `get_notify_prefs`, `set_notify_prefs` |
 
