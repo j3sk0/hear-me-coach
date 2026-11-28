@@ -2,6 +2,13 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.11.0 (28.11.2026): Aufgeräumt, mit Vorschaubildern und Video-Player
+
+- Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.
+- Der Reiter „Team“ zeigt oben nur das Wichtigste. Einstellungen, Benachrichtigungen, Backup und Hilfe liegen unter „Mehr“.
+- Jedes Video hat jetzt ein Vorschaubild. Die Bilder liegen auf unserem Server in Frankfurt, TikTok und Co. erfahren beim Öffnen des Pools nichts von dir.
+- Videos laufen direkt in der App, auch ohne TikTok- oder Instagram-Konto. Tippe auf das Vorschaubild und upvote gleich im Player.
+
 ## 1.10.0 (28.11.2026): App weiterempfehlen
 
 - Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft.

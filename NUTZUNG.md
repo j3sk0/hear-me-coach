@@ -48,7 +48,7 @@ Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorhe
 
 Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.
 
-Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. **Entdecken** zeigt, was andere Mannschaften trainieren.
+Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften trainieren, und **📊 Statistik** zu euren Trainingstagen.
 
 ### 8. Zugangscode und Backup
 
@@ -80,7 +80,7 @@ Damit meldest du dich auf einem neuen Handy oder in der App wieder an. Ohne Code
 
 Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.
 
-Unter **Meine** siehst du, was aus deinen Videos geworden ist.
+Im Pool unter **Meine** siehst du, was aus deinen Videos geworden ist.
 
 ### 5. Training und Bewertung
 
@@ -90,7 +90,7 @@ Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**.
 
 ### 6. Mannschaft und Entdecken
 
-Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. **Entdecken** zeigt, was andere Mannschaften derselben Sportart gerade beliebt finden.
+Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften derselben Sportart gerade beliebt finden.
 
 ### 7. Benachrichtigungen
 
@@ -124,4 +124,4 @@ Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statis
 
 ### 6. Entdecken und Backup
 
-**Entdecken** zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Sichern** lädst du deine Daten als Datei herunter.
+**🌍 Entdecken** (oben in den Einstellungen) zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Mehr → Backup** lädst du deine Daten als Datei herunter.

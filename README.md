@@ -83,7 +83,7 @@ Ein Administrator kann in **jeden Verein** hineinsehen und dort mit Coach-Rechte
 
 ## Recht und Datenschutz
 
-Eingebaut sind: Altersabfrage und Zustimmung beim ersten Start (ab 16, oder unter 16 mit Zustimmung der Eltern), Nachweis der Zustimmung in der Datenbank (`member.consent_at`, `consent_version`, `age_class`, kein Geburtsdatum), Datenschutzerklärung (`docs/datenschutz.html`), Impressum (`docs/impressum.html`), keine Google-Schriften, und Vorschaubilder/Titel von TikTok, YouTube & Co. nur auf Wunsch (sonst keine Verbindung zu diesen Anbietern).
+Eingebaut sind: Altersabfrage und Zustimmung beim ersten Start (ab 16, oder unter 16 mit Zustimmung der Eltern), Nachweis der Zustimmung in der Datenbank (`member.consent_at`, `consent_version`, `age_class`, kein Geburtsdatum), Datenschutzerklärung (`docs/datenschutz.html`), Impressum (`docs/impressum.html`), keine Google-Schriften, Vorschaubilder kommen vom eigenen Server (Edge Function `media`, Speicher in Frankfurt), der Video-Player lädt TikTok/Instagram/YouTube erst nach Antippen.
 
 **Du musst noch selbst tun:**
 1. In `docs/impressum.html` und `docs/datenschutz.html` die **gelb markierten Stellen** ausfüllen (Name, Anschrift, E-Mail, Aufsichtsbehörde deines Bundeslandes) und den Vorlagen-Hinweis löschen.
@@ -102,7 +102,7 @@ mobile/                   Native App (Expo SDK 58): WebView auf die Web-App + Te
   app.json / app.config.js  App-Konfiguration, Teilen-Erweiterung, Icons
   plugins/                eigener Config-Plugin (Name der iOS-Teilen-Erweiterung)
   eas.json                Build-Profile (preview = APK, production = Stores)
-supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0017
+supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0018
 .github/workflows/        „App bauen“ (Expo-Cloud) und „Datenbank wach halten“ (alle 3 Tage)
 SPEC.md                   Lastenheft
 ANLEITUNG-APP.md          Konten anlegen, App bauen, verteilen

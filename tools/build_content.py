@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.10.0"
+VERSION = "1.11.0"
 
 CHANGELOG = [
+ {"v":"1.11.0","date":"28.11.2026","title":"Aufgeräumt, mit Vorschaubildern und Video-Player","items":[
+   "Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.",
+   "Der Reiter „Team“ zeigt oben nur das Wichtigste. Einstellungen, Benachrichtigungen, Backup und Hilfe liegen unter „Mehr“.",
+   "Jedes Video hat jetzt ein Vorschaubild. Die Bilder liegen auf unserem Server in Frankfurt, TikTok und Co. erfahren beim Öffnen des Pools nichts von dir.",
+   "Videos laufen direkt in der App, auch ohne TikTok- oder Instagram-Konto. Tippe auf das Vorschaubild und upvote gleich im Player."]},
  {"v":"1.10.0","date":"28.11.2026","title":"App weiterempfehlen","items":["Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft."]},
  {"v":"1.9.0","date":"28.11.2026","title":"Datenschutz und Altersbestätigung","items":[
    "Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.",
@@ -80,7 +85,7 @@ GUIDES = {
     "Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorher bleibt es ein Entwurf nur für dich."],"tab":"training","act":"random","go":"Zufallstraining testen"},
   {"icon":"✅","title":"Nach dem Training","text":[
     "Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.",
-    "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. **Entdecken** zeigt, was andere Mannschaften trainieren."],"tab":"team","go":"Mannschaft ansehen"},
+    "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften trainieren, und **📊 Statistik** zu euren Trainingstagen."],"tab":"team","go":"Mannschaft ansehen"},
   {"icon":"🔐","title":"Zugangscode und Backup","text":[
     "Speichere deinen **persönlichen Zugangscode** (Notizen oder Bildschirmfoto). Ohne ihn kommst du nach einem Gerätewechsel nicht mehr in dein Profil.",
     "Unter **Team → Sichern** lädst du die ganze Mannschaft als Backup herunter. Das lohnt sich zum Beispiel einmal im Monat."],"tab":"team","act":"backup","go":"Zum Backup"}]},
@@ -96,12 +101,12 @@ GUIDES = {
     "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, hier auf **+ Link teilen** tippen. Kategorie wählen, absenden. Auf Wunsch anonym, nur der Coach sieht dann deinen Namen."],"tab":"pool","act":"share","go":"Link teilen"},
   {"icon":"▲","title":"Upvoten","text":[
     "Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.",
-    "Unter **Meine** siehst du, was aus deinen Videos geworden ist."],"tab":"pool","go":"Pool öffnen"},
+    "Im Pool unter **Meine** siehst du, was aus deinen Videos geworden ist."],"tab":"pool","go":"Pool öffnen"},
   {"icon":"📋","title":"Training und Bewertung","text":[
     "Im Reiter **Training** steht der nächste Plan des Coaches mit den Übungen. Nach dem Training kannst du es bewerten, der Coach sieht dein Feedback ohne Namen.",
     "Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**."],"tab":"training","go":"Training öffnen"},
   {"icon":"👥","title":"Mannschaft und Entdecken","text":[
-    "Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. **Entdecken** zeigt, was andere Mannschaften derselben Sportart gerade beliebt finden."],"tab":"team","go":"Mannschaft ansehen"},
+    "Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften derselben Sportart gerade beliebt finden."],"tab":"team","go":"Mannschaft ansehen"},
   {"icon":"🔔","title":"Benachrichtigungen","text":[
     "In der App bekommst du Hinweise zu neuen Plänen, Upvotes und der Bewertung nach dem Training. Unter **Team → Benachrichtigungen** stellst du ein, was du willst. Nachts ist Ruhe."],"tab":"team","act":"prefs","go":"Einstellungen öffnen"}]},
  "solo": {"title":"Anleitung für dein Training","steps":[
@@ -118,7 +123,7 @@ GUIDES = {
   {"icon":"✅","title":"Gemacht und Statistik","text":[
     "Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statistik** siehst du Trainingstage, Wochen in Folge und welche Kategorien du bevorzugst."],"tab":"stats","go":"Statistik öffnen"},
   {"icon":"🔍","title":"Entdecken und Backup","text":[
-    "**Entdecken** zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Sichern** lädst du deine Daten als Datei herunter."],"tab":"team","act":"backup","go":"Zum Backup"}]},
+    "**🌍 Entdecken** (oben in den Einstellungen) zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Mehr → Backup** lädst du deine Daten als Datei herunter."],"tab":"team","act":"backup","go":"Zum Backup"}]},
 }
 
 root = pathlib.Path(__file__).resolve().parent.parent

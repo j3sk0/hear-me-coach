@@ -17,13 +17,13 @@ mark{background:#ffe9a8;padding:0 3px;border-radius:3px}.note{background:#fff3cd
 <tr><td>Benachrichtigungs-Einstellungen; bei Aktivierung eine Gerätekennung (Push-Token)</td><td>Hinweise auf neue Videos und Trainings (freiwillig)</td></tr>
 <tr><td>Nachweis deiner Zustimmung: Zeitpunkt, Version dieser Erklärung, Altersangabe („ab 16“ oder „unter 16 mit Zustimmung der Eltern“). Kein Geburtsdatum.</td><td>Nachweispflicht nach Art. 7 Abs. 1 DSGVO</td></tr>
 <tr><td>Technische Daten beim Aufruf: IP-Adresse, Zeitpunkt, Gerätetyp (Serverprotokolle der Hosting-Anbieter)</td><td>Auslieferung der Seite, Sicherheit</td></tr></table>
-<p><b>Im Browser deines Geräts</b> (Local Storage, keine Cookies) liegen: deine Anmelde-Kennung, dein Zugangscode (damit du ihn wiederfindest), Darstellung hell/dunkel, deine Auswahl in diesen Einstellungen. Das ist für den Betrieb der App technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<p><b>Im Browser deines Geräts</b> (Local Storage, keine Cookies) liegen: deine Anmelde-Kennung, dein Zugangscode (damit du ihn wiederfindest), Darstellung hell/dunkel, ob der Player Videos direkt abspielen darf. Das ist für den Betrieb der App technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
 <h2>4. Wer sieht was?</h2>
 <p>Alle Mitglieder deiner Mannschaft sehen deinen Namen, deine geteilten Links, Upvotes und Bewertungen, außer du teilst anonym. Die Coaches sehen zusätzlich Statistiken zu den Mitgliedern. Der Betreiber der App (Administrator) kann zur Wartung und Hilfe alle Mannschaften einsehen. Mannschaften sehen sich untereinander nicht, außer in der Funktion „Entdecken“: Dort erscheinen nur Videolinks mit Zahlen, keine Namen.</p>
 <h2>5. Rechtsgrundlagen</h2>
 <ul><li>Bereitstellung der App und deines Kontos: Art. 6 Abs. 1 lit. b DSGVO (Nutzung der App).</li>
 <li>Sicherheit, Fehlerbehebung, Serverprotokolle: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb).</li>
-<li>Push-Benachrichtigungen, Vorschaubilder von Drittanbietern, Altersbestätigung/Zustimmung: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen.</li></ul>
+<li>Push-Benachrichtigungen, Abspielen von Videos im Player, Altersbestätigung/Zustimmung: Art. 6 Abs. 1 lit. a DSGVO (Einwilligung). Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen.</li></ul>
 <h2>6. Kinder und Jugendliche</h2>
 <p>Die App darf ab <b>16 Jahren</b> allein genutzt werden. Wer jünger ist, darf sie nur nutzen, wenn die Eltern oder Erziehungsberechtigten zugestimmt haben (Art. 8 DSGVO). Das Alter wird beim ersten Start abgefragt. Eine Überprüfung ist technisch nicht möglich, wir verlassen uns auf deine Angabe. Bitte Kinder nur mit Wissen der Eltern und am besten mit Vornamen oder Spitznamen anmelden. Eltern können jederzeit die Löschung der Daten ihres Kindes verlangen (E-Mail an den Verantwortlichen). Vereine und Trainer sollten die Zustimmung der Eltern vor Aufnahme Minderjähriger einholen.</p>
 <h2>7. Empfänger und Dienstleister</h2>
@@ -31,7 +31,8 @@ mark{background:#ffe9a8;padding:0 3px;border-radius:3px}.note{background:#fff3cd
 <tr><td><b>Supabase</b> (Supabase Inc.)</td><td>Datenbank und Schnittstelle. Server in <b>Frankfurt (EU)</b>. Auftragsverarbeitung nach Art. 28 DSGVO. Bei Zugriffen aus den USA gelten Standardvertragsklauseln.</td></tr>
 <tr><td><b>GitHub Pages</b> (GitHub Inc., Microsoft, USA)</td><td>Auslieferung der Webseite. Dabei wird deine IP-Adresse verarbeitet. Datenübermittlung in die USA auf Grundlage des EU-US Data Privacy Framework bzw. Standardvertragsklauseln.</td></tr>
 <tr><td><b>Expo Push Service</b> (650 Industries Inc., USA) und die Push-Dienste von Google bzw. Apple</td><td>Nur wenn du Benachrichtigungen aktivierst: Zustellung der Push-Nachrichten. Übertragen werden Gerätekennung und Nachrichtentext.</td></tr>
-<tr><td><b>TikTok, YouTube/Google, noembed.com</b></td><td>Nur wenn du „Vorschaubilder anzeigen“ aktivierst: Abruf von Titel und Vorschaubild. Dabei erfahren diese Anbieter deine IP-Adresse und den Link. Ohne diese Einwilligung findet keine Verbindung statt.</td></tr>
+<tr><td><b>Vorschaubilder und Titel</b></td><td>Wenn ein Link geteilt wird, ruft <b>unser Server</b> (Supabase, Frankfurt) Titel und Vorschaubild beim jeweiligen Anbieter ab und speichert eine Kopie des Bildes bei Supabase. Dabei wird nur die Adresse des Videos übertragen, keine Daten von dir. Beim Ansehen des Pools wird keine Verbindung zu TikTok, Instagram oder YouTube aufgebaut. Bilder gelöschter Beiträge werden täglich entfernt.</td></tr>
+<tr><td><b>Video-Player (TikTok, Instagram, YouTube)</b></td><td>Nur wenn du im Player auf „Abspielen“ tippst (oder „Künftig direkt abspielen“ gewählt hast), wird das Video vom jeweiligen Anbieter geladen. Dabei erfährt dieser deine IP-Adresse und ggf. Geräteinformationen; es gelten dessen Datenschutzbestimmungen. YouTube wird im erweiterten Datenschutzmodus (youtube-nocookie.com) eingebunden. Rechtsgrundlage: deine Einwilligung durch das Antippen (Art. 6 Abs. 1 lit. a DSGVO).</td></tr>
 <tr><td><b>PayPal</b></td><td>Nur wenn du auf „Spendier mir ein Bier“ klickst. Dann gilt die Datenschutzerklärung von PayPal. Wir erhalten dabei keine Daten aus der App.</td></tr></table>
 <p>Videolinks, die du anklickst, öffnen die Seite des jeweiligen Anbieters (TikTok, Instagram, YouTube usw.). Dort gelten deren Datenschutzbestimmungen.</p>
 <h2>8. Speicherdauer</h2>
@@ -41,7 +42,7 @@ mark{background:#ffe9a8;padding:0 3px;border-radius:3px}.note{background:#fff3cd
 <li><b>Berichtigung:</b> Deinen Namen kannst du im Reiter „Team“ ändern.</li>
 <li><b>Löschung:</b> Im Reiter „Team“ mit „Mannschaft verlassen“. Oder per E-Mail an den Verantwortlichen.</li>
 <li><b>Einschränkung und Widerspruch:</b> per E-Mail an den Verantwortlichen.</li>
-<li><b>Widerruf von Einwilligungen:</b> Benachrichtigungen im Reiter „Team“ ausschalten, Vorschaubilder unter „Hilfe und Version“ abschalten.</li>
+<li><b>Widerruf von Einwilligungen:</b> Benachrichtigungen im Reiter „Team“ unter „Mehr“ ausschalten. „Künftig direkt abspielen“ hebst du auf, indem du die Website-Daten der App im Browser löschst; danach fragt der Player wieder.</li>
 <li><b>Beschwerde</b> bei einer Datenschutz-Aufsichtsbehörde, zum Beispiel der Landesbeauftragten für den Datenschutz <mark>deines Bundeslandes</mark>.</li></ul>
 <h2>10. Sicherheit</h2>
 <p>Die Übertragung ist per HTTPS verschlüsselt. Die Datenbank ist nicht direkt erreichbar. Zugriffe laufen nur über geprüfte Funktionen mit deinem persönlichen Schlüssel. Zugangscodes werden nur als Hash gespeichert. Keine Übertragung ist völlig risikofrei: Gib deinen Zugangscode nicht weiter.</p>

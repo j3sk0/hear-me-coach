@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.10.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.11.0)
 
 ## Links zum Verteilen
 
@@ -15,19 +15,24 @@
 
 ## Was die App kann
 
+**Aufbau (Einfach-Ansicht):** Spieler sehen die Reiter **Pool**, **Training** und **Team**, Coaches zusätzlich **Coach**. Im Pool schaltet man zwischen „Offen zum Upvoten“ und „Meine“. Oben im Reiter Team führen Knöpfe zu **Statistik** und **Entdecken**. Darunter stehen Einladen, Zugangscode und „App weiterempfehlen“, alles andere (Mitglieder verwalten, Einstellungen, Aussehen, Benachrichtigungen, Backup, Hilfe) liegt unter **„Mehr“**. Pro Start erscheint höchstens ein Hinweis.
+
+
 - **Mannschaft:** Spieler teilen Video-Links (TikTok, Instagram, YouTube, …), das Team upvotet, ab der Schwelle landet das Video beim Coach. Der Coach nimmt es ins Training auf, plant Trainings (auch per Zufall), die Spieler bewerten.
 - **Allein trainieren:** eigene Sammlung mit Bewertung und Statistik.
+- **Vorschaubilder:** Jedes geteilte Video bekommt automatisch Titel und Vorschaubild. Der Server holt sie und speichert eine Kopie in Frankfurt, die App lädt nichts von TikTok & Co.
+- **Video-Player in der App:** Tippen aufs Vorschaubild spielt das Video direkt in der App ab, auch **ohne TikTok- oder Instagram-Konto**, und man kann im Player upvoten. Beim ersten Mal fragt der Player kurz nach (Datenschutz). Manche Videos erlauben kein Einbetten, dann hilft „In TikTok öffnen“, das geht im Browser auch ohne Konto.
 - **Entdecken:** beliebte Videos anderer Mannschaften, anonym.
 - **Konto ohne E-Mail:** Name + persönlicher Zugangscode zum Anmelden auf anderen Geräten. Doppelte Mitglieder kann der Coach zusammenführen.
 - **Coach-Werkzeuge:** Farbe und Logo, Kategorien, Upvote-Schwelle, Mitgliederübersicht mit Statistik, Backup (CSV/JSON).
 - **Benachrichtigungen** (Web-Push vorbereitet, voll erst mit der nativen App).
 - **Administrator:** sieht alle Vereine, arbeitet darin mit Coach-Rechten, ändert Rollen.
-- **Datenschutz:** Altersabfrage (ab 16 / unter 16 mit Eltern), Einwilligungsnachweis, Vorschaubilder nur mit Opt-in, keine Google-Schriften, kein Tracking.
+- **Datenschutz:** Altersabfrage (ab 16 / unter 16 mit Eltern), Einwilligungsnachweis, Vorschaubilder vom eigenen Server, Player lädt erst nach Antippen, keine Google-Schriften, kein Tracking.
 - **Hilfe:** Anleitung für Coach und Spieler, „Neu in dieser Version“, Versionsverlauf, App weiterempfehlen, „Spendier mir ein Bier“.
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0017`.
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0018`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
