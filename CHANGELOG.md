@@ -2,6 +2,10 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.8.1 (28.11.2026): Ein Bier für die App
+
+- Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig.
+
 ## 1.8.0 (28.11.2026): Administrator über allen Vereinen
 
 - Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.

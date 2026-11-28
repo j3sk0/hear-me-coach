@@ -5,9 +5,10 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 
 CHANGELOG = [
+ {"v":"1.8.1","date":"28.11.2026","title":"Ein Bier für die App","items":["Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig."]},
  {"v":"1.8.0","date":"28.11.2026","title":"Administrator über allen Vereinen","items":[
    "Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.",
    "Das Passwort legt der Administrator beim ersten Mal selbst an. Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.",
