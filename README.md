@@ -9,6 +9,8 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 | **Native App** | `mobile/` (Expo, iOS und Android) – Einrichtung siehe [ANLEITUNG-APP.md](ANLEITUNG-APP.md) |
 | **Lastenheft** | [SPEC.md](SPEC.md) |
 
+**Info-Seite zum Weitergeben:** https://j3sk0.github.io/hear-me-coach/info.html (QR-Code, Beitreten mit Code, Anmelden, Teilen/WhatsApp, animiertes GIF `docs/hear-me-coach.gif`).
+
 ## Funktionen
 
 **Mannschaft**
