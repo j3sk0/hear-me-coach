@@ -2,6 +2,12 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.12.0 (28.11.2026): Kommentare
+
+- Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.
+- Kommentare kannst du upvoten, die besten stehen oben. Eigene Kommentare kannst du löschen, der Coach jeden.
+- Lässt sich ein TikTok-Video nicht abspielen (gelöscht, privat, gesperrt), sagt der Player das jetzt klar und bietet „In TikTok öffnen“ an.
+
 ## 1.11.0 (28.11.2026): Aufgeräumt, mit Vorschaubildern und Video-Player
 
 - Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.

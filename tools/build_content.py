@@ -5,9 +5,13 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.11.0"
+VERSION = "1.12.0"
 
 CHANGELOG = [
+ {"v":"1.12.0","date":"28.11.2026","title":"Kommentare","items":[
+   "Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.",
+   "Kommentare kannst du upvoten, die besten stehen oben. Eigene Kommentare kannst du löschen, der Coach jeden.",
+   "Lässt sich ein TikTok-Video nicht abspielen (gelöscht, privat, gesperrt), sagt der Player das jetzt klar und bietet „In TikTok öffnen“ an."]},
  {"v":"1.11.0","date":"28.11.2026","title":"Aufgeräumt, mit Vorschaubildern und Video-Player","items":[
    "Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.",
    "Der Reiter „Team“ zeigt oben nur das Wichtigste. Einstellungen, Benachrichtigungen, Backup und Hilfe liegen unter „Mehr“.",

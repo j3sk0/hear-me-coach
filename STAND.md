@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.11.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.12.0)
 
 ## Links zum Verteilen
 
@@ -22,6 +22,7 @@
 - **Allein trainieren:** eigene Sammlung mit Bewertung und Statistik.
 - **Vorschaubilder:** Jedes geteilte Video bekommt automatisch Titel und Vorschaubild. Der Server holt sie und speichert eine Kopie in Frankfurt, die App lädt nichts von TikTok & Co.
 - **Video-Player in der App:** Tippen aufs Vorschaubild spielt das Video direkt in der App ab, auch **ohne TikTok- oder Instagram-Konto**, und man kann im Player upvoten. Beim ersten Mal fragt der Player kurz nach (Datenschutz). Manche Videos erlauben kein Einbetten, dann hilft „In TikTok öffnen“, das geht im Browser auch ohne Konto.
+- **Kommentare:** zu jedem Video (💬 neben dem Upvote oder im Player), mit Upvotes auf Kommentare. Die besten stehen oben. Eigene löschen, der Coach darf jeden löschen.
 - **Entdecken:** beliebte Videos anderer Mannschaften, anonym.
 - **Konto ohne E-Mail:** Name + persönlicher Zugangscode zum Anmelden auf anderen Geräten. Doppelte Mitglieder kann der Coach zusammenführen.
 - **Coach-Werkzeuge:** Farbe und Logo, Kategorien, Upvote-Schwelle, Mitgliederübersicht mit Statistik, Backup (CSV/JSON).
@@ -32,7 +33,7 @@
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0018`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0019`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
