@@ -79,6 +79,18 @@ Ein Administrator kann in **jeden Verein** hineinsehen und dort mit Coach-Rechte
 - **Ausstehend:** `0016_multi_team_push.sql` (mehrere Mannschaften pro Gerät mit Benachrichtigungen) ist noch nicht eingespielt.
 - Fehler suchen: Dashboard → „Logs“ (Postgres, API) und „Advisors“. Die Hinweise „RLS enabled, no policy“ und „SECURITY DEFINER function executable“ sind Absicht: Alle Tabellen sind gesperrt, der Zugriff läuft nur über die Funktionen mit Gerätetoken.
 
+## Recht und Datenschutz
+
+Eingebaut sind: Altersabfrage und Zustimmung beim ersten Start (ab 16, oder unter 16 mit Zustimmung der Eltern), Nachweis der Zustimmung in der Datenbank (`member.consent_at`, `consent_version`, `age_class`, kein Geburtsdatum), Datenschutzerklärung (`docs/datenschutz.html`), Impressum (`docs/impressum.html`), keine Google-Schriften, und Vorschaubilder/Titel von TikTok, YouTube & Co. nur auf Wunsch (sonst keine Verbindung zu diesen Anbietern).
+
+**Du musst noch selbst tun:**
+1. In `docs/impressum.html` und `docs/datenschutz.html` die **gelb markierten Stellen** ausfüllen (Name, Anschrift, E-Mail, Aufsichtsbehörde deines Bundeslandes) und den Vorlagen-Hinweis löschen.
+2. Bei Supabase die Auftragsverarbeitung (DPA) abschließen und prüfen, dass die Region Frankfurt (eu-central-1) bleibt.
+3. Mit dem Verein klären, wie die Zustimmung der Eltern bei unter 16-Jährigen eingeholt wird.
+4. Die Texte bei Unsicherheit von einer Fachperson prüfen lassen. Sie sind eine Vorlage und keine Rechtsberatung.
+
+Wird die Datenschutzerklärung wesentlich geändert, in `app/index.html` `CONSENT_VERSION` erhöhen, dann fragt die App alle erneut.
+
 ## Aufbau
 
 ```
@@ -88,7 +100,7 @@ mobile/                   Native App (Expo SDK 58): WebView auf die Web-App + Te
   app.json / app.config.js  App-Konfiguration, Teilen-Erweiterung, Icons
   plugins/                eigener Config-Plugin (Name der iOS-Teilen-Erweiterung)
   eas.json                Build-Profile (preview = APK, production = Stores)
-supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0016
+supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0017
 .github/workflows/        „App bauen“ (Expo-Cloud) und „Datenbank wach halten“ (alle 3 Tage)
 SPEC.md                   Lastenheft
 ANLEITUNG-APP.md          Konten anlegen, App bauen, verteilen

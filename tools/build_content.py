@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.8.1"
+VERSION = "1.9.0"
 
 CHANGELOG = [
+ {"v":"1.9.0","date":"28.11.2026","title":"Datenschutz und Altersbestätigung","items":[
+   "Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.",
+   "Neu: Datenschutzerklärung und Impressum, verlinkt in der App.",
+   "Vorschaubilder und Titel von TikTok, YouTube & Co. werden nur noch geladen, wenn du das erlaubst. Du kannst das unter „Hilfe und Version“ jederzeit ändern.",
+   "Keine Schriften mehr von Google: Es wird beim Öffnen der App keine Verbindung zu fremden Servern aufgebaut."]},
  {"v":"1.8.1","date":"28.11.2026","title":"Ein Bier für die App","items":["Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig."]},
  {"v":"1.8.0","date":"28.11.2026","title":"Administrator über allen Vereinen","items":[
    "Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.",

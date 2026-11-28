@@ -2,6 +2,13 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.9.0 (28.11.2026): Datenschutz und Altersbestätigung
+
+- Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.
+- Neu: Datenschutzerklärung und Impressum, verlinkt in der App.
+- Vorschaubilder und Titel von TikTok, YouTube & Co. werden nur noch geladen, wenn du das erlaubst. Du kannst das unter „Hilfe und Version“ jederzeit ändern.
+- Keine Schriften mehr von Google: Es wird beim Öffnen der App keine Verbindung zu fremden Servern aufgebaut.
+
 ## 1.8.1 (28.11.2026): Ein Bier für die App
 
 - Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig.
