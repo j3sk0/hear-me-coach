@@ -60,6 +60,14 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 - Ein Tipp übernimmt ein Video in den eigenen Pool bzw. die eigene Sammlung.
 - Mannschaften sind standardmäßig dabei; der Coach kann das unter „Team“ abschalten.
 
+## Wenn etwas mit Supabase nicht klappt
+
+- **Server pausiert:** Auf dem kostenlosen Tarif pausiert Supabase ein Projekt nach etwa 7 Tagen ohne Zugriff. Der Workflow „Datenbank wach halten“ (GitHub → Actions) fragt alle 3 Tage kurz ab. Prüfe dort gelegentlich, ob er grün ist. Ist das Projekt doch pausiert: im Supabase-Dashboard auf „Restore project“ klicken, nach ein paar Minuten läuft alles wieder. Die App zeigt in der Zeit „Keine Verbindung“ und geht nicht in den Demo-Modus.
+- **Keine automatischen Backups** im kostenlosen Tarif. Darum: „Team → Sichern“ in der App nutzen (Coach, z. B. monatlich).
+- **Migration lässt sich nicht über den KI-Zugang einspielen** (Rückfrage läuft ab, weil Änderungen wie `drop` bestätigt werden müssen): Datei aus `supabase/migrations/` öffnen, im Supabase-Dashboard unter „SQL Editor“ einfügen und auf „Run“ klicken. Danach die Datei im Repo als angewendet führen.
+- **Ausstehend:** `0015_multi_team_push.sql` (mehrere Mannschaften pro Gerät mit Benachrichtigungen) ist noch nicht eingespielt.
+- Fehler suchen: Dashboard → „Logs“ (Postgres, API) und „Advisors“. Die Hinweise „RLS enabled, no policy“ und „SECURITY DEFINER function executable“ sind Absicht: Alle Tabellen sind gesperrt, der Zugriff läuft nur über die Funktionen mit Gerätetoken.
+
 ## Aufbau
 
 ```

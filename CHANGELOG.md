@@ -2,6 +2,12 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.7.1 (28.11.2026): Stabilere Verbindung
+
+- Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.
+- Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.
+- Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht.
+
 ## 1.7.0 (28.11.2026): Anleitung, Backup und Neuigkeiten
 
 - Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.

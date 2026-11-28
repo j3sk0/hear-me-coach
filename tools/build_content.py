@@ -5,9 +5,13 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.7.0"
+VERSION = "1.7.1"
 
 CHANGELOG = [
+ {"v":"1.7.1","date":"28.11.2026","title":"Stabilere Verbindung","items":[
+   "Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.",
+   "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.",
+   "Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht."]},
  {"v":"1.7.0","date":"28.11.2026","title":"Anleitung, Backup und Neuigkeiten","items":[
    "Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.",
    "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.",
