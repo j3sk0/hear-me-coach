@@ -41,6 +41,13 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 - Neues Video, Upvotes (gebündelt über 10 Minuten), Videos mit genug Upvotes (Coach, gebündelt), Video ins Training aufgenommen, neuer Trainingsplan, Erinnerung zur Bewertung nach dem Training, Ergebnis 24 Stunden später
 - Jede Art einzeln abschaltbar, Nachtruhe 22–7 Uhr
 
+### Anleitung, Versionsverlauf und Backup
+- **Geführte Anleitung** für Coaches, Mitglieder und Solo-Training: Schritt für Schritt, mit „Zeig mir“-Knopf, der direkt zur richtigen Stelle springt. Startet automatisch nach dem ersten Beitritt, danach jederzeit über das ? oben rechts. Coaches sehen auch die Anleitung für Mitglieder.
+- **Checkliste „Erste Schritte“** oben im ersten Reiter, erkennt Erledigtes selbst (Zugangscode, erstes Video, Upvote, Training aufgenommen) und lässt sich ausblenden.
+- **Neu in dieser Version**: Nach einem Update erscheint einmal eine Übersicht der Neuerungen. Der ganze **Versionsverlauf** steht unter „Team → Hilfe und Version“.
+- **Backup**: Der Coach lädt unter „Team → Sichern“ die ganze Mannschaft als JSON (inkl. Videos, Upvotes, Bewertungen, Trainingspläne) und die Videoliste als CSV für Excel herunter. Jede Person kann ihre eigenen Daten herunterladen. Ohne Zugangscodes und Tokens. In der nativen App wird der Text zum Kopieren angezeigt, weil WebViews keine Dateien speichern; ein echter Datei-Export braucht ein App-Update. Das Zurückspielen eines Backups ist noch nicht gebaut.
+- Texte für Anleitung und Verlauf liegen an einer Stelle: `tools/build_content.py` (aus dem Repo-Hauptordner starten). Das Skript schreibt sie in die App und erzeugt `CHANGELOG.md` und `NUTZUNG.md`. Bei jedem Release Version und Verlauf dort pflegen.
+
 ### Mannschaft und Zufallstraining
 - Unter „Team“ sehen alle, wer in der Mannschaft ist: geteilte Videos, erhaltene Upvotes, wie oft die Schwelle erreicht wurde, wie oft im Training, vergebene Upvotes, gemachte Übungen. Kennzahlen fürs ganze Team und ein „Top-Scout“.
 - Anonym geteilte Videos zählen für Mitspieler nicht beim Namen mit (der Coach sieht sie wie bisher).
@@ -62,7 +69,7 @@ mobile/                   Native App (Expo SDK 58): WebView auf die Web-App + Te
   app.json / app.config.js  App-Konfiguration, Teilen-Erweiterung, Icons
   plugins/                eigener Config-Plugin (Name der iOS-Teilen-Erweiterung)
   eas.json                Build-Profile (preview = APK, production = Stores)
-supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0013
+supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0014
 .github/workflows/        „App bauen“ (Expo-Cloud) und „Datenbank wach halten“ (alle 3 Tage)
 SPEC.md                   Lastenheft
 ANLEITUNG-APP.md          Konten anlegen, App bauen, verteilen
@@ -88,6 +95,7 @@ Die native App lädt die Web-App. Änderungen an der Web-App sind deshalb sofort
 | Training | `list_sessions`, `save_session`, `publish_session`, `delete_session`, `rate_session`, `log_workout`, `undo_workout`, `list_my_log` |
 | Teilen per Schlüssel | `new_share_key`, `share_link` |
 | Mannschaft | `team_overview` |
+| Backup | `export_team` (Coach), `export_me` |
 | Entdecken | `discover`, `discover_sports`, `set_share_discover` |
 | Benachrichtigungen | `register_push`, `unregister_push`, `get_notify_prefs`, `set_notify_prefs` |
 

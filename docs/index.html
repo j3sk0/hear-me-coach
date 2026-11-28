@@ -117,6 +117,16 @@ textarea{min-height:80px;resize:vertical}
 .pickrow input[type=checkbox]{width:22px;height:22px;accent-color:var(--bg)}.pickrow input[type=number]{min-height:38px;padding:6px 8px}
 .toggles .switch{margin-top:8px;font-weight:500}
 .install{border:2px solid var(--acc)}
+.gdots{display:flex;gap:6px;margin:10px 0 4px}.gdots i{flex:1;height:5px;border-radius:3px;background:var(--line)}.gdots i.on{background:var(--acc)}.gdots i.done{background:var(--ok)}
+.gicon{font-size:44px;line-height:1;margin:10px 0 2px}
+.helpmenu{display:grid;gap:8px;margin:6px 0 10px}.helpmenu .btn{width:100%;text-align:left}
+.news{margin:10px 0 14px}.news h3{font-size:18px;margin:0 0 4px}.news ul{margin:0;padding-left:20px}.news li{margin:3px 0}
+.guide .gbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:8px 0 4px}.guide .gbar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.gl{list-style:none;margin:6px 0 10px;padding:0}.gl li{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.gl .tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;color:#fff}
+.gl li.ok .tick{background:var(--ok);border-color:var(--ok)}.gl li.ok{opacity:.65}.gl li.ok b{text-decoration:line-through}
+.sr{position:absolute;left:-9999px}
+button.link{background:none;border:0;padding:6px 4px;font:inherit;font-size:14px;cursor:pointer}
 .mlist{list-style:none;margin:8px 0 0;padding:0}.mrow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
 .avatar{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:700;font-size:17px}
 .mstats{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:14px;color:var(--soft);margin-top:2px}.mstats .good{color:var(--ok);font-weight:600}
@@ -191,6 +201,11 @@ const CFG = {
 };
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// @@CONTENT-START (generiert von tools/build_content.py, nicht von Hand ändern)
+const APP_VERSION = "1.7.0";
+const CHANGELOG = [{"v": "1.7.0", "date": "28.11.2026", "title": "Anleitung, Backup und Neuigkeiten", "items": ["Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.", "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.", "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.", "Versionsverlauf und Hinweis „Neu in dieser Version“."]}, {"v": "1.6.0", "date": "28.11.2026", "title": "Mannschaft und Zufallstraining", "items": ["Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.", "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]}, {"v": "1.5.0", "date": "28.11.2026", "title": "Entdecken", "items": ["Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.", "Coach: Teilnahme lässt sich unter „Team“ abschalten."]}, {"v": "1.4.0", "title": "Einladen und Zugangscode", "items": ["Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.", "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.", "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]}, {"v": "1.3.0", "title": "App und Benachrichtigungen", "items": ["Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.", "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]}, {"v": "1.2.0", "title": "Training und Statistik", "items": ["Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.", "„Gemacht“ pro Übung und persönliche Statistik.", "Anmeldung ohne E-Mail per Zugangscode."]}, {"v": "1.1.0", "title": "Design", "items": ["Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.", "Heller und dunkler Modus, bessere Darstellung am PC."]}, {"v": "1.0.0", "title": "Beta", "items": ["Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.", "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.", "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]}];
+const GUIDES = {"coach": {"title": "Anleitung für Coaches", "steps": [{"icon": "👋", "title": "So läuft es ab", "text": ["Deine Spieler teilen Trainingsvideos in einen gemeinsamen **Pool**. Die Mannschaft **upvotet**, was sie trainieren will. Ab einer Schwelle landet ein Video bei dir. Du nimmst es **ins Training** auf und plant daraus eine Einheit.", "Die nächsten Schritte zeigen dir, wo du was findest. Über das **?** oben rechts kommst du jederzeit zurück."]}, {"icon": "📲", "title": "Mitspieler einladen", "text": ["Im Reiter **Team** findest du ganz oben den QR-Code und den Einladungslink. Wer ihn öffnet, gibt nur noch seinen Namen ein.", "Der **Spieler-Code** ist für die Mannschaft. Den **Co-Trainer-Code** (weiter unten) gibst du nur an andere Trainer. Ohne Code kommt niemand rein."], "tab": "team", "act": "invite", "go": "Einladung zeigen"}, {"icon": "🔗", "title": "Videos teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, dann hier auf **+ Link teilen** tippen. Der Link wird erkannt. Wähle eine Kategorie und sende ihn ab.", "Auf dem PC reicht Einfügen mit Strg+V, egal wo du in der App bist."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Pool und Upvotes", "text": ["Im **Pool** sieht jeder die Videos und kann sie upvoten. Eigene Videos lassen sich nicht upvoten. Wer anonym teilt, bleibt für Mitspieler unsichtbar, du siehst es immer.", "Wie viele Upvotes nötig sind, stellst du unter **Team → Coach-Einstellungen** ein."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "⭐", "title": "Videos prüfen", "text": ["Im Reiter **Coach** liegen die Videos, die die Schwelle erreicht haben, oben. Gib Sterne, schreibe eine Notiz (privat oder für alle) und entscheide: **Ins Training**, **Angeschaut** oder **Ablehnen** mit Grund.", "Die Mannschaft sieht, was aus ihren Videos wurde."], "tab": "coach", "go": "Coach-Reiter öffnen"}, {"icon": "📋", "title": "Training planen", "text": ["Im Reiter **Training** erstellst du mit **+ Neue Einheit** einen Plan: Datum, Ort und Übungen aus den aufgenommenen Videos mit Minuten.", "Keine Zeit? **🎲 Zufall** wählt Videos mit mindestens so vielen Upvotes, wie du vorgibst, und sortiert sie nach euren Kategorien. Du kannst alles ändern.", "Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorher bleibt es ein Entwurf nur für dich."], "tab": "training", "act": "random", "go": "Zufallstraining testen"}, {"icon": "✅", "title": "Nach dem Training", "text": ["Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.", "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. **Entdecken** zeigt, was andere Mannschaften trainieren."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔐", "title": "Zugangscode und Backup", "text": ["Speichere deinen **persönlichen Zugangscode** (Notizen oder Bildschirmfoto). Ohne ihn kommst du nach einem Gerätewechsel nicht mehr in dein Profil.", "Unter **Team → Sichern** lädst du die ganze Mannschaft als Backup herunter. Das lohnt sich zum Beispiel einmal im Monat."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}, "player": {"title": "Anleitung für Mitglieder", "steps": [{"icon": "👋", "title": "Willkommen im Team", "text": ["Hier sammelt die Mannschaft Trainingsvideos aus TikTok, Instagram und YouTube. Ihr stimmt ab, was ihr trainieren wollt. Der Coach wählt aus und plant das Training.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Du hast einen **persönlichen Zugangscode** bekommen. Speichere ihn in den Notizen oder mit einem Bildschirmfoto.", "Damit meldest du dich auf einem neuen Handy oder in der App wieder an. Ohne Code sind deine Videos und Upvotes weg."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Ein Video teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, hier auf **+ Link teilen** tippen. Kategorie wählen, absenden. Auf Wunsch anonym, nur der Coach sieht dann deinen Namen."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Upvoten", "text": ["Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.", "Unter **Meine** siehst du, was aus deinen Videos geworden ist."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "📋", "title": "Training und Bewertung", "text": ["Im Reiter **Training** steht der nächste Plan des Coaches mit den Übungen. Nach dem Training kannst du es bewerten, der Coach sieht dein Feedback ohne Namen.", "Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**."], "tab": "training", "go": "Training öffnen"}, {"icon": "👥", "title": "Mannschaft und Entdecken", "text": ["Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. **Entdecken** zeigt, was andere Mannschaften derselben Sportart gerade beliebt finden."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔔", "title": "Benachrichtigungen", "text": ["In der App bekommst du Hinweise zu neuen Plänen, Upvotes und der Bewertung nach dem Training. Unter **Team → Benachrichtigungen** stellst du ein, was du willst. Nachts ist Ruhe."], "tab": "team", "act": "prefs", "go": "Einstellungen öffnen"}]}, "solo": {"title": "Anleitung für dein Training", "steps": [{"icon": "👋", "title": "Dein Training allein", "text": ["Sammle Übungsvideos aus TikTok, Instagram und YouTube, ordne sie nach Kategorien (zum Beispiel Brust, Beine) und halte fest, was du gemacht hast.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Speichere deinen **persönlichen Zugangscode**. Damit bekommst du deine Sammlung auf jedem Gerät zurück."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Videos speichern", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Link kopieren, hier **+ Video speichern** tippen, Kategorie wählen."], "tab": "all", "act": "share", "go": "Video speichern"}, {"icon": "⭐", "title": "Bewerten und sortieren", "text": ["Gib Sterne direkt auf der Karte, markiere **Favorit / Okay / Nicht meins** und sortiere nach Bewertung, Neu oder Häufigkeit."], "tab": "all", "go": "Sammlung öffnen"}, {"icon": "✅", "title": "Gemacht und Statistik", "text": ["Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statistik** siehst du Trainingstage, Wochen in Folge und welche Kategorien du bevorzugst."], "tab": "stats", "go": "Statistik öffnen"}, {"icon": "🔍", "title": "Entdecken und Backup", "text": ["**Entdecken** zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Sichern** lädst du deine Daten als Datei herunter."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}};
+// @@CONTENT-END
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem('hmc_'+k)); } catch { return null; } },
   set(k,v){ try { localStorage.setItem('hmc_'+k, JSON.stringify(v)); } catch {} },
@@ -341,6 +356,18 @@ function makeDemo(kind){
         case 'rate_session': { const x = sessions.find(q => q.id === a.p_id); if (!x || x.t > Date.now()) throw new Error('Bewerten geht erst ab Trainingsbeginn.');
           x.ratings[me] = [a.p_stars, a.p_comment || null]; return null; }
         case 'team_preview': return null;
+        case 'export_team': { if (!coach) throw new Error(ERR.coach_only);
+          return {format:'hear-me-coach-backup', version:1, exported_at:new Date().toISOString(),
+            team:{name:team.name, sport:team.sport, mode:team.mode || 'team', threshold:team.threshold, categories:[...team.categories]},
+            members:members.map(x => ({name:x.name, role:x.role, joined:new Date(now - 3*d).toISOString()})),
+            posts:posts.map(p => ({url:p.url, platform:p.platform, title:p.title, category:p.category || null, status:p.status, submitter:name(p.by), anonymous:!!p.anonymous,
+              comment:p.comment || null, created_at:new Date(p.t).toISOString(), upvotes:p.votes.length, voters:p.votes.map(name), done_count:logs.filter(l => l.post_id === p.id).length, review:p.review || null})),
+            sessions:sessions.map(x => ({title:x.title, starts_at:new Date(x.t).toISOString(), duration_min:x.duration_min, place:x.place, note:x.note, status:x.status,
+              items:x.items.map(i => { const p = posts.find(q => q.id === i.post_id) || {}; return {url:p.url, title:p.title, minutes:i.minutes, note:i.note}; })}))}; }
+        case 'export_me': return {format:'hear-me-coach-personal', version:1, exported_at:new Date().toISOString(), name:m.name, role:m.role, team:team.name, sport:team.sport,
+            my_posts:posts.filter(p => p.by === me).map(p => ({url:p.url, title:p.title, category:p.category || null, status:p.status, created_at:new Date(p.t).toISOString(), upvotes:p.votes.length})),
+            my_upvotes:posts.filter(p => p.votes.includes(me)).map(p => ({url:p.url, title:p.title})),
+            my_log:logs.filter(l => l.by === me).map(l => { const p = posts.find(q => q.id === l.post_id) || {}; return {url:p.url, title:p.title, category:p.category || null, done_at:new Date(l.t).toISOString(), note:null}; })};
         case 'team_overview': { const th = team.threshold, reached = p => p.votes.length >= th || p.status === 'adopted';
           const ms = members.map(x => { const ps = posts.filter(p => p.by === x.id && (!p.anonymous || coach || x.id === me));
             const up = ps.reduce((a, p) => a + p.votes.length, 0), ad = ps.filter(p => p.status === 'adopted').length;
@@ -516,12 +543,14 @@ async function load(){
       if (!S.discSports) S.discSports = await api.call('discover_sports', {p_token:token()}).catch(() => []);
       S.disc = await api.call('discover', {p_token:token(), p_sport:S.discSport || null, p_days:S.discDays === undefined ? 30 : S.discDays, p_sort:S.discSort || 'popular'});
     }
-    if (S.tab === 'training' && S.me.team.mode === 'team') S.sessions = await api.call('list_sessions', {p_token:token()});
+    if (S.tab === 'training' && S.me.team.mode === 'team') { S.sessions = await api.call('list_sessions', {p_token:token()}); if (S.me.role === 'coach' ? S.sessions.length : 1) markGuide(S.me.role === 'coach' ? 'plan' : 'train'); }
+    if (S.tab === 'stats') markGuide('stats');
     if (S.tab === 'team' && S.me.team.mode === 'team' && !demo) S.prefs = await api.call('get_notify_prefs', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team') S.overview = await api.call('team_overview', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team' && S.me.role === 'coach') S.members = await api.call('list_members', {p_token:token()}).catch(() => null);
     if (!load.told) { load.told = true; nativeLoggedIn(); }
     render();
+    if (!load.newsDone) { load.newsDone = true; maybeNews(); }
   } catch (e) {
     if (/neu anmelden/.test(e.message)) { if (!demo) store.del('token'); S.me = null; render(); }
     else toast(e.message);
@@ -575,9 +604,9 @@ function render(){
     <header class="top">${motifSvg(theme.motif)}
       ${S.me.team.logo ? `<img class="logo" src="${esc(S.me.team.logo)}" alt="">` : LOGO}
       <div class="names"><h1>${esc(S.me.team.name)}</h1>
-        <div class="sub">${esc(S.me.team.sport)} · ${esc(S.me.name)}${solo ? '' : ' · ' + (coach ? 'Coach' : 'Spieler')} · Hear Me Coach</div></div>${modeBtn()}</header>
+        <div class="sub">${esc(S.me.team.sport)} · ${esc(S.me.name)}${solo ? '' : ' · ' + (coach ? 'Coach' : 'Spieler')} · Hear Me Coach</div></div>${helpBtn()}${modeBtn()}</header>
     <nav class="tabs" role="tablist">${tabs.map(([k,l,n]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</nav>
-    <main>${codeBanner()}${S.tab === 'team' || S.tab === 'stats' ? '' : installBanner()}${body}</main>
+    <main>${codeBanner()}${S.tab === 'team' || S.tab === 'stats' ? '' : installBanner()}${['pool', 'all', 'coach'].includes(S.tab) ? guideCard() : ''}${body}</main>
     <button class="fab" id="fab">${solo ? '+ Video speichern' : '+ Link teilen'}</button>`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = async () => { S.tab = b.dataset.tab; S.cat = '';
     if (S.tab === 'stats' || S.tab === 'training' || S.tab === 'team' || S.tab === 'discover') return load().then(() => scrollTo(0, 0));
@@ -585,7 +614,7 @@ function render(){
   app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.cat = b.dataset.f; render(); });
   const so = $('#sort'); if (so) so.onchange = () => { S.sort = so.value; render(); };
   $('#fab').onclick = () => openShare('');
-  bindPosts(); bindMode(); bindInstall(); if (S.tab === 'training') bindSessions(); if (S.tab === 'discover') bindDiscover(); if (S.tab === 'team') bindTeam();
+  bindPosts(); bindMode(); bindHelp(); bindInstall(); if (S.tab === 'training') bindSessions(); if (S.tab === 'discover') bindDiscover(); if (S.tab === 'team') bindTeam();
 }
 
 function emptyView(){
@@ -761,6 +790,7 @@ function openSessionEditor(s){
     try {
       const id = await api.call('save_session', {p_token:token(), p_id:s ? s.id : null, p_title:$('#se_t').value, p_starts_at:d.toISOString(),
         p_duration:parseInt($('#se_m').value, 10) || 90, p_place:$('#se_p').value, p_note:$('#se_n').value, p_items:items});
+      markGuide('plan');
       if (pub) await api.call('publish_session', {p_token:token(), p_id:id});
       closeSheet(); toast(pub ? 'Veröffentlicht, die Mannschaft sieht es jetzt.' : 'Gespeichert'); await load();
     } catch (err) { toast(err.message); } };
@@ -776,6 +806,142 @@ function openRateSession(s){
   document.querySelectorAll('#rs_st [data-s]').forEach(b => b.onclick = () => { stars = +b.dataset.s; paint(); }); paint();
   $('#rs_ok').onclick = async () => { if (!stars) return toast('Bitte Sterne vergeben.');
     try { await api.call('rate_session', {p_token:token(), p_id:s.id, p_stars:stars, p_comment:$('#rs_c').value}); closeSheet(); toast('Danke für dein Feedback!'); await load(); } catch (e) { toast(e.message); } };
+}
+
+// ---------- help: guides, checklist, version history, backup ----------
+const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const guideKind = () => isSolo() ? 'solo' : S.me.role === 'coach' ? 'coach' : 'player';
+const availTabs = () => isSolo() ? ['all','fav','discover','stats','team'] : ['pool', ...(S.me.role === 'coach' ? ['coach'] : []), 'training', 'discover', 'mine', 'stats', 'team'];
+const helpBtn = () => `<button class="mode" id="helpBtn" type="button" aria-label="Hilfe und Anleitung" style="min-width:40px;justify-content:center;font-size:19px">?</button>`;
+function markGuide(id){ const g = store.get('guide') || {}; if (!g[id]) { g[id] = 1; store.set('guide', g); } }
+function openHelp(){
+  const k = guideKind(), kinds = k === 'coach' ? ['coach', 'player'] : [k];
+  sheet(`<h2>Hilfe</h2><div class="helpmenu">
+      ${kinds.map(x => `<button class="btn alt" data-guide="${x}">📖 ${esc(GUIDES[x].title)}</button>`).join('')}
+      <button class="btn alt" data-h="check">✅ Erste Schritte (Checkliste)</button>
+      <button class="btn alt" data-h="news">🆕 Neu in Version ${APP_VERSION}</button>
+      <button class="btn alt" data-h="history">🕘 Versionsverlauf</button></div>
+    <p class="small">Hear Me Coach, Version ${APP_VERSION}</p>`);
+  document.querySelectorAll('#sheetBody [data-guide]').forEach(b => b.onclick = () => openGuide(b.dataset.guide, 0));
+  document.querySelectorAll('#sheetBody [data-h]').forEach(b => b.onclick = () => {
+    if (b.dataset.h === 'check') { store.del('guide_hidden'); closeSheet(); S.tab = availTabs()[0]; load().then(() => scrollTo(0, 0)); }
+    else if (b.dataset.h === 'news') openNews(null, true); else openHistory(); });
+}
+async function guideJump(tab, act){
+  if (tab && availTabs().includes(tab)) { S.tab = tab; S.cat = ''; await load(); scrollTo(0, 0); }
+  await new Promise(r => setTimeout(r, 60));
+  if (act === 'share') return openShare('');
+  if (act === 'random') { if (S.me.role === 'coach' && !isSolo()) openRandom(); return; }
+  const el = document.getElementById({invite:'secInvite', code:'secAccess', prefs:'secNotify', backup:'secBackup', threshold:'th'}[act] || '-');
+  if (el) { el.scrollIntoView({behavior:'smooth', block:'center'}); if (act === 'threshold') el.focus({preventScroll:true}); }
+}
+function openGuide(kind, i){
+  const g = GUIDES[kind], st = g.steps[i], last = i === g.steps.length - 1, canGo = st.go && st.tab && availTabs().includes(st.tab);
+  S.lockSheet = false;
+  sheet(`<p class="small" style="margin:0">${esc(g.title)} · Schritt ${i + 1} von ${g.steps.length}</p>
+    <div class="gdots" aria-hidden="true">${g.steps.map((_, j) => `<i class="${j === i ? 'on' : j < i ? 'done' : ''}"></i>`).join('')}</div>
+    <div class="gicon" aria-hidden="true">${st.icon}</div><h2>${esc(st.title)}</h2>
+    ${st.text.map(t => `<p>${md(t)}</p>`).join('')}
+    ${canGo ? `<div class="row" style="margin-top:12px"><button class="btn acc" id="gGo">${esc(st.go)}</button></div>` : ''}
+    <div class="row" style="margin-top:12px"><button class="btn alt" id="gBack" ${i ? '' : 'disabled'}>Zurück</button>
+      <button class="btn" id="gNext">${last ? 'Fertig' : 'Weiter'}</button>
+      ${last ? '' : '<button class="link small" data-close type="button" style="margin-left:auto">Später</button>'}</div>`);
+  $('#gBack').onclick = () => openGuide(kind, i - 1);
+  $('#gNext').onclick = () => { if (last) { store.set('tour_' + kind, true); closeSheet(); toast('Los geht’s!'); } else openGuide(kind, i + 1); };
+  const go = $('#gGo'); if (go) go.onclick = () => { if (['invite', 'prefs', 'threshold'].includes(st.act)) markGuide(st.act); closeSheet(); guideJump(st.tab, st.act); };
+}
+function startTour(){ S.startTour = false; openGuide(guideKind(), 0); }
+function guideItems(){
+  const k = guideKind(), g = store.get('guide') || {}, mine = S.posts.some(p => p.mine), code = !!store.get('login_code');
+  const I = (id, title, text, done, tab, act) => ({id, title, text, done: !!(done || g[id]), tab, act});
+  return {
+    coach: [I('code', 'Zugangscode sichern', 'Damit kommt dein Profil auf jedem Gerät zurück.', code, 'team', 'code'),
+      I('invite', 'Mitspieler einladen', 'Zeige den QR-Code oder schicke den Link.', 0, 'team', 'invite'),
+      I('share', 'Erstes Video teilen', 'Ein Link aus TikTok, Instagram oder YouTube.', mine, 'pool', 'share'),
+      I('threshold', 'Upvote-Schwelle festlegen', 'Ab wie vielen Upvotes sollst du ein Video sehen?', 0, 'team', 'threshold'),
+      I('review', 'Ein Video ins Training aufnehmen', 'Im Reiter Coach prüfen und „Ins Training“ wählen.', S.posts.some(p => p.status === 'adopted'), 'coach'),
+      I('plan', 'Training planen', 'Neue Einheit oder 🎲 Zufall, dann veröffentlichen.', 0, 'training', 'random')],
+    player: [I('code', 'Zugangscode sichern', 'Damit kommt dein Profil auf jedem Gerät zurück.', code, 'team', 'code'),
+      I('share', 'Erstes Video teilen', 'Ein Link aus TikTok, Instagram oder YouTube.', mine, 'pool', 'share'),
+      I('upvote', 'Ein Video upvoten', 'Tippe im Pool auf ▲.', S.posts.some(p => p.voted), 'pool'),
+      I('train', 'Trainingsplan ansehen', 'Dort steht die nächste Einheit.', 0, 'training'),
+      I('prefs', 'Benachrichtigungen einstellen', 'Du entscheidest, wovon du hörst.', 0, 'team', 'prefs')],
+    solo: [I('code', 'Zugangscode sichern', 'Damit kommt deine Sammlung auf jedem Gerät zurück.', code, 'team', 'code'),
+      I('share', 'Erstes Video speichern', 'Ein Link aus TikTok, Instagram oder YouTube.', S.posts.length, 'all', 'share'),
+      I('done', 'Eine Übung als gemacht markieren', 'Tippe nach dem Training auf „✓ Gemacht“.', S.posts.some(p => p.done_count > 0), 'all'),
+      I('stats', 'Statistik ansehen', 'Dort siehst du deinen Fortschritt.', 0, 'stats')]}[k];
+}
+function guideCard(){
+  if (!S.me || store.get('guide_hidden')) return '';
+  const items = guideItems(), n = items.filter(x => x.done).length;
+  if (n === items.length) { store.set('guide_hidden', true); if (store.get('guide_shown')) setTimeout(() => toast('Alle ersten Schritte geschafft 🎉'), 400); return ''; }
+  store.set('guide_shown', true);
+  return `<section class="card guide"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h3 style="margin:0">Erste Schritte</h3><span class="small nowrap">${n} von ${items.length}</span></div>
+    <div class="gbar" aria-hidden="true"><i style="width:${n / items.length * 100}%"></i></div>
+    <ul class="gl">${items.map(it => `<li class="${it.done ? 'ok' : ''}"><span class="tick" aria-hidden="true">${it.done ? '✓' : ''}</span>
+      <div style="flex:1;min-width:0"><b>${esc(it.title)}</b><div class="small">${esc(it.text)}</div></div>
+      ${it.done ? '<span class="sr">erledigt</span>' : `<button class="btn alt" data-gi="${it.id}">Los</button>`}</li>`).join('')}</ul>
+    <div class="row"><button class="btn alt" id="gTour">📖 Anleitung</button><button class="link small" id="gHide" type="button">Ausblenden</button></div></section>`;
+}
+function newsHtml(list){ return list.map(c => `<div class="news"><h3>Version ${esc(c.v)}${c.date ? ' · ' + esc(c.date) : ''}: ${esc(c.title)}</h3><ul>${c.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join(''); }
+function openNews(seen, force){
+  const idx = seen ? CHANGELOG.findIndex(c => c.v === seen) : -1;
+  const list = force ? CHANGELOG.slice(0, 1) : (idx > 0 ? CHANGELOG.slice(0, Math.min(idx, 4)) : idx === 0 ? [] : CHANGELOG.slice(0, 3));
+  if (!list.length) return false;
+  sheet(`<h2>🆕 Neu in Hear Me Coach</h2>${newsHtml(list)}
+    <div class="row" style="margin-top:12px"><button class="btn acc" data-close>Alles klar</button><button class="btn alt" id="nHelp">Anleitung ansehen</button></div>`);
+  $('#nHelp').onclick = () => openGuide(guideKind(), 0);
+  return true;
+}
+function openHistory(){
+  sheet(`<h2>Versionsverlauf</h2><p class="small">Du nutzt Version ${APP_VERSION}.</p>${newsHtml(CHANGELOG)}<div class="row"><button class="btn alt" data-close>Schließen</button></div>`);
+}
+function maybeNews(){
+  if (demo || !S.me || S.lockSheet || $('#sheet').classList.contains('open')) return;
+  const seen = store.get('seen_version'); if (seen === APP_VERSION) return;
+  store.set('seen_version', APP_VERSION); openNews(seen);
+}
+const STATUS_DE = {new:'Neu', relevant:'Beim Coach', seen:'Angeschaut', adopted:'Im Training', rejected:'Abgelehnt'};
+function csvOf(d){
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const rows = [['Titel', 'Link', 'Kategorie', 'Status', 'Geteilt von', 'Upvotes', 'Gemacht', 'Datum']];
+  d.posts.forEach(p => rows.push([p.title || '', p.url, p.category || '', STATUS_DE[p.status] || p.status, p.submitter || '', p.upvotes, p.done_count, (p.created_at || '').slice(0, 10)]));
+  return '﻿' + rows.map(r => r.map(q).join(';')).join('\r\n');
+}
+function saveFile(name, mime, text){
+  if (IN_APP) {   // the WebView cannot download blobs: let the person copy the text instead
+    sheet(`<h2>${esc(name)}</h2><p class="small">Kopiere den Text und füge ihn in Notizen oder eine Datei ein.</p>
+      <textarea id="fileTxt" readonly style="min-height:160px;font-family:monospace;font-size:12px">${esc(text)}</textarea>
+      <div class="row" style="margin-top:12px"><button class="btn acc" id="fileCp">Alles kopieren</button><button class="btn alt" data-close>Schließen</button></div>`);
+    $('#fileCp').onclick = async () => { try { await navigator.clipboard.writeText(text); toast('Kopiert'); } catch { $('#fileTxt').select(); toast('Markiert, bitte kopieren'); } };
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([text], {type:mime})), a = document.createElement('a');
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+const fileDay = () => new Date().toISOString().slice(0, 10);
+const slug = t => String(t || 'team').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'team';
+function backupBox(){
+  const solo = isSolo(), coach = S.me.role === 'coach', last = store.get('last_backup'), ago = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  return `<section class="card" id="secBackup"><h2 style="font-size:26px">Sichern</h2>
+    <p class="small">${coach ? `Auf dem kostenlosen Datenbank-Tarif gibt es keine automatischen Backups. Lade ${solo ? 'deine Sammlung' : 'die Mannschaft'} ab und zu herunter, zum Beispiel einmal im Monat.` : 'Lade deine eigenen Daten herunter: geteilte Videos, Upvotes und deine Statistik.'}</p>
+    <div class="row">${coach ? '<button class="btn" id="bkTeam">Backup herunterladen</button><button class="btn alt" id="bkCsv">Videoliste (Excel)</button>' : ''}${solo ? '' : '<button class="btn alt" id="bkMe">Meine Daten herunterladen</button>'}</div>
+    ${coach ? `<p class="small">${last ? (ago === 0 ? 'Letztes Backup: heute.' : `Letztes Backup vor ${ago} ${ago === 1 ? 'Tag' : 'Tagen'}.`) : 'Noch kein Backup auf diesem Gerät.'}</p>` : ''}</section>`;
+}
+const helpCard = () => `<section class="card"><h2 style="font-size:26px">Hilfe und Version</h2>
+  <div class="row"><button class="btn" id="tHelp">📖 Anleitung</button><button class="btn alt" id="tHist">🕘 Versionsverlauf</button></div>
+  <p class="small">Hear Me Coach, Version ${APP_VERSION}</p></section>`;
+function bindHelp(){
+  const on = (id, fn) => { const e = document.getElementById(id); if (e) e.onclick = fn; };
+  on('helpBtn', openHelp); on('tHelp', openHelp); on('tHist', openHistory);
+  on('gTour', () => openGuide(guideKind(), 0)); on('gHide', () => { store.set('guide_hidden', true); render(); });
+  document.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => { const it = guideItems().find(x => x.id === b.dataset.gi);
+    markGuide(it.id); guideJump(it.tab, it.act); });
+  const dl = async (fn, name, mime, conv) => { try { const d = await api.call(fn, {p_token:token()}); saveFile(name(d), mime, conv(d));
+    if (fn === 'export_team') { store.set('last_backup', Date.now()); if (!IN_APP) { toast('Backup gespeichert'); render(); } } else if (!IN_APP) toast('Gespeichert'); } catch (e) { toast(e.message); } };
+  on('bkTeam', () => dl('export_team', d => `hear-me-coach-backup-${slug(d.team.name)}-${fileDay()}.json`, 'application/json', d => JSON.stringify(d, null, 2)));
+  on('bkCsv', () => dl('export_team', d => `hear-me-coach-videos-${slug(d.team.name)}-${fileDay()}.csv`, 'text/csv;charset=utf-8', csvOf));
+  on('bkMe', () => dl('export_me', d => `hear-me-coach-meine-daten-${fileDay()}.json`, 'application/json', d => JSON.stringify(d, null, 2)));
 }
 
 // ---------- discover: popular across all teams of a sport (aggregates only) ----------
@@ -856,7 +1022,7 @@ function kw(t){ const d = new Date(t); d.setDate(d.getDate() + 3 - ((d.getDay() 
 
 function teamView(coach){
   const t = S.me.team, solo = t.mode === 'solo';
-  const invite = solo ? '' : `<section class="card invite"><h2 style="font-size:26px">Mitspieler einladen</h2>
+  const invite = solo ? '' : `<section class="card invite" id="secInvite"><h2 style="font-size:26px">Mitspieler einladen</h2>
       <div class="invgrid"><button class="qrbox" id="qrBig" aria-label="QR-Code groß anzeigen">${qrSvg(inviteUrl(t.player_code))}</button>
         <div><p class="small" style="margin:0">Spieler-Code</p><div class="code">${esc(t.player_code)}</div>
           <p class="small">QR-Code scannen oder den Einladungslink öffnen: Code ist schon eingetragen, nur noch Namen eingeben. Ohne Code vom Coach kommt niemand rein.</p></div></div>
@@ -885,7 +1051,7 @@ function teamView(coach){
       <div class="catlist">${t.categories.map(c => `<span>${esc(c)}<button data-delcat="${esc(c)}" aria-label="${esc(c)} entfernen">×</button></span>`).join('')}</div>
       <div class="row"><input id="newCat" type="text" maxlength="30" placeholder="${solo ? 'z. B. Waden' : 'z. B. Abwehr'}" style="flex:1"><button class="btn" id="addCat">Hinzufügen</button></div></section>`;
   const lc = store.get('login_code');
-  const access = `<section class="card"><h2 style="font-size:26px">Mein Zugang</h2>
+  const access = `<section class="card" id="secAccess"><h2 style="font-size:26px">Mein Zugang</h2>
       <label for="myName">Mein Name ${solo ? '' : '<span class="small">(so sehen dich die anderen)</span>'}</label>
       <div class="row" style="flex-wrap:nowrap"><input id="myName" type="text" maxlength="40" value="${esc(S.me.name)}" style="flex:1"><button class="btn" id="saveName">Ändern</button></div>
       <p class="small">Mit deinem Zugangscode meldest du dich auf jedem Gerät an, auch in der installierten App.</p>
@@ -911,7 +1077,7 @@ function teamView(coach){
           <li>Fertig. Zum Weitergeben: Kurzbefehl teilen → <b>iCloud-Link kopieren</b>. Vorher beim Feld p_key „Beim Import fragen“ einstellen, dann fragt der Kurzbefehl jeden nach seinem eigenen Schlüssel.</li></ol></details></section>`;
   const membersBox = coach && !solo ? `<section class="card"><h2 style="font-size:26px">Mitglieder${S.members ? ` (${S.members.length})` : ''}</h2>
       ${S.members ? membersList() : '<p class="small">Wird geladen …</p>'}</section>` : '';
-  return `${solo ? '' : teamOverview()}${invite}${membersBox}${access}${notifyBox()}${coachBox}${IS_ANDROID || IN_APP ? '' : shortcut}
+  return `${solo ? '' : teamOverview()}${invite}${membersBox}${access}${notifyBox()}${coachBox}${backupBox()}${helpCard()}${IS_ANDROID || IN_APP ? '' : shortcut}
     <section class="card"><h2 style="font-size:26px">So speicherst du ein Video</h2>
       <p><b>Android:</b> App installieren (Chrome-Menü ⋮ → „App installieren“). Danach in TikTok oder Instagram auf <i>Teilen</i> tippen und <b>Hear Me Coach</b> wählen.</p>
       <p><b>iPhone:</b> Kurzbefehl „Hear Me Coach“ nutzen (siehe oben) oder im Video <i>Teilen → Link kopieren</i> und hier „${solo ? '+ Video speichern' : '+ Link teilen'}“ antippen. Dort auf „Einfügen“ tippen.</p>
@@ -940,7 +1106,7 @@ const NOTIFY = [['new_post','Neues Video im Pool'], ['upvotes','Upvotes für mei
 function notifyBox(){
   if (!S.me || S.me.team.mode !== 'team') return '';
   const p = S.prefs || {}, coach = S.me.role === 'coach';
-  return `<section class="card"><h2 style="font-size:26px">Benachrichtigungen</h2>
+  return `<section class="card" id="secNotify"><h2 style="font-size:26px">Benachrichtigungen</h2>
     ${IN_APP ? `<div class="row" style="margin-bottom:8px"><button class="btn acc" id="pushOn">${p.devices ? 'Auf diesem Handy aktiv · erneut verbinden' : 'Auf diesem Handy einschalten'}</button></div>`
       : `<p class="small">Benachrichtigungen kommen über die Hear-Me-Coach-App aufs Handy${p.devices ? ` (${p.devices} ${p.devices === 1 ? 'Gerät' : 'Geräte'} verbunden)` : ''}. Hier stellst du ein, welche du bekommst.</p>`}
     <div class="toggles">${NOTIFY.filter(([k]) => k !== 'coach_queue' || coach).map(([k, l]) => `<label class="switch"><input type="checkbox" data-np="${k}" ${p[k] !== false ? 'checked' : ''}> ${esc(l)}</label>`).join('')}</div></section>`;
@@ -981,7 +1147,7 @@ function bindTeam(){
     try { await navigator.clipboard.writeText(txt); toast('Einladung kopiert'); } catch { toast('Kopieren nicht möglich: ' + txt); } };
   const sv = $('#saveTh'); if (sv) sv.onclick = async () => {
     const n = parseInt($('#th').value, 10); if (!(n >= 1 && n <= 100)) return toast('Zahl zwischen 1 und 100');
-    try { await api.call('set_threshold', {p_token:token(), p_threshold:n}); toast('Gespeichert'); await load(); } catch (e) { toast(e.message); } };
+    try { await api.call('set_threshold', {p_token:token(), p_threshold:n}); markGuide('threshold'); toast('Gespeichert'); await load(); } catch (e) { toast(e.message); } };
   if (S.me.role === 'coach') {
     const sport = bindSportPicker();
     $('#saveTeam').onclick = async () => {
@@ -1161,13 +1327,14 @@ function inviteOnboarding(){
     <p class="small"><a class="link" href="${esc(APP_URL)}">Andere Mannschaft oder allein trainieren?</a></p></main>`;
 }
 function bindOnboarding(){
-  const done = r => { S.invite = null; if (!demo) store.set('token', r.token); history.replaceState(null, '', location.pathname); S.tab = r.team.mode === 'solo' ? 'all' : r.role === 'coach' ? 'coach' : 'pool';
-    demoHooks.refresh(); load().then(() => { if (r.login_code) showCodeSheet(r.login_code, true); else handleShare(); }); };
+  const done = (r, fresh) => { S.invite = null; if (!demo) store.set('token', r.token);
+    if (fresh) { S.startTour = true; store.set('seen_version', APP_VERSION); store.del('guide_hidden'); store.del('guide'); } history.replaceState(null, '', location.pathname); S.tab = r.team.mode === 'solo' ? 'all' : r.role === 'coach' ? 'coach' : 'pool';
+    demoHooks.refresh(); load().then(() => { if (r.login_code) showCodeSheet(r.login_code, true); else if (S.startTour && !demo) startTour(); else handleShare(); }); };
   $('#loginForm').onsubmit = async e => { e.preventDefault();
     try { const r = await api.call('login_with_code', {p_code:$('#lc').value}); toast('Willkommen zurück, ' + r.name + '!'); done(r); } catch (err) { toast(err.message); } };
   $('#lc').oninput = e => { const p = e.target.selectionStart === e.target.value.length; e.target.value = fmtCode(e.target.value).slice(0, 14); };
   const join = async () => {
-    try { done(await api.call('join_team', {p_code:$('#jc').value, p_name:$('#jn').value})); }
+    try { done(await api.call('join_team', {p_code:$('#jc').value, p_name:$('#jn').value}), true); }
     catch (err) {
       if (err.message !== ERR.name_taken) return toast(err.message);
       const n = $('#jn').value.trim();
@@ -1191,11 +1358,11 @@ function bindOnboarding(){
   const sport = bindSportPicker();
   $('#createForm').onsubmit = async e => { e.preventDefault();
     if (!sport()) return toast('Bitte eine Sportart eingeben.');
-    try { done(await api.call('create_team', {p_team_name:$('#tn').value, p_coach_name:$('#cn').value, p_sport:sport(), p_mode:'team'})); } catch (err) { toast(err.message); } };
+    try { done(await api.call('create_team', {p_team_name:$('#tn').value, p_coach_name:$('#cn').value, p_sport:sport(), p_mode:'team'}), true); } catch (err) { toast(err.message); } };
   const ssport = bindSportPicker('ssp');
   $('#soloForm').onsubmit = async e => { e.preventDefault();
     if (!ssport()) return toast('Bitte eine Sportart eingeben.');
-    try { done(await api.call('create_team', {p_team_name:'Mein Training', p_coach_name:$('#sn').value, p_sport:ssport(), p_mode:'solo'})); } catch (err) { toast(err.message); } };
+    try { done(await api.call('create_team', {p_team_name:'Mein Training', p_coach_name:$('#sn').value, p_sport:ssport(), p_mode:'solo'}), true); } catch (err) { toast(err.message); } };
   const code = new URLSearchParams(location.search).get('code'); if (code) $('#jc').value = code;
   if (STANDALONE && !code) setTimeout(() => $('#lc').focus(), 100);
   bindInstall();
@@ -1246,7 +1413,7 @@ function showCodeSheet(code, first){
   $('#cpCode').onclick = async () => { try { await navigator.clipboard.writeText(code); toast('Code kopiert – jetzt in Notizen einfügen'); } catch { toast('Bitte abschreiben: ' + code); } };
   const sh = $('#shCode'); if (sh) sh.onclick = () => navigator.share({title:'Hear Me Coach Zugangscode', text:`Mein Hear-Me-Coach-Zugangscode${S.me ? ' (' + S.me.team.name + ')' : ''}: ${code}\n${APP_URL}`}).catch(() => {});
   $('#ackCode').onchange = e => { $('#codeDone').disabled = !e.target.checked; };
-  $('#codeDone').onclick = () => { S.lockSheet = false; closeSheet(); handleShare(); };
+  $('#codeDone').onclick = () => { S.lockSheet = false; closeSheet(); if (S.startTour && !demo) startTour(); else handleShare(); };
 }
 
 // ---------- invitations ----------

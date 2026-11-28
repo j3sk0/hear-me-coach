@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Single source for version, changelog and guides.
+Writes the block between the @@CONTENT markers in app/index.html and the Markdown docs
+(CHANGELOG.md, NUTZUNG.md) so the in-app text and the repo docs never drift apart.
+Usage: python3 tools/build_content.py   (run from the repo root)"""
+import json, re, pathlib
+
+VERSION = "1.7.0"
+
+CHANGELOG = [
+ {"v":"1.7.0","date":"28.11.2026","title":"Anleitung, Backup und Neuigkeiten","items":[
+   "Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.",
+   "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.",
+   "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.",
+   "Versionsverlauf und Hinweis „Neu in dieser Version“."]},
+ {"v":"1.6.0","date":"28.11.2026","title":"Mannschaft und Zufallstraining","items":[
+   "Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.",
+   "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]},
+ {"v":"1.5.0","date":"28.11.2026","title":"Entdecken","items":[
+   "Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.",
+   "Coach: Teilnahme lässt sich unter „Team“ abschalten."]},
+ {"v":"1.4.0","title":"Einladen und Zugangscode","items":[
+   "Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.",
+   "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.",
+   "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]},
+ {"v":"1.3.0","title":"App und Benachrichtigungen","items":[
+   "Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.",
+   "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]},
+ {"v":"1.2.0","title":"Training und Statistik","items":[
+   "Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.",
+   "„Gemacht“ pro Übung und persönliche Statistik.",
+   "Anmeldung ohne E-Mail per Zugangscode."]},
+ {"v":"1.1.0","title":"Design","items":[
+   "Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.",
+   "Heller und dunkler Modus, bessere Darstellung am PC."]},
+ {"v":"1.0.0","title":"Beta","items":[
+   "Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.",
+   "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.",
+   "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]},
+]
+
+# act: invite | share | code | random | prefs | backup  (what "Zeig mir" does after switching to the tab)
+GUIDES = {
+ "coach": {"title":"Anleitung für Coaches","steps":[
+  {"icon":"👋","title":"So läuft es ab","text":[
+    "Deine Spieler teilen Trainingsvideos in einen gemeinsamen **Pool**. Die Mannschaft **upvotet**, was sie trainieren will. Ab einer Schwelle landet ein Video bei dir. Du nimmst es **ins Training** auf und plant daraus eine Einheit.",
+    "Die nächsten Schritte zeigen dir, wo du was findest. Über das **?** oben rechts kommst du jederzeit zurück."]},
+  {"icon":"📲","title":"Mitspieler einladen","text":[
+    "Im Reiter **Team** findest du ganz oben den QR-Code und den Einladungslink. Wer ihn öffnet, gibt nur noch seinen Namen ein.",
+    "Der **Spieler-Code** ist für die Mannschaft. Den **Co-Trainer-Code** (weiter unten) gibst du nur an andere Trainer. Ohne Code kommt niemand rein."],"tab":"team","act":"invite","go":"Einladung zeigen"},
+  {"icon":"🔗","title":"Videos teilen","text":[
+    "**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.",
+    "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, dann hier auf **+ Link teilen** tippen. Der Link wird erkannt. Wähle eine Kategorie und sende ihn ab.",
+    "Auf dem PC reicht Einfügen mit Strg+V, egal wo du in der App bist."],"tab":"pool","act":"share","go":"Link teilen"},
+  {"icon":"▲","title":"Pool und Upvotes","text":[
+    "Im **Pool** sieht jeder die Videos und kann sie upvoten. Eigene Videos lassen sich nicht upvoten. Wer anonym teilt, bleibt für Mitspieler unsichtbar, du siehst es immer.",
+    "Wie viele Upvotes nötig sind, stellst du unter **Team → Coach-Einstellungen** ein."],"tab":"pool","go":"Pool öffnen"},
+  {"icon":"⭐","title":"Videos prüfen","text":[
+    "Im Reiter **Coach** liegen die Videos, die die Schwelle erreicht haben, oben. Gib Sterne, schreibe eine Notiz (privat oder für alle) und entscheide: **Ins Training**, **Angeschaut** oder **Ablehnen** mit Grund.",
+    "Die Mannschaft sieht, was aus ihren Videos wurde."],"tab":"coach","go":"Coach-Reiter öffnen"},
+  {"icon":"📋","title":"Training planen","text":[
+    "Im Reiter **Training** erstellst du mit **+ Neue Einheit** einen Plan: Datum, Ort und Übungen aus den aufgenommenen Videos mit Minuten.",
+    "Keine Zeit? **🎲 Zufall** wählt Videos mit mindestens so vielen Upvotes, wie du vorgibst, und sortiert sie nach euren Kategorien. Du kannst alles ändern.",
+    "Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorher bleibt es ein Entwurf nur für dich."],"tab":"training","act":"random","go":"Zufallstraining testen"},
+  {"icon":"✅","title":"Nach dem Training","text":[
+    "Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.",
+    "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. **Entdecken** zeigt, was andere Mannschaften trainieren."],"tab":"team","go":"Mannschaft ansehen"},
+  {"icon":"🔐","title":"Zugangscode und Backup","text":[
+    "Speichere deinen **persönlichen Zugangscode** (Notizen oder Bildschirmfoto). Ohne ihn kommst du nach einem Gerätewechsel nicht mehr in dein Profil.",
+    "Unter **Team → Sichern** lädst du die ganze Mannschaft als Backup herunter. Das lohnt sich zum Beispiel einmal im Monat."],"tab":"team","act":"backup","go":"Zum Backup"}]},
+ "player": {"title":"Anleitung für Mitglieder","steps":[
+  {"icon":"👋","title":"Willkommen im Team","text":[
+    "Hier sammelt die Mannschaft Trainingsvideos aus TikTok, Instagram und YouTube. Ihr stimmt ab, was ihr trainieren wollt. Der Coach wählt aus und plant das Training.",
+    "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]},
+  {"icon":"🔐","title":"Zugangscode sichern","text":[
+    "Du hast einen **persönlichen Zugangscode** bekommen. Speichere ihn in den Notizen oder mit einem Bildschirmfoto.",
+    "Damit meldest du dich auf einem neuen Handy oder in der App wieder an. Ohne Code sind deine Videos und Upvotes weg."],"tab":"team","act":"code","go":"Zum Zugangscode"},
+  {"icon":"🔗","title":"Ein Video teilen","text":[
+    "**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.",
+    "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, hier auf **+ Link teilen** tippen. Kategorie wählen, absenden. Auf Wunsch anonym, nur der Coach sieht dann deinen Namen."],"tab":"pool","act":"share","go":"Link teilen"},
+  {"icon":"▲","title":"Upvoten","text":[
+    "Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.",
+    "Unter **Meine** siehst du, was aus deinen Videos geworden ist."],"tab":"pool","go":"Pool öffnen"},
+  {"icon":"📋","title":"Training und Bewertung","text":[
+    "Im Reiter **Training** steht der nächste Plan des Coaches mit den Übungen. Nach dem Training kannst du es bewerten, der Coach sieht dein Feedback ohne Namen.",
+    "Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**."],"tab":"training","go":"Training öffnen"},
+  {"icon":"👥","title":"Mannschaft und Entdecken","text":[
+    "Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. **Entdecken** zeigt, was andere Mannschaften derselben Sportart gerade beliebt finden."],"tab":"team","go":"Mannschaft ansehen"},
+  {"icon":"🔔","title":"Benachrichtigungen","text":[
+    "In der App bekommst du Hinweise zu neuen Plänen, Upvotes und der Bewertung nach dem Training. Unter **Team → Benachrichtigungen** stellst du ein, was du willst. Nachts ist Ruhe."],"tab":"team","act":"prefs","go":"Einstellungen öffnen"}]},
+ "solo": {"title":"Anleitung für dein Training","steps":[
+  {"icon":"👋","title":"Dein Training allein","text":[
+    "Sammle Übungsvideos aus TikTok, Instagram und YouTube, ordne sie nach Kategorien (zum Beispiel Brust, Beine) und halte fest, was du gemacht hast.",
+    "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]},
+  {"icon":"🔐","title":"Zugangscode sichern","text":[
+    "Speichere deinen **persönlichen Zugangscode**. Damit bekommst du deine Sammlung auf jedem Gerät zurück."],"tab":"team","act":"code","go":"Zum Zugangscode"},
+  {"icon":"🔗","title":"Videos speichern","text":[
+    "**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.",
+    "**iPhone im Browser:** Link kopieren, hier **+ Video speichern** tippen, Kategorie wählen."],"tab":"all","act":"share","go":"Video speichern"},
+  {"icon":"⭐","title":"Bewerten und sortieren","text":[
+    "Gib Sterne direkt auf der Karte, markiere **Favorit / Okay / Nicht meins** und sortiere nach Bewertung, Neu oder Häufigkeit."],"tab":"all","go":"Sammlung öffnen"},
+  {"icon":"✅","title":"Gemacht und Statistik","text":[
+    "Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statistik** siehst du Trainingstage, Wochen in Folge und welche Kategorien du bevorzugst."],"tab":"stats","go":"Statistik öffnen"},
+  {"icon":"🔍","title":"Entdecken und Backup","text":[
+    "**Entdecken** zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Sichern** lädst du deine Daten als Datei herunter."],"tab":"team","act":"backup","go":"Zum Backup"}]},
+}
+
+root = pathlib.Path(__file__).resolve().parent.parent
+block = ("// @@CONTENT-START (generiert von tools/build_content.py, nicht von Hand ändern)\n"
+         f"const APP_VERSION = {json.dumps(VERSION)};\n"
+         f"const CHANGELOG = {json.dumps(CHANGELOG, ensure_ascii=False)};\n"
+         f"const GUIDES = {json.dumps(GUIDES, ensure_ascii=False)};\n"
+         "// @@CONTENT-END")
+p = root / ("docs" if (root / "docs" / "index.html").exists() else "app") / "index.html"
+s = p.read_text()
+if "// @@CONTENT-START" in s:
+    s = re.sub(r"// @@CONTENT-START.*?// @@CONTENT-END", lambda m: block, s, flags=re.S)
+else:
+    s = s.replace("const store = {", block + "\nconst store = {", 1)
+p.write_text(s)
+
+md = ["# Änderungsverlauf", "", "Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.", ""]
+for c in CHANGELOG:
+    md += [f"## {c['v']}" + (f" ({c['date']})" if c.get("date") else "") + f": {c['title']}", ""] + [f"- {i}" for i in c["items"]] + [""]
+(root / "CHANGELOG.md").write_text("\n".join(md))
+
+def plain(t): return t
+md = ["# Anleitung zur Nutzung", "", "Diese Anleitung gibt es auch in der App (? oben rechts). Sie führt Schritt für Schritt durch alles und springt auf Wunsch direkt zur richtigen Stelle.", ""]
+for k in ("coach", "player", "solo"):
+    g = GUIDES[k]; md += [f"## {g['title']}", ""]
+    for i, st in enumerate(g["steps"], 1):
+        md += [f"### {i}. {st['title']}", ""]
+        for para in st["text"]: md += [para, ""]
+(root / "NUTZUNG.md").write_text("\n".join(md))
+print("ok", VERSION)

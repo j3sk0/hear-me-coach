@@ -1,0 +1,48 @@
+# Änderungsverlauf
+
+Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
+
+## 1.7.0 (28.11.2026): Anleitung, Backup und Neuigkeiten
+
+- Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.
+- Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.
+- Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.
+- Versionsverlauf und Hinweis „Neu in dieser Version“.
+
+## 1.6.0 (28.11.2026): Mannschaft und Zufallstraining
+
+- Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.
+- Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen.
+
+## 1.5.0 (28.11.2026): Entdecken
+
+- Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.
+- Coach: Teilnahme lässt sich unter „Team“ abschalten.
+
+## 1.4.0: Einladen und Zugangscode
+
+- Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.
+- Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.
+- Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen.
+
+## 1.3.0: App und Benachrichtigungen
+
+- Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.
+- Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr.
+
+## 1.2.0: Training und Statistik
+
+- Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.
+- „Gemacht“ pro Übung und persönliche Statistik.
+- Anmeldung ohne E-Mail per Zugangscode.
+
+## 1.1.0: Design
+
+- Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.
+- Heller und dunkler Modus, bessere Darstellung am PC.
+
+## 1.0.0: Beta
+
+- Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.
+- Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.
+- Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein.
