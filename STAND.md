@@ -1,0 +1,65 @@
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.10.0)
+
+## Links zum Verteilen
+
+| Wofür | Link |
+|---|---|
+| **Info-Seite** zum Weitergeben (GIF, QR-Code, Beitreten, Anmelden) | https://j3sk0.github.io/hear-me-coach/info.html |
+| **App** direkt | https://j3sk0.github.io/hear-me-coach/ |
+| In eine **bestimmte Mannschaft** einladen | In der App: Reiter „Team“ → Einladen (QR-Code oder Link mit Code) |
+| **Administrator** (nur du) | App → ganz unten „Administrator-Zugang“ |
+| Datenschutz / Impressum | `…/datenschutz.html`, `…/impressum.html` |
+| Animiertes GIF zum Posten | `docs/hear-me-coach.gif` |
+
+**Faustregel:** Freunde und Kollegen bekommen die **Info-Seite**. Wer in eine schon bestehende Mannschaft soll, bekommt den **Einladungs-QR des Coaches**.
+
+## Was die App kann
+
+- **Mannschaft:** Spieler teilen Video-Links (TikTok, Instagram, YouTube, …), das Team upvotet, ab der Schwelle landet das Video beim Coach. Der Coach nimmt es ins Training auf, plant Trainings (auch per Zufall), die Spieler bewerten.
+- **Allein trainieren:** eigene Sammlung mit Bewertung und Statistik.
+- **Entdecken:** beliebte Videos anderer Mannschaften, anonym.
+- **Konto ohne E-Mail:** Name + persönlicher Zugangscode zum Anmelden auf anderen Geräten. Doppelte Mitglieder kann der Coach zusammenführen.
+- **Coach-Werkzeuge:** Farbe und Logo, Kategorien, Upvote-Schwelle, Mitgliederübersicht mit Statistik, Backup (CSV/JSON).
+- **Benachrichtigungen** (Web-Push vorbereitet, voll erst mit der nativen App).
+- **Administrator:** sieht alle Vereine, arbeitet darin mit Coach-Rechten, ändert Rollen.
+- **Datenschutz:** Altersabfrage (ab 16 / unter 16 mit Eltern), Einwilligungsnachweis, Vorschaubilder nur mit Opt-in, keine Google-Schriften, kein Tracking.
+- **Hilfe:** Anleitung für Coach und Spieler, „Neu in dieser Version“, Versionsverlauf, App weiterempfehlen, „Spendier mir ein Bier“.
+
+## Technik in einem Satz
+
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0017`.
+
+## Checkliste vor dem Verteilen
+
+| | Punkt | Status |
+|---|---|---|
+| ❗ | **Impressum und Datenschutzerklärung ausfüllen** (gelb markiert: Name, Anschrift, E-Mail, Aufsichtsbehörde) | offen |
+| ❗ | **Administrator-Passwort anlegen** (Code steht in Supabase → Table Editor → `admin_setup`) | offen |
+| ❗ | **Supabase-Auftragsverarbeitung (DPA)** im Dashboard abschließen | offen |
+| ✅ | Datenbank-Wachhalter (GitHub Action alle 3 Tage) | läuft, am 28.11. getestet |
+| ⚠️ | **Backups:** Der kostenlose Supabase-Tarif hat keine automatischen Backups. Coaches können über „Backup“ exportieren. Für den Ernstfall: Supabase Pro (ca. 25 $/Monat) oder regelmäßiger Export | bewusst entscheiden |
+| ⚠️ | Migration `0016_multi_team_push.sql` (Push für mehrere Mannschaften auf einem Gerät) | noch nicht eingespielt, erst mit der nativen App nötig |
+| ⚠️ | Mit dem Verein klären, wie die Eltern von unter 16-Jährigen zustimmen | offen |
+
+## Grenzen, die man kennen sollte
+
+- **Eine Mannschaft pro Gerät.** Wer in zwei Vereinen ist, muss sich ab- und mit dem anderen Zugangscode anmelden. Mehrere Profile sind geplant.
+- **iPhone:** Teilen direkt aus TikTok/Instagram geht erst mit der nativen App oder dem Kurzbefehl. Sonst: Link kopieren, „+ Link teilen“, einfügen.
+- **Zugangscode merken:** Wer ihn verliert und den Browser-Speicher löscht, kommt nicht mehr in sein Profil. Der Coach kann aber ein neues Mitglied zusammenführen.
+- **Kostenloser Supabase-Tarif:** 500 MB Datenbank. Da nur Links und Texte gespeichert werden, reicht das für Freunde und etliche Vereine weit.
+
+## Späterer Umzug auf eine eigene Domain
+
+1. Neue Domain **getrennt** hosten (zweites Repo, Cloudflare Pages oder Netlify), **nicht** per CNAME auf dieses Repo.
+2. Die alte GitHub-Seite bleibt und leitet weiter. Dabei wird die Anmeldung mitgegeben, niemand muss sich neu anmelden. (Wird gebaut, sobald die Domain feststeht.)
+3. Datenbank bleibt gleich, nichts geht verloren.
+4. Wer die App auf dem Startbildschirm hat, legt sie einmal neu an.
+5. Impressum, Datenschutz und `og:image` in `info.html` auf die neue Domain anpassen.
+
+## Noch nicht gebaut
+
+- Mehrere Mannschaften pro Gerät mit Umschalter und Mannschaftswahl beim Teilen
+- Anleitungsschritt „App auf den Startbildschirm“ (Android / iPhone)
+- Native App (Expo): wartet auf Expo-, Apple- und Google-Konten
+- Weiterleitung für den Domain-Umzug
+- Wiederherstellen aus Backup

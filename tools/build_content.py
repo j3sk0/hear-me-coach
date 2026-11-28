@@ -5,9 +5,10 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 CHANGELOG = [
+ {"v":"1.10.0","date":"28.11.2026","title":"App weiterempfehlen","items":["Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft."]},
  {"v":"1.9.0","date":"28.11.2026","title":"Datenschutz und Altersbestätigung","items":[
    "Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.",
    "Neu: Datenschutzerklärung und Impressum, verlinkt in der App.",

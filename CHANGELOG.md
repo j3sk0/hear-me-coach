@@ -2,6 +2,10 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.10.0 (28.11.2026): App weiterempfehlen
+
+- Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft.
+
 ## 1.9.0 (28.11.2026): Datenschutz und Altersbestätigung
 
 - Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.

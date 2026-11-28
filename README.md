@@ -11,6 +11,8 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 
 **Info-Seite zum Weitergeben:** https://j3sk0.github.io/hear-me-coach/info.html (QR-Code, Beitreten mit Code, Anmelden, Teilen/WhatsApp, animiertes GIF `docs/hear-me-coach.gif`).
 
+**Aktueller Stand, Links zum Verteilen und Checkliste: [STAND.md](STAND.md)**
+
 ## Funktionen
 
 **Mannschaft**
