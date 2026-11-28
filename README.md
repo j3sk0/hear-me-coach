@@ -53,6 +53,15 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 - Anonym geteilte Videos zählen für Mitspieler nicht beim Namen mit (der Coach sieht sie wie bisher).
 - 🎲 Zufallstraining (Coach, Tab Training): Mindest-Upvotes, Anzahl Übungen und Dauer wählen, optional nur bereits aufgenommene Videos. Die App mischt möglichst verschiedene Kategorien, sortiert nach der Kategorie-Reihenfolge des Teams, verteilt die Minuten und öffnet die Einheit zum Anpassen, neu Würfeln oder Veröffentlichen.
 
+### Administrator (über allen Vereinen)
+
+Ein Administrator kann in **jeden Verein** hineinsehen und dort mit Coach-Rechten alles einstellen (Videos, Training, Farbe und Logo, Mitglieder). Eigene Aktionen wie Upvote, Teilen, Bewerten oder Zugangscode sind für ihn gesperrt, damit nichts in fremdem Namen passiert. Solo-Sammlungen bleiben privat.
+
+- **Erste Einrichtung:** In der App unten auf der Startseite (oder im Reiter „Team“) auf „Administrator-Zugang“ tippen. Den einmaligen **Einrichtungscode** findest nur du im Supabase-Dashboard unter *Table Editor → `admin_setup`*. Dazu ein Passwort mit mindestens 10 Zeichen wählen. Danach wird der Code gelöscht.
+- **Sicherheit:** Passwort als bcrypt-Hash, nach 5 Fehlversuchen 15 Minuten Sperre, Sitzung 30 Tage, Passwortwechsel meldet andere Geräte ab. Alle Admin-Tabellen sind für die App-Schlüssel gesperrt, Zugriff nur über die Funktionen `admin_*`. Wichtige Ereignisse stehen in `admin_log`.
+- **Passwort vergessen:** Im SQL-Editor `update admin_config set password_hash = null; insert into admin_setup (code) values ('NEU-CODE-1234');` ausführen und die Einrichtung wiederholen.
+- Der Administrator kann Rollen ändern (Coach/Spieler) und sieht pro Verein Kennzahlen. Aktionen im Verein laufen technisch als erster Coach des Vereins.
+
 ### Entdecken (mannschaftsübergreifend)
 - Pro Sportart: welche Videos über alle Mannschaften gerade die meisten Upvotes haben und welche wirklich ins Training übernommen werden. Sortierung Beliebt / Im Training / Neu, Zeitraum 7 Tage / 30 Tage / immer.
 - Gleiche Videos aus verschiedenen Mannschaften werden zusammengefasst (normalisierter Link).
@@ -65,7 +74,7 @@ Spieler finden Trainingsvideos auf TikTok, Instagram oder YouTube und teilen sie
 - **Server pausiert:** Auf dem kostenlosen Tarif pausiert Supabase ein Projekt nach etwa 7 Tagen ohne Zugriff. Der Workflow „Datenbank wach halten“ (GitHub → Actions) fragt alle 3 Tage kurz ab. Prüfe dort gelegentlich, ob er grün ist. Ist das Projekt doch pausiert: im Supabase-Dashboard auf „Restore project“ klicken, nach ein paar Minuten läuft alles wieder. Die App zeigt in der Zeit „Keine Verbindung“ und geht nicht in den Demo-Modus.
 - **Keine automatischen Backups** im kostenlosen Tarif. Darum: „Team → Sichern“ in der App nutzen (Coach, z. B. monatlich).
 - **Migration lässt sich nicht über den KI-Zugang einspielen** (Rückfrage läuft ab, weil Änderungen wie `drop` bestätigt werden müssen): Datei aus `supabase/migrations/` öffnen, im Supabase-Dashboard unter „SQL Editor“ einfügen und auf „Run“ klicken. Danach die Datei im Repo als angewendet führen.
-- **Ausstehend:** `0015_multi_team_push.sql` (mehrere Mannschaften pro Gerät mit Benachrichtigungen) ist noch nicht eingespielt.
+- **Ausstehend:** `0016_multi_team_push.sql` (mehrere Mannschaften pro Gerät mit Benachrichtigungen) ist noch nicht eingespielt.
 - Fehler suchen: Dashboard → „Logs“ (Postgres, API) und „Advisors“. Die Hinweise „RLS enabled, no policy“ und „SECURITY DEFINER function executable“ sind Absicht: Alle Tabellen sind gesperrt, der Zugriff läuft nur über die Funktionen mit Gerätetoken.
 
 ## Aufbau
@@ -77,7 +86,7 @@ mobile/                   Native App (Expo SDK 58): WebView auf die Web-App + Te
   app.json / app.config.js  App-Konfiguration, Teilen-Erweiterung, Icons
   plugins/                eigener Config-Plugin (Name der iOS-Teilen-Erweiterung)
   eas.json                Build-Profile (preview = APK, production = Stores)
-supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0014
+supabase/migrations/      Datenbank-Schema und Funktionen in Reihenfolge 0001–0016
 .github/workflows/        „App bauen“ (Expo-Cloud) und „Datenbank wach halten“ (alle 3 Tage)
 SPEC.md                   Lastenheft
 ANLEITUNG-APP.md          Konten anlegen, App bauen, verteilen

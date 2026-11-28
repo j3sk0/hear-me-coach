@@ -202,8 +202,8 @@ const CFG = {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // @@CONTENT-START (generiert von tools/build_content.py, nicht von Hand ändern)
-const APP_VERSION = "1.7.1";
-const CHANGELOG = [{"v": "1.7.1", "date": "28.11.2026", "title": "Stabilere Verbindung", "items": ["Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.", "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.", "Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht."]}, {"v": "1.7.0", "date": "28.11.2026", "title": "Anleitung, Backup und Neuigkeiten", "items": ["Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.", "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.", "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.", "Versionsverlauf und Hinweis „Neu in dieser Version“."]}, {"v": "1.6.0", "date": "28.11.2026", "title": "Mannschaft und Zufallstraining", "items": ["Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.", "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]}, {"v": "1.5.0", "date": "28.11.2026", "title": "Entdecken", "items": ["Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.", "Coach: Teilnahme lässt sich unter „Team“ abschalten."]}, {"v": "1.4.0", "title": "Einladen und Zugangscode", "items": ["Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.", "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.", "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]}, {"v": "1.3.0", "title": "App und Benachrichtigungen", "items": ["Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.", "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]}, {"v": "1.2.0", "title": "Training und Statistik", "items": ["Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.", "„Gemacht“ pro Übung und persönliche Statistik.", "Anmeldung ohne E-Mail per Zugangscode."]}, {"v": "1.1.0", "title": "Design", "items": ["Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.", "Heller und dunkler Modus, bessere Darstellung am PC."]}, {"v": "1.0.0", "title": "Beta", "items": ["Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.", "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.", "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]}];
+const APP_VERSION = "1.8.0";
+const CHANGELOG = [{"v": "1.8.0", "date": "28.11.2026", "title": "Administrator über allen Vereinen", "items": ["Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.", "Das Passwort legt der Administrator beim ersten Mal selbst an. Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.", "Der Administrator sieht alle Vereine mit Kennzahlen und kann Rollen ändern (Coach oder Spieler). Eigene Aktionen wie Upvote, Teilen oder Bewerten sind für ihn gesperrt.", "Den Zugang findest du unten auf der Startseite und im Reiter „Team“: „Administrator-Zugang“."]}, {"v": "1.7.1", "date": "28.11.2026", "title": "Stabilere Verbindung", "items": ["Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.", "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.", "Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht."]}, {"v": "1.7.0", "date": "28.11.2026", "title": "Anleitung, Backup und Neuigkeiten", "items": ["Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.", "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.", "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.", "Versionsverlauf und Hinweis „Neu in dieser Version“."]}, {"v": "1.6.0", "date": "28.11.2026", "title": "Mannschaft und Zufallstraining", "items": ["Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.", "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]}, {"v": "1.5.0", "date": "28.11.2026", "title": "Entdecken", "items": ["Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.", "Coach: Teilnahme lässt sich unter „Team“ abschalten."]}, {"v": "1.4.0", "title": "Einladen und Zugangscode", "items": ["Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.", "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.", "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]}, {"v": "1.3.0", "title": "App und Benachrichtigungen", "items": ["Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.", "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]}, {"v": "1.2.0", "title": "Training und Statistik", "items": ["Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.", "„Gemacht“ pro Übung und persönliche Statistik.", "Anmeldung ohne E-Mail per Zugangscode."]}, {"v": "1.1.0", "title": "Design", "items": ["Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.", "Heller und dunkler Modus, bessere Darstellung am PC."]}, {"v": "1.0.0", "title": "Beta", "items": ["Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.", "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.", "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]}];
 const GUIDES = {"coach": {"title": "Anleitung für Coaches", "steps": [{"icon": "👋", "title": "So läuft es ab", "text": ["Deine Spieler teilen Trainingsvideos in einen gemeinsamen **Pool**. Die Mannschaft **upvotet**, was sie trainieren will. Ab einer Schwelle landet ein Video bei dir. Du nimmst es **ins Training** auf und plant daraus eine Einheit.", "Die nächsten Schritte zeigen dir, wo du was findest. Über das **?** oben rechts kommst du jederzeit zurück."]}, {"icon": "📲", "title": "Mitspieler einladen", "text": ["Im Reiter **Team** findest du ganz oben den QR-Code und den Einladungslink. Wer ihn öffnet, gibt nur noch seinen Namen ein.", "Der **Spieler-Code** ist für die Mannschaft. Den **Co-Trainer-Code** (weiter unten) gibst du nur an andere Trainer. Ohne Code kommt niemand rein."], "tab": "team", "act": "invite", "go": "Einladung zeigen"}, {"icon": "🔗", "title": "Videos teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, dann hier auf **+ Link teilen** tippen. Der Link wird erkannt. Wähle eine Kategorie und sende ihn ab.", "Auf dem PC reicht Einfügen mit Strg+V, egal wo du in der App bist."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Pool und Upvotes", "text": ["Im **Pool** sieht jeder die Videos und kann sie upvoten. Eigene Videos lassen sich nicht upvoten. Wer anonym teilt, bleibt für Mitspieler unsichtbar, du siehst es immer.", "Wie viele Upvotes nötig sind, stellst du unter **Team → Coach-Einstellungen** ein."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "⭐", "title": "Videos prüfen", "text": ["Im Reiter **Coach** liegen die Videos, die die Schwelle erreicht haben, oben. Gib Sterne, schreibe eine Notiz (privat oder für alle) und entscheide: **Ins Training**, **Angeschaut** oder **Ablehnen** mit Grund.", "Die Mannschaft sieht, was aus ihren Videos wurde."], "tab": "coach", "go": "Coach-Reiter öffnen"}, {"icon": "📋", "title": "Training planen", "text": ["Im Reiter **Training** erstellst du mit **+ Neue Einheit** einen Plan: Datum, Ort und Übungen aus den aufgenommenen Videos mit Minuten.", "Keine Zeit? **🎲 Zufall** wählt Videos mit mindestens so vielen Upvotes, wie du vorgibst, und sortiert sie nach euren Kategorien. Du kannst alles ändern.", "Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorher bleibt es ein Entwurf nur für dich."], "tab": "training", "act": "random", "go": "Zufallstraining testen"}, {"icon": "✅", "title": "Nach dem Training", "text": ["Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.", "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. **Entdecken** zeigt, was andere Mannschaften trainieren."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔐", "title": "Zugangscode und Backup", "text": ["Speichere deinen **persönlichen Zugangscode** (Notizen oder Bildschirmfoto). Ohne ihn kommst du nach einem Gerätewechsel nicht mehr in dein Profil.", "Unter **Team → Sichern** lädst du die ganze Mannschaft als Backup herunter. Das lohnt sich zum Beispiel einmal im Monat."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}, "player": {"title": "Anleitung für Mitglieder", "steps": [{"icon": "👋", "title": "Willkommen im Team", "text": ["Hier sammelt die Mannschaft Trainingsvideos aus TikTok, Instagram und YouTube. Ihr stimmt ab, was ihr trainieren wollt. Der Coach wählt aus und plant das Training.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Du hast einen **persönlichen Zugangscode** bekommen. Speichere ihn in den Notizen oder mit einem Bildschirmfoto.", "Damit meldest du dich auf einem neuen Handy oder in der App wieder an. Ohne Code sind deine Videos und Upvotes weg."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Ein Video teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, hier auf **+ Link teilen** tippen. Kategorie wählen, absenden. Auf Wunsch anonym, nur der Coach sieht dann deinen Namen."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Upvoten", "text": ["Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.", "Unter **Meine** siehst du, was aus deinen Videos geworden ist."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "📋", "title": "Training und Bewertung", "text": ["Im Reiter **Training** steht der nächste Plan des Coaches mit den Übungen. Nach dem Training kannst du es bewerten, der Coach sieht dein Feedback ohne Namen.", "Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**."], "tab": "training", "go": "Training öffnen"}, {"icon": "👥", "title": "Mannschaft und Entdecken", "text": ["Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. **Entdecken** zeigt, was andere Mannschaften derselben Sportart gerade beliebt finden."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔔", "title": "Benachrichtigungen", "text": ["In der App bekommst du Hinweise zu neuen Plänen, Upvotes und der Bewertung nach dem Training. Unter **Team → Benachrichtigungen** stellst du ein, was du willst. Nachts ist Ruhe."], "tab": "team", "act": "prefs", "go": "Einstellungen öffnen"}]}, "solo": {"title": "Anleitung für dein Training", "steps": [{"icon": "👋", "title": "Dein Training allein", "text": ["Sammle Übungsvideos aus TikTok, Instagram und YouTube, ordne sie nach Kategorien (zum Beispiel Brust, Beine) und halte fest, was du gemacht hast.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Speichere deinen **persönlichen Zugangscode**. Damit bekommst du deine Sammlung auf jedem Gerät zurück."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Videos speichern", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Link kopieren, hier **+ Video speichern** tippen, Kategorie wählen."], "tab": "all", "act": "share", "go": "Video speichern"}, {"icon": "⭐", "title": "Bewerten und sortieren", "text": ["Gib Sterne direkt auf der Karte, markiere **Favorit / Okay / Nicht meins** und sortiere nach Bewertung, Neu oder Häufigkeit."], "tab": "all", "go": "Sammlung öffnen"}, {"icon": "✅", "title": "Gemacht und Statistik", "text": ["Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statistik** siehst du Trainingstage, Wochen in Folge und welche Kategorien du bevorzugst."], "tab": "stats", "go": "Statistik öffnen"}, {"icon": "🔍", "title": "Entdecken und Backup", "text": ["**Entdecken** zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Sichern** lädst du deine Daten als Datei herunter."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}};
 // @@CONTENT-END
 const store = {
@@ -212,13 +212,13 @@ const store = {
   del(k){ try { localStorage.removeItem('hmc_'+k); } catch {} }
 };
 const ERR = {name_taken:'Den Namen gibt es in der Mannschaft schon. Ergänze Nachnamen, Initial oder Spitznamen.', invalid_name:'Bitte einen Namen eingeben.', not_ratable:'Bewerten geht erst ab Trainingsbeginn.', invalid_code:'Code nicht gefunden.', not_authorized:'Bitte neu anmelden.', invalid_login:'Zugangscode nicht gefunden. Bitte genau prüfen.', invalid_key:'Teilen-Schlüssel ungültig.', invalid_url:'Das sieht nicht wie ein Link aus.',
-  own_post:'Eigene Beiträge kannst du nicht upvoten.', coach_only:'Nur für den Coach.', not_allowed:'Das darfst du nicht.', not_found:'Beitrag nicht gefunden.'};
+  own_post:'Eigene Beiträge kannst du nicht upvoten.', coach_only:'Nur für den Coach.', not_allowed:'Das darfst du nicht.', not_found:'Beitrag nicht gefunden.', admin_not_allowed:'Als Administrator geht das nicht. Das ist nur für Mitglieder.', admin_required:'Administrator-Sitzung abgelaufen. Bitte neu anmelden.', no_coach:'In diesem Verein gibt es keinen Coach.', last_coach:'Der letzte Coach kann nicht zum Spieler gemacht werden.'};
 const STATUS = {new:'Neu', relevant:'Beim Coach', seen:'Angeschaut', adopted:'Ins Training aufgenommen', rejected:'Abgelehnt'};
 const PL = {tiktok:'TikTok', instagram:'Instagram', youtube:'YouTube', facebook:'Facebook', web:'Link'};
 
 // ---------- backend: Supabase RPC ----------
 const NETERR = 'Keine Verbindung zum Server. Prüfe dein Internet und versuche es gleich noch einmal.';
-const READ_FN = /^(list_|whoami|team_|discover|get_|export_)/;   // safe to repeat; writes are never repeated automatically
+const READ_FN = /^(list_|whoami|team_|discover|get_|export_|admin_status|admin_list_|admin_team_)/;   // safe to repeat; writes are never repeated automatically
 const netError = () => Object.assign(new Error(NETERR), {net:true});
 const remote = {
   async call(fn, args){
@@ -551,7 +551,7 @@ function bindSportPicker(id = 'sp'){
   return () => sel.value === '__other' ? o.value.trim() : sel.value;
 }
 const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); };
-const token = () => demo ? 'demo' : store.get('token');
+const token = () => demo ? 'demo' : (S.adm && S.admTeam ? store.get('admin_token') : store.get('token'));
 
 async function load(){
   try {
@@ -564,15 +564,16 @@ async function load(){
     }
     if (S.tab === 'training' && S.me.team.mode === 'team') { S.sessions = await api.call('list_sessions', {p_token:token()}); if (S.me.role === 'coach' ? S.sessions.length : 1) markGuide(S.me.role === 'coach' ? 'plan' : 'train'); }
     if (S.tab === 'stats') markGuide('stats');
-    if (S.tab === 'team' && S.me.team.mode === 'team' && !demo) S.prefs = await api.call('get_notify_prefs', {p_token:token()}).catch(() => null);
+    if (S.tab === 'team' && S.me.team.mode === 'team' && !demo && !S.adm) S.prefs = await api.call('get_notify_prefs', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team') S.overview = await api.call('team_overview', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team' && S.me.role === 'coach') S.members = await api.call('list_members', {p_token:token()}).catch(() => null);
     S.offlineToast = false;
-    if (!load.told) { load.told = true; nativeLoggedIn(); }
+    if (!load.told && !S.adm) { load.told = true; nativeLoggedIn(); }
     render();
-    if (!load.newsDone) { load.newsDone = true; maybeNews(); }
+    if (!load.newsDone && !S.adm) { load.newsDone = true; maybeNews(); }
   } catch (e) {
-    if (/neu anmelden/.test(e.message)) { if (!demo) store.del('token'); S.me = null; render(); }
+    if (S.adm && /Administrator-Sitzung/.test(e.message)) { adminDrop(); toast(e.message); }
+    else if (/neu anmelden/.test(e.message)) { if (!demo) store.del('token'); S.me = null; render(); }
     else if (e.net) { if (!S.offlineToast) { S.offlineToast = true; toast(e.message); } }
     else toast(e.message);
   }
@@ -594,6 +595,7 @@ function sortList(list){
 
 function render(){
   const app = $('#app');
+  if (S.adm && !S.admTeam) { applyTheme(null); app.innerHTML = adminHome(); bindAdminHome(); bindMode(); return; }
   if (!S.me) { applyTheme(null); app.innerHTML = onboarding(); bindOnboarding(); bindMode(); return; }
   const coach = S.me.role === 'coach', solo = isSolo(), theme = applyTheme(S.me.team);
   const relevantOpen = S.posts.filter(p => p.status === 'relevant').length;
@@ -627,14 +629,15 @@ function render(){
       <div class="names"><h1>${esc(S.me.team.name)}</h1>
         <div class="sub">${esc(S.me.team.sport)} · ${esc(S.me.name)}${solo ? '' : ' · ' + (coach ? 'Coach' : 'Spieler')} · Hear Me Coach</div></div>${helpBtn()}${modeBtn()}</header>
     <nav class="tabs" role="tablist">${tabs.map(([k,l,n]) => `<button class="tab" role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('')}</nav>
-    <main>${codeBanner()}${S.tab === 'team' || S.tab === 'stats' ? '' : installBanner()}${['pool', 'all', 'coach'].includes(S.tab) ? guideCard() : ''}${body}</main>
-    <button class="fab" id="fab">${solo ? '+ Video speichern' : '+ Link teilen'}</button>`;
+    <main>${S.adm ? admBanner() : codeBanner()}${S.adm || S.tab === 'team' || S.tab === 'stats' ? '' : installBanner()}${!S.adm && ['pool', 'all', 'coach'].includes(S.tab) ? guideCard() : ''}${body}</main>
+    ${S.adm ? '' : `<button class="fab" id="fab">${solo ? '+ Video speichern' : '+ Link teilen'}</button>`}`;
   app.querySelectorAll('[data-tab]').forEach(b => b.onclick = async () => { S.tab = b.dataset.tab; S.cat = '';
     if (S.tab === 'stats' || S.tab === 'training' || S.tab === 'team' || S.tab === 'discover') return load().then(() => scrollTo(0, 0));
     render(); scrollTo(0,0); });
   app.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { S.cat = b.dataset.f; render(); });
   const so = $('#sort'); if (so) so.onchange = () => { S.sort = so.value; render(); };
-  $('#fab').onclick = () => openShare('');
+  if ($('#fab')) $('#fab').onclick = () => openShare('');
+  if (S.adm) $('#admBack').onclick = adminBack;
   bindPosts(); bindMode(); bindHelp(); bindInstall(); if (S.tab === 'training') bindSessions(); if (S.tab === 'discover') bindDiscover(); if (S.tab === 'team') bindTeam();
 }
 
@@ -1098,13 +1101,17 @@ function teamView(coach){
           <li>Fertig. Zum Weitergeben: Kurzbefehl teilen → <b>iCloud-Link kopieren</b>. Vorher beim Feld p_key „Beim Import fragen“ einstellen, dann fragt der Kurzbefehl jeden nach seinem eigenen Schlüssel.</li></ol></details></section>`;
   const membersBox = coach && !solo ? `<section class="card"><h2 style="font-size:26px">Mitglieder${S.members ? ` (${S.members.length})` : ''}</h2>
       ${S.members ? membersList() : '<p class="small">Wird geladen …</p>'}</section>` : '';
-  return `${solo ? '' : teamOverview()}${invite}${membersBox}${access}${notifyBox()}${coachBox}${backupBox()}${helpCard()}${IS_ANDROID || IN_APP ? '' : shortcut}
+  const out = `${solo ? '' : teamOverview()}${invite}${membersBox}${access}${notifyBox()}${coachBox}${backupBox()}${helpCard()}${IS_ANDROID || IN_APP ? '' : shortcut}
     <section class="card"><h2 style="font-size:26px">So speicherst du ein Video</h2>
       <p><b>Android:</b> App installieren (Chrome-Menü ⋮ → „App installieren“). Danach in TikTok oder Instagram auf <i>Teilen</i> tippen und <b>Hear Me Coach</b> wählen.</p>
       <p><b>iPhone:</b> Kurzbefehl „Hear Me Coach“ nutzen (siehe oben) oder im Video <i>Teilen → Link kopieren</i> und hier „${solo ? '+ Video speichern' : '+ Link teilen'}“ antippen. Dort auf „Einfügen“ tippen.</p>
       ${solo ? '' : '<p class="small">Anonym geteilte Links zeigen Mitspielern keinen Namen. Der Coach sieht immer, wer etwas geteilt hat.</p>'}</section>
     <section class="card"><button class="btn alt" id="leave">${solo ? 'Sammlung löschen' : 'Mannschaft verlassen'}</button>
       <p class="small">${solo ? 'Löscht dein Profil, deine Videos und deine Statistik.' : 'Löscht dein Profil und deine geteilten Links.'}</p></section>`;
+  if (!S.adm) return out + (solo ? '' : '<p class="small" style="text-align:center;margin-top:18px"><a class="link" href="#" id="admEnter">Administrator-Zugang</a></p>');   // administrator: no personal sections (own code, notifications, leaving, sharing key)
+  return out.replace(/<section class="card" id="secAccess">[\s\S]*?<\/section>/, '').replace(/<section class="card" id="secNotify">[\s\S]*?<\/section>/, '')
+    .replace(/<section class="card"><h2[^>]*>iPhone: Teilen mit einem Tipp[\s\S]*?<\/section>/, '').replace(/<section class="card"><h2[^>]*>So speicherst du ein Video[\s\S]*?<\/section>/, '')
+    .replace(/<section class="card"><button class="btn alt" id="leave">[\s\S]*?<\/section>/, '');
 }
 function teamOverview(){
   const o = S.overview; if (!o) return '';
@@ -1185,12 +1192,12 @@ function bindTeam(){
       try { await api.call('delete_category', {p_token:token(), p_name:b.dataset.delcat}); await load(); } catch (e) { toast(e.message); } });
   }
   const sd = $('#shareDisc'); if (sd) sd.onchange = async () => { try { await api.call('set_share_discover', {p_token:token(), p_on:sd.checked}); toast(sd.checked ? 'Ihr seid in „Entdecken“ dabei.' : 'Eure Videos erscheinen nicht mehr in „Entdecken“.'); } catch (e) { sd.checked = !sd.checked; toast(e.message); } };
-  $('#saveName').onclick = async () => { const v = $('#myName').value.trim(); if (!v || v === S.me.name) return;
+  ($('#saveName') || {}).onclick = async () => { const v = $('#myName').value.trim(); if (!v || v === S.me.name) return;
     try { await api.call('rename_me', {p_token:token(), p_name:v}); toast('Name geändert'); await load(); } catch (e) { toast(e.message); } };
   const cm = $('#cpMyCode'); if (cm) cm.onclick = async () => { try { await navigator.clipboard.writeText(store.get('login_code')); toast('Code kopiert'); } catch { toast(store.get('login_code')); } };
-  $('#newCode').onclick = () => confirmSheet('Neuen Zugangscode erzeugen?', 'Der bisherige Code funktioniert danach nicht mehr. Angemeldete Geräte bleiben angemeldet.', 'Erzeugen', async () => {
+  ($('#newCode') || {}).onclick = () => confirmSheet('Neuen Zugangscode erzeugen?', 'Der bisherige Code funktioniert danach nicht mehr. Angemeldete Geräte bleiben angemeldet.', 'Erzeugen', async () => {
     const c = await api.call('new_login_code', {p_token:token()}); showCodeSheet(c, false); return 'keep'; });
-  $('#logoutBtn').onclick = () => confirmSheet('Auf diesem Gerät abmelden?', store.get('login_code') ? `Zum Wiederanmelden brauchst du deinen Zugangscode: ${store.get('login_code')}` : 'Zum Wiederanmelden brauchst du deinen Zugangscode. Erzeuge vorher einen, falls du ihn nicht hast.', 'Abmelden', async () => {
+  ($('#logoutBtn') || {}).onclick = () => confirmSheet('Auf diesem Gerät abmelden?', store.get('login_code') ? `Zum Wiederanmelden brauchst du deinen Zugangscode: ${store.get('login_code')}` : 'Zum Wiederanmelden brauchst du deinen Zugangscode. Erzeuge vorher einen, falls du ihn nicht hast.', 'Abmelden', async () => {
     if (demo) { demoHooks.fresh(); return; }
     if (store.get('push_token')) await api.call('unregister_push', {p_push_token:store.get('push_token')}).catch(() => {});
     await api.call('logout', {p_token:token()}).catch(() => {}); store.del('token'); S.me = null; load.told = false; toNative({type:'loggedOut'}); render(); });
@@ -1200,7 +1207,7 @@ function bindTeam(){
         <p class="small">Gilt nur zum Teilen. Ein neuer Schlüssel ersetzt den alten.</p>`;
       $('#cpKey').onclick = async () => { try { await navigator.clipboard.writeText(k); toast('Schlüssel kopiert'); } catch { toast(k); } };
     } catch (e) { toast(e.message); } };
-  $('#leave').onclick = () => confirmSheet('Mannschaft verlassen?', 'Dein Profil und alle deine geteilten Links werden gelöscht.', 'Verlassen', async () => {
+  ($('#leave') || {}).onclick = () => confirmSheet('Mannschaft verlassen?', 'Dein Profil und alle deine geteilten Links werden gelöscht.', 'Verlassen', async () => {
     if (demo) { demoHooks.fresh(); return; }
     await api.call('leave_team', {p_token:token()}); store.del('token'); store.del('login_code'); S.me = null; render(); });
 }
@@ -1328,7 +1335,7 @@ function onboarding(){
       <form id="soloForm"><label for="sn">Dein Name</label><input id="sn" type="text" maxlength="40" required>
         <label for="ssp">Sportart</label>${sportPicker('Kraftsport', 'ssp')}
         <div class="row" style="margin-top:14px"><button class="btn">Sammlung starten</button></div></form></section>
-    <p class="small">Kein Passwort nötig: Nach dem Beitreten bekommst du einen persönlichen Zugangscode, mit dem du dich auf jedem Gerät wieder anmeldest.</p></main>`;
+    <p class="small">Kein Passwort nötig: Nach dem Beitreten bekommst du einen persönlichen Zugangscode, mit dem du dich auf jedem Gerät wieder anmeldest.</p><p class="small" style="text-align:center;margin-top:18px"><a class="link" href="#" id="admEnter">Administrator-Zugang</a></p></main>`;
 }
 function inviteOnboarding(){
   const t = S.invite;
@@ -1345,7 +1352,7 @@ function inviteOnboarding(){
       <form id="loginForm"><label for="lc">Mit deinem Zugangscode anmelden</label>
         <input id="lc" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="20" required>
         <div class="row" style="margin-top:12px"><button class="btn">Anmelden</button></div></form></section>
-    <p class="small"><a class="link" href="${esc(APP_URL)}">Andere Mannschaft oder allein trainieren?</a></p></main>`;
+    <p class="small"><a class="link" href="${esc(APP_URL)}">Andere Mannschaft oder allein trainieren?</a></p><p class="small" style="text-align:center;margin-top:18px"><a class="link" href="#" id="admEnter">Administrator-Zugang</a></p></main>`;
 }
 function bindOnboarding(){
   const done = (r, fresh) => { S.invite = null; if (!demo) store.set('token', r.token);
@@ -1472,6 +1479,101 @@ function handleShare(){
   if (pendingShare && S.me) { const u = pendingShare; pendingShare = ''; openShare(u); }
 }
 
+// ---------- Administrator (above all coaches) ----------
+const admTok = () => store.get('admin_token');
+const AERR = {bad_password:'Passwort falsch.', bad_setup_code:'Einrichtungscode falsch.', weak_password:'Das Passwort braucht mindestens 10 Zeichen.', already_configured:'Es gibt schon ein Administrator-Passwort. Bitte anmelden.', not_configured:'Es ist noch kein Passwort angelegt.', locked:'Zu viele Versuche. Bitte in ein paar Minuten noch einmal.'};
+const aerr = r => (AERR[r.error] || 'Fehler') + (r.error === 'locked' && r.minutes ? ` (noch ca. ${r.minutes} Min.)` : '');
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#admEnter')) { e.preventDefault(); openAdminAccess(); } });
+function adminDrop(){ store.del('admin_token'); store.del('adm_on'); S.adm = false; S.admTeam = null; S.admTeams = null; S.me = null; S.posts = []; if (store.get('token')) load(); else render(); }
+async function adminBoot(){
+  try { S.admTeams = await api.call('admin_list_teams', {p_admin_token:admTok()}); }
+  catch (e) { if (!e.net) { store.del('admin_token'); store.del('adm_on'); } S.adm = false; return false; }
+  S.adm = true; S.admTeam = null; S.me = null; store.set('adm_on', true); return true;
+}
+async function openAdminAccess(){
+  if (demo) return toast('Im Demo-Modus nicht verfügbar.');
+  if (admTok() && await adminBoot()) { render(); scrollTo(0, 0); return; }
+  let st; try { st = await api.call('admin_status', {}); } catch (e) { return toast(e.message); }
+  if (st.configured) {
+    sheet(`<h2>Administrator</h2><p class="small">Du bekommst Einblick in alle Vereine und kannst dort wie ein Coach arbeiten.</p>
+      <form id="admForm"><label for="ap">Passwort</label><input id="ap" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:14px"><button class="btn acc">Anmelden</button><button type="button" class="btn alt" data-close>Abbrechen</button></div></form>`);
+    $('#admForm').onsubmit = e => { e.preventDefault(); adminAuth('admin_login', {p_password:$('#ap').value}); };
+  } else {
+    sheet(`<h2>Administrator einrichten</h2>
+      <p>Du legst jetzt das Passwort an. Den einmaligen <b>Einrichtungscode</b> findest nur du im Supabase-Dashboard: <b>Table Editor → admin_setup</b>.</p>
+      <form id="admForm"><label for="asc">Einrichtungscode</label><input id="asc" type="text" autocomplete="off" required placeholder="XXXX-XXXX-XXXX">
+      <label for="ap">Neues Passwort (mindestens 10 Zeichen)</label><input id="ap" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="ap2">Passwort wiederholen</label><input id="ap2" type="password" autocomplete="new-password" minlength="10" required>
+      <div class="row" style="margin-top:14px"><button class="btn acc">Passwort anlegen</button><button type="button" class="btn alt" data-close>Abbrechen</button></div></form>`);
+    $('#admForm').onsubmit = e => { e.preventDefault();
+      if ($('#ap').value !== $('#ap2').value) return toast('Die Passwörter sind nicht gleich.');
+      adminAuth('admin_setup', {p_setup_code:$('#asc').value, p_password:$('#ap').value}); };
+  }
+}
+async function adminAuth(fn, args){
+  try {
+    const r = await api.call(fn, args);
+    if (!r.ok) return toast(aerr(r));
+    store.set('admin_token', r.token); closeSheet();
+    if (await adminBoot()) { render(); scrollTo(0, 0); toast('Als Administrator angemeldet'); }
+  } catch (e) { toast(e.message); }
+}
+async function adminRefresh(){ try { S.admTeams = await api.call('admin_list_teams', {p_admin_token:admTok()}); } catch (e) { if (/Administrator-Sitzung/.test(e.message)) return adminDrop(); toast(e.message); } render(); }
+async function adminEnter(id){
+  try { await api.call('admin_enter', {p_admin_token:admTok(), p_team_id:id}); } catch (e) { return toast(e.message); }
+  S.admTeam = S.admTeams.find(t => t.id === id); S.me = null; S.posts = []; S.members = null; S.overview = null; S.tab = 'coach'; S.cat = '';
+  await load(); scrollTo(0, 0);
+}
+async function adminBack(){
+  S.admTeam = null; S.me = null; S.posts = [];
+  api.call('admin_leave', {p_admin_token:admTok()}).catch(() => {});
+  await adminRefresh(); scrollTo(0, 0);
+}
+function admBanner(){
+  return `<section class="card install" id="admBanner"><h3>Administrator-Ansicht</h3>
+    <p>Du bist als Administrator in <b>${esc(S.me.team.name)}</b> und hast Coach-Rechte. Eigene Aktionen wie Upvote, Teilen oder Bewerten gibt es hier nicht.</p>
+    <div class="row"><button class="btn acc" id="admBack">Zur Vereinsübersicht</button></div></section>`;
+}
+function adminHome(){
+  const ts = S.admTeams || [], ago = d => d ? fmtDay(d) : 'noch nichts';
+  return `<main><section class="hero"><div class="row" style="gap:12px">${LOGO.replace('class="mark"', 'class="mark" style="width:56px;height:56px"')}<h1>Administrator</h1>${modeBtn()}</div>
+      <p>Alle Vereine auf einen Blick. Tippe auf „Öffnen“, um dort wie ein Coach alles zu sehen und einzustellen: Videos, Training, Farbe und Logo, Mitglieder.</p></section>
+    ${ts.length ? ts.map(t => `<section class="card admteam"><div class="row" style="gap:12px;flex-wrap:nowrap">
+        ${t.logo ? `<img class="logo" src="${esc(t.logo)}" alt="" style="width:44px;height:44px;border-radius:10px;background:#fff">` : `<span class="avatar" style="background:${esc(t.color || '#2f6f4f')}" aria-hidden="true">${esc((t.name.trim()[0] || '?').toUpperCase())}</span>`}
+        <div style="min-width:0"><h2 style="font-size:24px;margin:0">${esc(t.name)}</h2><div class="small">${esc(t.sport)} · ${t.members} Mitglieder · Coach: ${esc(t.coaches.join(', ') || '–')}</div></div></div>
+      <div class="mstats" style="margin-top:8px"><span>${t.posts} Videos</span><span>${t.waiting} beim Coach</span><span>${t.sessions} Trainings</span><span>zuletzt aktiv: ${ago(t.last_activity)}</span></div>
+      <div class="row" style="margin-top:10px"><button class="btn acc" data-aopen="${esc(t.id)}">Öffnen</button><button class="btn alt" data-amem="${esc(t.id)}">Mitglieder &amp; Rollen</button></div></section>`).join('')
+      : '<section class="card"><p>Noch keine Vereine angelegt.</p></section>'}
+    <section class="card"><h2 style="font-size:22px">Konto</h2><div class="row"><button class="btn alt" id="admPw">Passwort ändern</button><button class="btn alt" id="admOut">Administrator abmelden</button></div>
+      <p class="small">Solo-Sammlungen einzelner Personen sind privat und hier nicht sichtbar.</p></section></main>`;
+}
+function bindAdminHome(){
+  document.querySelectorAll('[data-aopen]').forEach(b => b.onclick = () => adminEnter(b.dataset.aopen));
+  document.querySelectorAll('[data-amem]').forEach(b => b.onclick = () => adminMembers(b.dataset.amem));
+  $('#admOut').onclick = async () => { await api.call('admin_logout', {p_admin_token:admTok()}).catch(() => {}); adminDrop(); toast('Abgemeldet'); };
+  $('#admPw').onclick = () => {
+    sheet(`<h2>Passwort ändern</h2><form id="pwForm"><label for="po">Bisheriges Passwort</label><input id="po" type="password" autocomplete="current-password" required>
+      <label for="pn">Neues Passwort (mindestens 10 Zeichen)</label><input id="pn" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="small">Auf anderen Geräten musst du dich danach neu anmelden.</p>
+      <div class="row" style="margin-top:14px"><button class="btn acc">Ändern</button><button type="button" class="btn alt" data-close>Abbrechen</button></div></form>`);
+    $('#pwForm').onsubmit = async e => { e.preventDefault();
+      try { const r = await api.call('admin_change_password', {p_admin_token:admTok(), p_old:$('#po').value, p_new:$('#pn').value}); if (!r.ok) return toast(aerr(r)); closeSheet(); toast('Passwort geändert'); } catch (err) { toast(err.message); } };
+  };
+}
+async function adminMembers(id){
+  let ms; try { ms = await api.call('admin_team_members', {p_admin_token:admTok(), p_team_id:id}); } catch (e) { return toast(e.message); }
+  const t = S.admTeams.find(x => x.id === id);
+  sheet(`<h2>${esc(t.name)}</h2><p class="small">Hier legst du fest, wer Coach ist. Es muss immer mindestens einen Coach geben.</p>
+    <ul class="mlist">${ms.map(m => `<li><div><b>${esc(m.name)}</b> <span class="chip">${m.role === 'coach' ? 'Coach' : 'Spieler'}</span>
+      <div class="small">seit ${fmtDay(m.joined)} · ${m.videos} Videos</div></div>
+      <div class="row"><button class="btn alt sm" data-arole="${esc(m.id)}" data-to="${m.role === 'coach' ? 'player' : 'coach'}">${m.role === 'coach' ? 'Zum Spieler machen' : 'Zum Coach machen'}</button></div></li>`).join('')}</ul>
+    <div class="row" style="margin-top:12px"><button class="btn alt" data-close>Schließen</button></div>`);
+  document.querySelectorAll('[data-arole]').forEach(b => b.onclick = async () => {
+    try { await api.call('admin_set_role', {p_admin_token:admTok(), p_member_id:b.dataset.arole, p_role:b.dataset.to}); toast('Rolle geändert'); await adminRefresh(); adminMembers(id); }
+    catch (e) { toast(e.message); } });
+}
+
 // ---------- start ----------
 async function start(){
   const q = new URLSearchParams(location.search);
@@ -1523,8 +1625,10 @@ async function start(){
   if (ic && !store.get('token')) {
     try { const t = await api.call('team_preview', {p_code:ic}); if (t) { S.invite = t; S.inviteCode = ic; } else toast('Einladungs-Code nicht gefunden. Frag deinen Coach nach dem richtigen Link.'); } catch {}
   }
-  if (store.get('token')) { await load(); handleShare(); } else render();
-  setInterval(() => { if (S.me && !document.hidden && !$('#sheet').classList.contains('open')) load(); }, 20000);
+  if (admTok() && store.get('adm_on') && await adminBoot()) render();
+  else if (store.get('token')) { await load(); handleShare(); } else render();
+  if (q.has('admin')) { history.replaceState(null, '', location.pathname); if (!S.adm) openAdminAccess(); }
+  setInterval(() => { if ((S.me || S.adm) && !document.hidden && !$('#sheet').classList.contains('open')) { if (S.adm && !S.admTeam) adminRefresh(); else if (S.me) load(); } }, 20000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && S.me) load(); });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }

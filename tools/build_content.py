@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.7.1"
+VERSION = "1.8.0"
 
 CHANGELOG = [
+ {"v":"1.8.0","date":"28.11.2026","title":"Administrator über allen Vereinen","items":[
+   "Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.",
+   "Das Passwort legt der Administrator beim ersten Mal selbst an. Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.",
+   "Der Administrator sieht alle Vereine mit Kennzahlen und kann Rollen ändern (Coach oder Spieler). Eigene Aktionen wie Upvote, Teilen oder Bewerten sind für ihn gesperrt.",
+   "Den Zugang findest du unten auf der Startseite und im Reiter „Team“: „Administrator-Zugang“."]},
  {"v":"1.7.1","date":"28.11.2026","title":"Stabilere Verbindung","items":[
    "Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.",
    "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.",

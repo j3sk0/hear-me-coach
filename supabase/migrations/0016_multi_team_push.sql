@@ -1,3 +1,4 @@
+-- Apply AFTER 0015_admin (needs _guard_not_admin).
 -- One person can be in several teams on the same phone (one profile per team).
 -- A device (push token) may therefore be registered for several members at once.
 alter table push_device drop constraint push_device_pkey;
@@ -7,6 +8,7 @@ create or replace function register_push(p_token text, p_push_token text, p_plat
 returns void language plpgsql volatile security definer set search_path = '' as $$
 declare m public.member := public._me(p_token);
 begin
+  perform public._guard_not_admin(p_token);
   insert into public.push_device (push_token, member_id, platform) values (p_push_token, m.id, p_platform)
   on conflict (push_token, member_id) do update set platform = excluded.platform, last_seen = now();
   insert into public.notify_pref (member_id) values (m.id) on conflict do nothing;
