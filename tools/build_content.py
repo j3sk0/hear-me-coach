@@ -5,9 +5,12 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.14.0"
+VERSION = "1.15.0"
 
 CHANGELOG = [
+ {"v":"1.15.0","date":"29.11.2026","title":"Besser auf dem iPhone","items":[
+   "Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.",
+   "iPhone: Der Kurzbefehl „Hear Me Coach“ steht jetzt oben im Reiter „Team“, bis er eingerichtet ist. Damit teilst du direkt aus Instagram und TikTok, ohne Kopieren."]},
  {"v":"1.14.0","date":"29.11.2026","title":"Weiterempfehlen, bewerten, Fehler melden","items":[
    "Neu oben rechts: ↗ Teilen. Damit gibst du die App mit Kurzvideo, Link, WhatsApp oder QR-Code an andere Mannschaften weiter.",
    "Du kannst die App jetzt bewerten und Ideen oder Fehler direkt an den Entwickler schicken (unter ↗ oder unter „Hilfe und Version“).",

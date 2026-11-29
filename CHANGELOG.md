@@ -2,6 +2,11 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.15.0 (29.11.2026): Besser auf dem iPhone
+
+- Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.
+- iPhone: Der Kurzbefehl „Hear Me Coach“ steht jetzt oben im Reiter „Team“, bis er eingerichtet ist. Damit teilst du direkt aus Instagram und TikTok, ohne Kopieren.
+
 ## 1.14.0 (29.11.2026): Weiterempfehlen, bewerten, Fehler melden
 
 - Neu oben rechts: ↗ Teilen. Damit gibst du die App mit Kurzvideo, Link, WhatsApp oder QR-Code an andere Mannschaften weiter.
