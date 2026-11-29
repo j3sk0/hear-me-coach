@@ -2,6 +2,13 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.19.0 (29.11.2026): Trainingspläne mit Abschnitten und Vorlagen
+
+- Übungen im Trainingsplan bekommen Abschnitte wie Aufwärmen, Spiel oder Abschluss, auch mit eigenen Bezeichnungen.
+- Vorlagen: Speichere einen Plan mit eigenem Namen ohne Datum (z. B. „Standard Dienstag“) und plane ihn später mit einem Tipp für einen Tag ein.
+- Sichtbarkeit: Pläne bleiben geheim, bis du sie veröffentlichst. Beim Veröffentlichen entscheidest du, ob die Mannschaft benachrichtigt wird. Zurückziehen geht jederzeit.
+- Coach-Sammlung: Alle aufgenommenen Videos nach Kategorien gruppiert, Kategorie mit 🏷️ direkt änderbar.
+
 ## 1.18.0 (29.11.2026): Eigene Videos upvoten
 
 - Wenn du ein Video teilst, bekommt es automatisch deinen Upvote. Findest du später ein besseres, nimmst du ihn mit ▲ einfach wieder zurück.

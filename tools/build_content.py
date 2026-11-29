@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.18.0"
+VERSION = "1.19.0"
 
 CHANGELOG = [
+ {"v":"1.19.0","date":"29.11.2026","title":"Trainingspläne mit Abschnitten und Vorlagen","items":[
+   "Übungen im Trainingsplan bekommen Abschnitte wie Aufwärmen, Spiel oder Abschluss, auch mit eigenen Bezeichnungen.",
+   "Vorlagen: Speichere einen Plan mit eigenem Namen ohne Datum (z. B. „Standard Dienstag“) und plane ihn später mit einem Tipp für einen Tag ein.",
+   "Sichtbarkeit: Pläne bleiben geheim, bis du sie veröffentlichst. Beim Veröffentlichen entscheidest du, ob die Mannschaft benachrichtigt wird. Zurückziehen geht jederzeit.",
+   "Coach-Sammlung: Alle aufgenommenen Videos nach Kategorien gruppiert, Kategorie mit 🏷️ direkt änderbar."]},
  {"v":"1.18.0","date":"29.11.2026","title":"Eigene Videos upvoten","items":[
    "Wenn du ein Video teilst, bekommt es automatisch deinen Upvote. Findest du später ein besseres, nimmst du ihn mit ▲ einfach wieder zurück.",
    "Durchswipen: rechts = gut (Upvote), links = nicht so gut."]},
