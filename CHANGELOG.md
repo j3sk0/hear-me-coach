@@ -2,6 +2,11 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.18.0 (29.11.2026): Eigene Videos upvoten
+
+- Wenn du ein Video teilst, bekommt es automatisch deinen Upvote. Findest du später ein besseres, nimmst du ihn mit ▲ einfach wieder zurück.
+- Durchswipen: rechts = gut (Upvote), links = nicht so gut.
+
 ## 1.17.0 (29.11.2026): Durchswipen
 
 - Neu im Pool: „▶ Durchswipen“. Ein Video nach dem anderen ansehen und abstimmen: nach rechts wischen = Upvote, nach links = weiter. Geht auch mit den Knöpfen.

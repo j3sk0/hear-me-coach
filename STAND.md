@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.17.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.18.0)
 
 ## Links zum Verteilen
 
@@ -26,7 +26,8 @@
 - **Video-Player in der App:** Tippen aufs Vorschaubild spielt das Video direkt in der App ab, auch **ohne TikTok- oder Instagram-Konto**, und man kann im Player upvoten. Beim ersten Mal fragt der Player kurz nach (Datenschutz). Manche Videos erlauben kein Einbetten, dann hilft „In TikTok öffnen“, das geht im Browser auch ohne Konto.
 - **Weiterempfehlen für alle:** ↗ oben rechts öffnet Kurzvideo, Link, WhatsApp und QR-Code. Im Team-Reiter gibt es die Karte „App weiterempfehlen“. Nach einigen Starts fragt die App einmal freundlich nach einer Bewertung.
 - **Rückmeldungen:** Bewerten (Sterne), Ideen und Fehler melden (unter ↗ und „Hilfe und Version“). Unerwartete Fehler meldet die App automatisch. Alles landet beim Administrator unter „Rückmeldungen“, neue mit Zähler.
-- **Durchswipen:** Im Pool „▶ Durchswipen“: ein Video nach dem anderen, rechts wischen = Upvote, links = weiter (auch per Knopf oder Pfeiltasten).
+- **Eigene Videos:** Wer teilt, upvotet automatisch mit und kann den Upvote jederzeit zurücknehmen.
+- **Durchswipen:** Im Pool „▶ Durchswipen“: ein Video nach dem anderen, rechts wischen = gut (Upvote), links = nicht so gut (auch per Knopf oder Pfeiltasten).
 - **Kommentare:** zu jedem Video (💬 neben dem Upvote oder im Player), mit Upvotes auf Kommentare. Die besten stehen oben. Eigene löschen, der Coach darf jeden löschen.
 - **Entdecken:** beliebte Videos anderer Mannschaften, anonym.
 - **Konto ohne E-Mail:** Name + persönlicher Zugangscode zum Anmelden auf anderen Geräten. Doppelte Mitglieder kann der Coach zusammenführen.
@@ -38,7 +39,7 @@
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0020`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0021`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
