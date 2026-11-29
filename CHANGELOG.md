@@ -2,6 +2,12 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.17.0 (29.11.2026): Durchswipen
+
+- Neu im Pool: „▶ Durchswipen“. Ein Video nach dem anderen ansehen und abstimmen: nach rechts wischen = Upvote, nach links = weiter. Geht auch mit den Knöpfen.
+- Kommentare lassen sich beim Swipen öffnen, danach geht es beim selben Video weiter.
+- Tippst du bei deinem eigenen Video auf ▲, erklärt die App jetzt, warum du es nicht selbst upvoten kannst.
+
 ## 1.16.0 (29.11.2026): Mehrere Mannschaften
 
 - Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.

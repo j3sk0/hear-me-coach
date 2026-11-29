@@ -5,9 +5,13 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.16.0"
+VERSION = "1.17.0"
 
 CHANGELOG = [
+ {"v":"1.17.0","date":"29.11.2026","title":"Durchswipen","items":[
+   "Neu im Pool: „▶ Durchswipen“. Ein Video nach dem anderen ansehen und abstimmen: nach rechts wischen = Upvote, nach links = weiter. Geht auch mit den Knöpfen.",
+   "Kommentare lassen sich beim Swipen öffnen, danach geht es beim selben Video weiter.",
+   "Tippst du bei deinem eigenen Video auf ▲, erklärt die App jetzt, warum du es nicht selbst upvoten kannst."]},
  {"v":"1.16.0","date":"29.11.2026","title":"Mehrere Mannschaften","items":[
    "Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.",
    "„+ Weitere Mannschaft“: mit Einladungs-Code beitreten, neue Mannschaft anlegen oder mit dem Zugangscode einer anderen Mannschaft anmelden.",
