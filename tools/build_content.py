@@ -5,9 +5,12 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.21.1"
+VERSION = "1.22.0"
 
 CHANGELOG = [
+ {"v":"1.22.0","date":"29.11.2026","title":"Administrator kann löschen","items":[
+   "Der Administrator kann Mannschaften löschen. Zur Sicherheit muss er den Namen der Mannschaft eintippen.",
+   "Neue Liste „Vereine (Vorstand)“ im Administrator-Bereich. Beim Löschen eines Vereins bleiben die Mannschaften bestehen."]},
  {"v":"1.21.1","date":"29.11.2026","title":"Vorstands-Zugang dezenter","items":[
    "Der Link „Verein (Vorstand)“ steht nicht mehr auf der Startseite, sondern nur noch im Team-Reiter ganz unten. Für Vorstände ohne Mannschaft: Adresse der App mit ?verein am Ende öffnen."]},
  {"v":"1.21.0","date":"29.11.2026","title":"Verein und Vorstand","items":[

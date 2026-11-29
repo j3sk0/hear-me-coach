@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.21.1)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.22.0)
 
 ## Links zum Verteilen
 
@@ -41,7 +41,7 @@
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0024`. Die Edge Function `supabase/functions/ai-plan` ist die optionale KI-Hilfe für Trainingspläne (Schlüssel, Adresse und Modell trägt der Administrator unter „Hinweise & KI“ ein). Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0025`. Die Edge Function `supabase/functions/ai-plan` ist die optionale KI-Hilfe für Trainingspläne (Schlüssel, Adresse und Modell trägt der Administrator unter „Hinweise & KI“ ein). Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
