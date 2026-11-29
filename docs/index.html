@@ -47,6 +47,15 @@ button{cursor:pointer}
 .tab{flex:none;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);
   background:var(--card);color:var(--ink);font-weight:600}
 .tab[aria-selected=true]{background:var(--bg);color:var(--chalk);border-color:var(--bg)}
+.tab .n.act{background:#e5252a;min-width:18px;padding:0 5px;margin-left:4px;font-size:12px;line-height:18px;font-weight:700;vertical-align:top}
+.flame{display:inline-block;margin-left:6px;animation:flick 1.3s ease-in-out infinite alternate;transform-origin:50% 90%}.fl1{font-size:16px}.fl2{font-size:20px}.fl3{font-size:25px}
+@keyframes flick{from{transform:scale(1) rotate(-4deg)}to{transform:scale(1.14) rotate(4deg)}}@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.chip.crown{background:#fff3cd;color:#7a5a00}
+.mic{flex:none;min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:18px}.mic.on{background:#e5252a;color:#fff;border-color:#e5252a}
+textarea+.mic{display:block;margin-top:6px}
+.fbthumbs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fbthumbs figure{margin:0;position:relative}.fbthumbs img{width:84px;height:84px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.fbthumbs button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:0;background:#e5252a;color:#fff;cursor:pointer}
+.fbimgs img{width:100%;border-radius:10px;margin:6px 0;border:1px solid var(--line)}
+.noterow{border:1.5px dashed var(--line);border-radius:10px;padding:8px;margin:8px 0}.sec.note{opacity:.9}.notetxt{margin:2px 0 6px 2px;white-space:pre-wrap;overflow-wrap:anywhere}
 .tab .n{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--acc);color:#fff;font-size:13px}
 main{max-width:720px;margin:0 auto;padding:6px max(4vw,14px) 120px}
 .hint{color:var(--soft);font-size:14px;margin:14px 2px 12px}
@@ -219,10 +228,50 @@ const CFG = {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // @@CONTENT-START (generiert von tools/build_content.py, nicht von Hand ändern)
-const APP_VERSION = "1.19.0";
-const CHANGELOG = [{"v": "1.19.0", "date": "29.11.2026", "title": "Trainingspläne mit Abschnitten und Vorlagen", "items": ["Übungen im Trainingsplan bekommen Abschnitte wie Aufwärmen, Spiel oder Abschluss, auch mit eigenen Bezeichnungen.", "Vorlagen: Speichere einen Plan mit eigenem Namen ohne Datum (z. B. „Standard Dienstag“) und plane ihn später mit einem Tipp für einen Tag ein.", "Sichtbarkeit: Pläne bleiben geheim, bis du sie veröffentlichst. Beim Veröffentlichen entscheidest du, ob die Mannschaft benachrichtigt wird. Zurückziehen geht jederzeit.", "Coach-Sammlung: Alle aufgenommenen Videos nach Kategorien gruppiert, Kategorie mit 🏷️ direkt änderbar."]}, {"v": "1.18.0", "date": "29.11.2026", "title": "Eigene Videos upvoten", "items": ["Wenn du ein Video teilst, bekommt es automatisch deinen Upvote. Findest du später ein besseres, nimmst du ihn mit ▲ einfach wieder zurück.", "Durchswipen: rechts = gut (Upvote), links = nicht so gut."]}, {"v": "1.17.0", "date": "29.11.2026", "title": "Durchswipen", "items": ["Neu im Pool: „▶ Durchswipen“. Ein Video nach dem anderen ansehen und abstimmen: nach rechts wischen = Upvote, nach links = weiter. Geht auch mit den Knöpfen.", "Kommentare lassen sich beim Swipen öffnen, danach geht es beim selben Video weiter.", "Tippst du bei deinem eigenen Video auf ▲, erklärt die App jetzt, warum du es nicht selbst upvoten kannst."]}, {"v": "1.16.0", "date": "29.11.2026", "title": "Mehrere Mannschaften", "items": ["Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.", "„+ Weitere Mannschaft“: mit Einladungs-Code beitreten, neue Mannschaft anlegen oder mit dem Zugangscode einer anderen Mannschaft anmelden.", "Beim Teilen wählst du, in welche Mannschaft das Video kommt.", "Öffnest du eine Einladung, während du schon angemeldet bist, kannst du zusätzlich beitreten."]}, {"v": "1.15.0", "date": "29.11.2026", "title": "Besser auf dem iPhone", "items": ["Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.", "iPhone: Der Kurzbefehl „Hear Me Coach“ steht jetzt oben im Reiter „Team“, bis er eingerichtet ist. Damit teilst du direkt aus Instagram und TikTok, ohne Kopieren."]}, {"v": "1.14.0", "date": "29.11.2026", "title": "Weiterempfehlen, bewerten, Fehler melden", "items": ["Neu oben rechts: ↗ Teilen. Damit gibst du die App mit Kurzvideo, Link, WhatsApp oder QR-Code an andere Mannschaften weiter.", "Du kannst die App jetzt bewerten und Ideen oder Fehler direkt an den Entwickler schicken (unter ↗ oder unter „Hilfe und Version“).", "Unerwartete Fehler meldet die App automatisch, ohne persönliche Inhalte, damit sie schnell behoben werden können."]}, {"v": "1.13.0", "date": "29.11.2026", "title": "Pitch-Videos und Werbematerial", "items": ["Drei kurze Werbevideos (Story mit Text, Story mit Sprecher, Kurzfassung für Status und Stories) mit selbst erzeugter Musik.", "Für den Administrator: Bereich „Teilen & Werbung“ mit allen Videos, dem GIF, QR-Code, Einladungstext und Links an einem Ort."]}, {"v": "1.12.0", "date": "28.11.2026", "title": "Kommentare", "items": ["Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.", "Kommentare kannst du upvoten, die besten stehen oben. Eigene Kommentare kannst du löschen, der Coach jeden.", "Lässt sich ein TikTok-Video nicht abspielen (gelöscht, privat, gesperrt), sagt der Player das jetzt klar und bietet „In TikTok öffnen“ an."]}, {"v": "1.11.0", "date": "28.11.2026", "title": "Aufgeräumt, mit Vorschaubildern und Video-Player", "items": ["Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.", "Der Reiter „Team“ zeigt oben nur das Wichtigste. Einstellungen, Benachrichtigungen, Backup und Hilfe liegen unter „Mehr“.", "Jedes Video hat jetzt ein Vorschaubild. Die Bilder liegen auf unserem Server in Frankfurt, TikTok und Co. erfahren beim Öffnen des Pools nichts von dir.", "Videos laufen direkt in der App, auch ohne TikTok- oder Instagram-Konto. Tippe auf das Vorschaubild und upvote gleich im Player."]}, {"v": "1.10.0", "date": "28.11.2026", "title": "App weiterempfehlen", "items": ["Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft."]}, {"v": "1.9.0", "date": "28.11.2026", "title": "Datenschutz und Altersbestätigung", "items": ["Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.", "Neu: Datenschutzerklärung und Impressum, verlinkt in der App.", "Vorschaubilder und Titel von TikTok, YouTube & Co. werden nur noch geladen, wenn du das erlaubst. Du kannst das unter „Hilfe und Version“ jederzeit ändern.", "Keine Schriften mehr von Google: Es wird beim Öffnen der App keine Verbindung zu fremden Servern aufgebaut."]}, {"v": "1.8.1", "date": "28.11.2026", "title": "Ein Bier für die App", "items": ["Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig."]}, {"v": "1.8.0", "date": "28.11.2026", "title": "Administrator über allen Vereinen", "items": ["Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.", "Das Passwort legt der Administrator beim ersten Mal selbst an. Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.", "Der Administrator sieht alle Vereine mit Kennzahlen und kann Rollen ändern (Coach oder Spieler). Eigene Aktionen wie Upvote, Teilen oder Bewerten sind für ihn gesperrt.", "Den Zugang findest du unten auf der Startseite und im Reiter „Team“: „Administrator-Zugang“."]}, {"v": "1.7.1", "date": "28.11.2026", "title": "Stabilere Verbindung", "items": ["Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.", "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.", "Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht."]}, {"v": "1.7.0", "date": "28.11.2026", "title": "Anleitung, Backup und Neuigkeiten", "items": ["Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.", "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.", "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.", "Versionsverlauf und Hinweis „Neu in dieser Version“."]}, {"v": "1.6.0", "date": "28.11.2026", "title": "Mannschaft und Zufallstraining", "items": ["Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.", "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]}, {"v": "1.5.0", "date": "28.11.2026", "title": "Entdecken", "items": ["Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.", "Coach: Teilnahme lässt sich unter „Team“ abschalten."]}, {"v": "1.4.0", "title": "Einladen und Zugangscode", "items": ["Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.", "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.", "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]}, {"v": "1.3.0", "title": "App und Benachrichtigungen", "items": ["Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.", "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]}, {"v": "1.2.0", "title": "Training und Statistik", "items": ["Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.", "„Gemacht“ pro Übung und persönliche Statistik.", "Anmeldung ohne E-Mail per Zugangscode."]}, {"v": "1.1.0", "title": "Design", "items": ["Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.", "Heller und dunkler Modus, bessere Darstellung am PC."]}, {"v": "1.0.0", "title": "Beta", "items": ["Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.", "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.", "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]}];
+const APP_VERSION = "1.20.0";
+const CHANGELOG = [{"v": "1.20.0", "date": "29.11.2026", "title": "Bilder im Feedback, rote Zähler, Flammen, Notizen im Plan", "items": ["Feedback, Ideen und Fehlermeldungen: Du kannst jetzt bis zu 3 Bilder oder Screenshots anhängen. Sehen kann sie nur der Entwickler.", "Per Sprache eingeben: Neben Textfeldern gibt es ein 🎤. Dein Browser wandelt Sprache in Text um, eine Aufnahme wird nicht gespeichert.", "Rote Zähler an den Reitern zeigen, was neu ist: neue Videos und Upvotes im Pool, veröffentlichte Trainingspläne, neue Mitglieder.", "Flammen 🔥: Je mehr Upvotes ein Video oder Kommentar hat, desto höher brennt die Flamme. Das beste Video eurer Mannschaft aller Zeiten bekommt einen 🏆.", "Entdecken: neue Sortierung „Heißeste“, Kategorien zum Filtern und, wenn ein Verein es erlaubt, sein Name.", "Trainingsplan: eigene Notizen und Pausen als Abschnitte, z. B. „Trinkpause“ oder „Max macht das Tor-Training“.", "Optional für den Administrator: Rückmeldungen auf Telegram oder Discord erhalten und eine KI (OpenAI-kompatibel) für den Trainingsplan anschließen."]}, {"v": "1.19.0", "date": "29.11.2026", "title": "Trainingspläne mit Abschnitten und Vorlagen", "items": ["Übungen im Trainingsplan bekommen Abschnitte wie Aufwärmen, Spiel oder Abschluss, auch mit eigenen Bezeichnungen.", "Vorlagen: Speichere einen Plan mit eigenem Namen ohne Datum (z. B. „Standard Dienstag“) und plane ihn später mit einem Tipp für einen Tag ein.", "Sichtbarkeit: Pläne bleiben geheim, bis du sie veröffentlichst. Beim Veröffentlichen entscheidest du, ob die Mannschaft benachrichtigt wird. Zurückziehen geht jederzeit.", "Coach-Sammlung: Alle aufgenommenen Videos nach Kategorien gruppiert, Kategorie mit 🏷️ direkt änderbar."]}, {"v": "1.18.0", "date": "29.11.2026", "title": "Eigene Videos upvoten", "items": ["Wenn du ein Video teilst, bekommt es automatisch deinen Upvote. Findest du später ein besseres, nimmst du ihn mit ▲ einfach wieder zurück.", "Durchswipen: rechts = gut (Upvote), links = nicht so gut."]}, {"v": "1.17.0", "date": "29.11.2026", "title": "Durchswipen", "items": ["Neu im Pool: „▶ Durchswipen“. Ein Video nach dem anderen ansehen und abstimmen: nach rechts wischen = Upvote, nach links = weiter. Geht auch mit den Knöpfen.", "Kommentare lassen sich beim Swipen öffnen, danach geht es beim selben Video weiter.", "Tippst du bei deinem eigenen Video auf ▲, erklärt die App jetzt, warum du es nicht selbst upvoten kannst."]}, {"v": "1.16.0", "date": "29.11.2026", "title": "Mehrere Mannschaften", "items": ["Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.", "„+ Weitere Mannschaft“: mit Einladungs-Code beitreten, neue Mannschaft anlegen oder mit dem Zugangscode einer anderen Mannschaft anmelden.", "Beim Teilen wählst du, in welche Mannschaft das Video kommt.", "Öffnest du eine Einladung, während du schon angemeldet bist, kannst du zusätzlich beitreten."]}, {"v": "1.15.0", "date": "29.11.2026", "title": "Besser auf dem iPhone", "items": ["Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.", "iPhone: Der Kurzbefehl „Hear Me Coach“ steht jetzt oben im Reiter „Team“, bis er eingerichtet ist. Damit teilst du direkt aus Instagram und TikTok, ohne Kopieren."]}, {"v": "1.14.0", "date": "29.11.2026", "title": "Weiterempfehlen, bewerten, Fehler melden", "items": ["Neu oben rechts: ↗ Teilen. Damit gibst du die App mit Kurzvideo, Link, WhatsApp oder QR-Code an andere Mannschaften weiter.", "Du kannst die App jetzt bewerten und Ideen oder Fehler direkt an den Entwickler schicken (unter ↗ oder unter „Hilfe und Version“).", "Unerwartete Fehler meldet die App automatisch, ohne persönliche Inhalte, damit sie schnell behoben werden können."]}, {"v": "1.13.0", "date": "29.11.2026", "title": "Pitch-Videos und Werbematerial", "items": ["Drei kurze Werbevideos (Story mit Text, Story mit Sprecher, Kurzfassung für Status und Stories) mit selbst erzeugter Musik.", "Für den Administrator: Bereich „Teilen & Werbung“ mit allen Videos, dem GIF, QR-Code, Einladungstext und Links an einem Ort."]}, {"v": "1.12.0", "date": "28.11.2026", "title": "Kommentare", "items": ["Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.", "Kommentare kannst du upvoten, die besten stehen oben. Eigene Kommentare kannst du löschen, der Coach jeden.", "Lässt sich ein TikTok-Video nicht abspielen (gelöscht, privat, gesperrt), sagt der Player das jetzt klar und bietet „In TikTok öffnen“ an."]}, {"v": "1.11.0", "date": "28.11.2026", "title": "Aufgeräumt, mit Vorschaubildern und Video-Player", "items": ["Weniger Reiter: Pool, Training und Team (Coaches zusätzlich „Coach“). „Meine“ findest du jetzt im Pool, Statistik und Entdecken oben im Reiter „Team“.", "Der Reiter „Team“ zeigt oben nur das Wichtigste. Einstellungen, Benachrichtigungen, Backup und Hilfe liegen unter „Mehr“.", "Jedes Video hat jetzt ein Vorschaubild. Die Bilder liegen auf unserem Server in Frankfurt, TikTok und Co. erfahren beim Öffnen des Pools nichts von dir.", "Videos laufen direkt in der App, auch ohne TikTok- oder Instagram-Konto. Tippe auf das Vorschaubild und upvote gleich im Player."]}, {"v": "1.10.0", "date": "28.11.2026", "title": "App weiterempfehlen", "items": ["Im Reiter „Team“ gibt es jetzt „App weiterempfehlen“: animierte Kurzerklärung, QR-Code und Teilen per WhatsApp oder Teilen-Menü. Das führt auf die allgemeine Info-Seite, nicht in deine Mannschaft."]}, {"v": "1.9.0", "date": "28.11.2026", "title": "Datenschutz und Altersbestätigung", "items": ["Beim ersten Start fragt die App nach deinem Alter (ab 16, oder unter 16 mit Zustimmung der Eltern) und nach deinem Einverständnis mit der Datenschutzerklärung.", "Neu: Datenschutzerklärung und Impressum, verlinkt in der App.", "Vorschaubilder und Titel von TikTok, YouTube & Co. werden nur noch geladen, wenn du das erlaubst. Du kannst das unter „Hilfe und Version“ jederzeit ändern.", "Keine Schriften mehr von Google: Es wird beim Öffnen der App keine Verbindung zu fremden Servern aufgebaut."]}, {"v": "1.8.1", "date": "28.11.2026", "title": "Ein Bier für die App", "items": ["Im Reiter „Team“ unter „Hilfe und Version“ gibt es jetzt „Spendier mir ein Bier“. Die App bleibt kostenlos, das ist freiwillig."]}, {"v": "1.8.0", "date": "28.11.2026", "title": "Administrator über allen Vereinen", "items": ["Neu: ein Administrator, der in jeden Verein hineinschauen und dort wie ein Coach alles einstellen kann: Videos, Training, Farbe und Logo, Mitglieder.", "Das Passwort legt der Administrator beim ersten Mal selbst an. Nach 5 falschen Versuchen ist die Anmeldung 15 Minuten gesperrt.", "Der Administrator sieht alle Vereine mit Kennzahlen und kann Rollen ändern (Coach oder Spieler). Eigene Aktionen wie Upvote, Teilen oder Bewerten sind für ihn gesperrt.", "Den Zugang findest du unten auf der Startseite und im Reiter „Team“: „Administrator-Zugang“."]}, {"v": "1.7.1", "date": "28.11.2026", "title": "Stabilere Verbindung", "items": ["Bei schlechter Verbindung oder wenn der Server nicht antwortet, zeigt die App jetzt eine klare Meldung statt Fehlertext.", "Wer schon angemeldet ist, landet bei fehlender Verbindung nicht mehr im Demo-Modus, sondern auf einer Seite mit „Nochmal versuchen“. Die Daten bleiben unberührt.", "Lesende Abfragen werden bei einem Aussetzer automatisch noch einmal versucht."]}, {"v": "1.7.0", "date": "28.11.2026", "title": "Anleitung, Backup und Neuigkeiten", "items": ["Geführte Anleitung für Coaches, Mitglieder und Solo-Training. Du findest sie jederzeit über das ? oben rechts.", "Checkliste „Erste Schritte“ mit Direktsprung zur richtigen Stelle.", "Backup: Der Coach lädt die ganze Mannschaft als Datei herunter, jede Person ihre eigenen Daten.", "Versionsverlauf und Hinweis „Neu in dieser Version“."]}, {"v": "1.6.0", "date": "28.11.2026", "title": "Mannschaft und Zufallstraining", "items": ["Im Reiter „Team“ siehst du jetzt, wer in der Mannschaft ist, mit Statistiken pro Person und Top-Scout.", "Coach: 🎲 Zufallstraining stellt aus Videos mit genug Upvotes eine Einheit zusammen."]}, {"v": "1.5.0", "date": "28.11.2026", "title": "Entdecken", "items": ["Neuer Reiter „Entdecken“: Was andere Mannschaften derselben Sportart gerade beliebt finden und trainieren. Nur Zahlen, keine Namen.", "Coach: Teilnahme lässt sich unter „Team“ abschalten."]}, {"v": "1.4.0", "title": "Einladen und Zugangscode", "items": ["Einladung per QR-Code und Link. Ohne den Code vom Coach kommt niemand in die Mannschaft.", "Persönlicher Zugangscode zum Speichern, damit dein Profil auf jedem Gerät wiederkommt.", "Namen sind in der Mannschaft eindeutig. Coach: doppelte Mitglieder lassen sich zusammenführen."]}, {"v": "1.3.0", "title": "App und Benachrichtigungen", "items": ["Android- und iPhone-App: Videos direkt aus TikTok, Instagram und YouTube teilen.", "Benachrichtigungen für neue Videos, Upvotes, Coach-Warteschlange, neue Trainingspläne, Bewertungserinnerung und Ergebnis. Jede Art einzeln abschaltbar, Nachtruhe 22 bis 7 Uhr."]}, {"v": "1.2.0", "title": "Training und Statistik", "items": ["Trainingspläne mit Datum, Ort und Übungen, Bewertung nach dem Training.", "„Gemacht“ pro Übung und persönliche Statistik.", "Anmeldung ohne E-Mail per Zugangscode."]}, {"v": "1.1.0", "title": "Design", "items": ["Farben und Linien passend zur Sportart, eigene Vereinsfarbe und Logo.", "Heller und dunkler Modus, bessere Darstellung am PC."]}, {"v": "1.0.0", "title": "Beta", "items": ["Videolinks aus TikTok, Instagram und YouTube in den Pool der Mannschaft teilen.", "Upvotes, ab einer Schwelle prüft der Coach und nimmt Videos ins Training auf.", "Jede Sportart mit eigenen Kategorien, Solo-Modus für Training allein."]}];
 const GUIDES = {"coach": {"title": "Anleitung für Coaches", "steps": [{"icon": "👋", "title": "So läuft es ab", "text": ["Deine Spieler teilen Trainingsvideos in einen gemeinsamen **Pool**. Die Mannschaft **upvotet**, was sie trainieren will. Ab einer Schwelle landet ein Video bei dir. Du nimmst es **ins Training** auf und plant daraus eine Einheit.", "Die nächsten Schritte zeigen dir, wo du was findest. Über das **?** oben rechts kommst du jederzeit zurück."]}, {"icon": "📲", "title": "Mitspieler einladen", "text": ["Im Reiter **Team** findest du ganz oben den QR-Code und den Einladungslink. Wer ihn öffnet, gibt nur noch seinen Namen ein.", "Der **Spieler-Code** ist für die Mannschaft. Den **Co-Trainer-Code** (weiter unten) gibst du nur an andere Trainer. Ohne Code kommt niemand rein."], "tab": "team", "act": "invite", "go": "Einladung zeigen"}, {"icon": "🔗", "title": "Videos teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, dann hier auf **+ Link teilen** tippen. Der Link wird erkannt. Wähle eine Kategorie und sende ihn ab.", "Auf dem PC reicht Einfügen mit Strg+V, egal wo du in der App bist."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Pool und Upvotes", "text": ["Im **Pool** sieht jeder die Videos und kann sie upvoten. Eigene Videos lassen sich nicht upvoten. Wer anonym teilt, bleibt für Mitspieler unsichtbar, du siehst es immer.", "Wie viele Upvotes nötig sind, stellst du unter **Team → Coach-Einstellungen** ein."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "⭐", "title": "Videos prüfen", "text": ["Im Reiter **Coach** liegen die Videos, die die Schwelle erreicht haben, oben. Gib Sterne, schreibe eine Notiz (privat oder für alle) und entscheide: **Ins Training**, **Angeschaut** oder **Ablehnen** mit Grund.", "Die Mannschaft sieht, was aus ihren Videos wurde."], "tab": "coach", "go": "Coach-Reiter öffnen"}, {"icon": "📋", "title": "Training planen", "text": ["Im Reiter **Training** erstellst du mit **+ Neue Einheit** einen Plan: Datum, Ort und Übungen aus den aufgenommenen Videos mit Minuten.", "Keine Zeit? **🎲 Zufall** wählt Videos mit mindestens so vielen Upvotes, wie du vorgibst, und sortiert sie nach euren Kategorien. Du kannst alles ändern.", "Mit **Veröffentlichen** sehen es alle und bekommen eine Benachrichtigung. Vorher bleibt es ein Entwurf nur für dich."], "tab": "training", "act": "random", "go": "Zufallstraining testen"}, {"icon": "✅", "title": "Nach dem Training", "text": ["Alle können das Training bewerten (Sterne, Kommentar ohne Namen für dich) und bei Übungen **✓ Gemacht** antippen. Das füllt die **Statistik**.", "Unter **Team** siehst du, wer wie viele Videos geteilt hat und wessen Videos ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften trainieren, und **📊 Statistik** zu euren Trainingstagen."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔐", "title": "Zugangscode und Backup", "text": ["Speichere deinen **persönlichen Zugangscode** (Notizen oder Bildschirmfoto). Ohne ihn kommst du nach einem Gerätewechsel nicht mehr in dein Profil.", "Unter **Team → Sichern** lädst du die ganze Mannschaft als Backup herunter. Das lohnt sich zum Beispiel einmal im Monat."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}, "player": {"title": "Anleitung für Mitglieder", "steps": [{"icon": "👋", "title": "Willkommen im Team", "text": ["Hier sammelt die Mannschaft Trainingsvideos aus TikTok, Instagram und YouTube. Ihr stimmt ab, was ihr trainieren wollt. Der Coach wählt aus und plant das Training.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Du hast einen **persönlichen Zugangscode** bekommen. Speichere ihn in den Notizen oder mit einem Bildschirmfoto.", "Damit meldest du dich auf einem neuen Handy oder in der App wieder an. Ohne Code sind deine Videos und Upvotes weg."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Ein Video teilen", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Im Video Teilen, **Link kopieren**, hier auf **+ Link teilen** tippen. Kategorie wählen, absenden. Auf Wunsch anonym, nur der Coach sieht dann deinen Namen."], "tab": "pool", "act": "share", "go": "Link teilen"}, {"icon": "▲", "title": "Upvoten", "text": ["Im **Pool** siehst du die Videos der anderen. Tippe auf **▲**, wenn du das trainieren willst. Ab einer bestimmten Zahl Upvotes schaut der Coach es sich an.", "Im Pool unter **Meine** siehst du, was aus deinen Videos geworden ist."], "tab": "pool", "go": "Pool öffnen"}, {"icon": "📋", "title": "Training und Bewertung", "text": ["Im Reiter **Training** steht der nächste Plan des Coaches mit den Übungen. Nach dem Training kannst du es bewerten, der Coach sieht dein Feedback ohne Namen.", "Tippe bei Übungen auf **✓ Gemacht**. Das ergibt deine **Statistik**."], "tab": "training", "go": "Training öffnen"}, {"icon": "👥", "title": "Mannschaft und Entdecken", "text": ["Unter **Team** siehst du, wer dabei ist und wessen Videos am besten ankommen. Oben im Reiter **Team** führt **🌍 Entdecken** zu dem, was andere Mannschaften derselben Sportart gerade beliebt finden."], "tab": "team", "go": "Mannschaft ansehen"}, {"icon": "🔔", "title": "Benachrichtigungen", "text": ["In der App bekommst du Hinweise zu neuen Plänen, Upvotes und der Bewertung nach dem Training. Unter **Team → Benachrichtigungen** stellst du ein, was du willst. Nachts ist Ruhe."], "tab": "team", "act": "prefs", "go": "Einstellungen öffnen"}]}, "solo": {"title": "Anleitung für dein Training", "steps": [{"icon": "👋", "title": "Dein Training allein", "text": ["Sammle Übungsvideos aus TikTok, Instagram und YouTube, ordne sie nach Kategorien (zum Beispiel Brust, Beine) und halte fest, was du gemacht hast.", "Über das **?** oben rechts kommst du jederzeit zu dieser Anleitung."]}, {"icon": "🔐", "title": "Zugangscode sichern", "text": ["Speichere deinen **persönlichen Zugangscode**. Damit bekommst du deine Sammlung auf jedem Gerät zurück."], "tab": "team", "act": "code", "go": "Zum Zugangscode"}, {"icon": "🔗", "title": "Videos speichern", "text": ["**Android und App:** In TikTok, Instagram oder YouTube auf **Teilen** tippen und **Hear Me Coach** wählen.", "**iPhone im Browser:** Link kopieren, hier **+ Video speichern** tippen, Kategorie wählen."], "tab": "all", "act": "share", "go": "Video speichern"}, {"icon": "⭐", "title": "Bewerten und sortieren", "text": ["Gib Sterne direkt auf der Karte, markiere **Favorit / Okay / Nicht meins** und sortiere nach Bewertung, Neu oder Häufigkeit."], "tab": "all", "go": "Sammlung öffnen"}, {"icon": "✅", "title": "Gemacht und Statistik", "text": ["Tippe nach dem Training bei einer Übung auf **✓ Gemacht**. Im Reiter **Statistik** siehst du Trainingstage, Wochen in Folge und welche Kategorien du bevorzugst."], "tab": "stats", "go": "Statistik öffnen"}, {"icon": "🔍", "title": "Entdecken und Backup", "text": ["**🌍 Entdecken** (oben in den Einstellungen) zeigt, was bei anderen in deiner Sportart beliebt ist. Unter **Einstellungen → Mehr → Backup** lädst du deine Daten als Datei herunter."], "tab": "team", "act": "backup", "go": "Zum Backup"}]}};
 // @@CONTENT-END
+// ---------- flames: the more upvotes, the higher they burn ----------
+const FL = {post:[3,6,10], cmt:[2,4,7], disc:[5,15,30]};
+function flame(n, th){ const l = n >= th[2] ? 3 : n >= th[1] ? 2 : n >= th[0] ? 1 : 0; return l ? `<span class="flame fl${l}" role="img" aria-label="Heiß: ${n} Upvotes" title="${n} Upvotes">${'🔥'.repeat(l)}</span>` : ''; }
+function bestPost(){ let b = null; (S.posts || []).forEach(p => { if (p.upvotes >= FL.post[0] && (!b || p.upvotes > b.upvotes)) b = p; }); return b; }
+// ---------- speaking instead of typing (browser speech recognition; nothing is recorded or stored by us) ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let micRec = null;
+function dictate(el, b){
+  if (micRec) { try { micRec.stop(); } catch {} return; }
+  if (!store.get('mic_told')) { store.set('mic_told', true); toast('Dein Browser wandelt die Sprache in Text um (bei Chrome über Google, bei Safari über Apple). Wir speichern keine Aufnahme.'); }
+  micRec = new SR(); micRec.lang = 'de-DE'; micRec.interimResults = false; micRec.continuous = false; b.classList.add('on');
+  micRec.onresult = e => { const t = [...e.results].map(r => r[0].transcript).join(' ').trim();
+    if (t) { el.value = ((el.value ? el.value.replace(/\s*$/, ' ') : '') + t).slice(0, el.maxLength > 0 ? el.maxLength : 5000); el.dispatchEvent(new Event('input', {bubbles:true})); } };
+  micRec.onerror = e => { if (/not-allowed|service-not-allowed/.test(e.error)) toast('Das Mikrofon ist nicht erlaubt. Erlaube es in den Einstellungen deines Browsers.'); };
+  micRec.onend = () => { b.classList.remove('on'); micRec = null; };
+  try { micRec.start(); } catch { micRec = null; b.classList.remove('on'); }
+}
+function enhanceMics(root){
+  if (!SR || !root) return;
+  root.querySelectorAll('textarea:not([readonly]),input[data-mic]').forEach(el => { if (el.dataset.micDone) return; el.dataset.micDone = '1';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'mic'; b.textContent = '🎤'; b.title = 'Sprechen statt tippen'; b.setAttribute('aria-label', 'Per Sprache eingeben');
+    el.insertAdjacentElement('afterend', b); b.onclick = () => dictate(el, b); });
+}
+// ---------- activity: small red numbers on tabs for what happened since you last looked ----------
+const tabKey = t => t === 'mine' ? 'pool' : (t === 'stats' || t === 'discover') ? 'team' : t;
+function seenKey(){ return 'seen_' + S.me.team.id; }
+function markSeenCur(){ if (!S.me || S.adm || demo || isSolo()) return; const k = tabKey(S.tab); if (!['pool', 'training', 'team'].includes(k)) return;
+  const o = store.get(seenKey()) || {}; o[k] = new Date().toISOString(); store.set(seenKey(), o); if (S.act) S.act[k] = 0; }
+async function loadActivity(){
+  if (!S.me || S.adm || demo || isSolo()) { S.act = null; return; }
+  let o = store.get(seenKey()); if (!o) { const n = new Date().toISOString(); o = {pool:n, training:n, team:n}; store.set(seenKey(), o); }
+  try { S.act = await api.call('activity', {p_token:token(), p_since:o}); } catch {}
+}
+function setTabBadges(){
+  document.querySelectorAll('.tab[data-tab]').forEach(b => { const x = b.querySelector('.n.act'); if (x) x.remove();
+    const k = b.dataset.tab, n = S.act && !(tabKey(S.tab) === k) ? S.act[k] : 0;
+    if (n > 0) { const sp = document.createElement('span'); sp.className = 'n act'; sp.textContent = n > 99 ? '99+' : n; sp.setAttribute('aria-label', n + ' neu'); b.appendChild(sp); } });
+  const tot = S.act ? ['pool', 'training', 'team'].filter(k => tabKey(S.tab) !== k).reduce((a, k) => a + (S.act[k] || 0), 0) : 0;
+  try { if (tot > 0) navigator.setAppBadge && navigator.setAppBadge(tot); else navigator.clearAppBadge && navigator.clearAppBadge(); } catch {}
+}
 const store = {
   get(k){ try { return JSON.parse(localStorage.getItem('hmc_'+k)); } catch { return null; } },
   set(k,v){ try { localStorage.setItem('hmc_'+k, JSON.stringify(v)); } catch {} },
@@ -235,7 +284,7 @@ const PL = {tiktok:'TikTok', instagram:'Instagram', youtube:'YouTube', facebook:
 
 // ---------- backend: Supabase RPC ----------
 const NETERR = 'Keine Verbindung zum Server. Prüfe dein Internet und versuche es gleich noch einmal.';
-const READ_FN = /^(list_|whoami|team_|discover|get_|export_|admin_status|admin_list_|admin_team_)/;   // safe to repeat; writes are never repeated automatically
+const READ_FN = /^(list_|whoami|team_|discover|get_|export_|admin_status|admin_list_|admin_team_|admin_feedback_images|admin_get_settings|activity|ai_status)/;   // safe to repeat; writes are never repeated automatically
 const netError = () => Object.assign(new Error(NETERR), {net:true});
 const remote = {
   async call(fn, args){
@@ -384,7 +433,7 @@ function makeDemo(kind){
             comments: coach ? rs.filter(r => r[1]).map(r => ({stars:r[0], comment:r[1]})) : null}; });
         case 'save_plan':
         case 'save_session': { if (!coach) throw new Error(ERR.coach_only);
-          const items = (a.p_items || []).filter(i => posts.some(p => p.id === i.post_id)).map(i => ({post_id:i.post_id, minutes:i.minutes ? +i.minutes : null, note:i.note || null, section:i.section || null}));
+          const items = (a.p_items || []).filter(i => i.post_id ? posts.some(p => p.id === i.post_id) : i.note).map(i => ({post_id:i.post_id || null, minutes:i.minutes ? +i.minutes : null, note:i.note || null, section:i.section || null}));
           let x = a.p_id && sessions.find(q => q.id === a.p_id);
           if (!x) { x = {id:'s' + Math.random().toString(36).slice(2), status:'draft', ratings:{}}; sessions.push(x); }
           Object.assign(x, {title:a.p_title, t:a.p_starts_at ? Date.parse(a.p_starts_at) : (x.t || Date.now()), duration_min:a.p_duration, place:a.p_place || null, note:a.p_note || null, items, template:!!a.p_template});
@@ -417,6 +466,9 @@ function makeDemo(kind){
           return {threshold:th, members:ms, totals:{members:members.length, videos:posts.length, upvotes:posts.reduce((a, p) => a + p.votes.length, 0),
             reached:posts.filter(reached).length, adopted:posts.filter(p => p.status === 'adopted').length, done:logs.length}}; }
         case 'discover_sports': return [{sport:team.sport, teams:4}, {sport:'Fußball', teams:12}, {sport:'Handball', teams:3}];
+        case 'activity': return {pool:0, training:0, team:0};
+        case 'ai_status': return false;
+        case 'set_share_name': if (!coach) throw new Error(ERR.coach_only); team.share_name = !!a.p_on; return null;
         case 'set_share_discover': if (!coach) throw new Error(ERR.coach_only); team.share_discover = a.p_on; return null;
         case 'discover': { const sp = a.p_sport || team.sport;
           const base = sp === 'Fußball' ? [
@@ -429,8 +481,9 @@ function makeDemo(kind){
                ['https://www.tiktok.com/@vb/video/9','tiktok','Blockarbeit gegen Diagonalangriff','Taktik',19,4,3,14,4.4],
                ['https://www.instagram.com/reel/vb10','instagram','Aufschlag-Annahme im Dreieck','Technik',11,3,1,6,null]];
           let r = base.map(([url, platform, title, category, upvotes, teams, adopted_teams, done, coach_stars, mine]) =>
-            ({url, platform, title, category, upvotes, teams, adopted_teams, done, coach_stars, thumbnail_url:null, in_my_team:!!mine, last_shared:new Date().toISOString()}));
+            ({url, platform, title, category, upvotes, teams, adopted_teams, done, coach_stars, thumbnail_url:null, in_my_team:!!mine, last_shared:new Date().toISOString(), clubs:upvotes > 15 ? ['SV Beispiel'] : []}));
           if (a.p_sort === 'training') r.sort((x, y) => (y.adopted_teams * 10 + y.done) - (x.adopted_teams * 10 + x.done));
+          else if (a.p_sort === 'hot') r.sort((x, y) => y.upvotes - x.upvotes);
           else if (a.p_sort === 'new') r.reverse(); else r.sort((x, y) => (y.upvotes + y.adopted_teams * 3) - (x.upvotes + x.adopted_teams * 3));
           if (a.p_days === 7) r = r.slice(0, Math.max(1, r.length - 2));
           return r; }
@@ -626,6 +679,8 @@ async function load(){
     if (S.tab === 'team' && S.me.team.mode === 'team' && !demo && !S.adm) S.prefs = await api.call('get_notify_prefs', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team') S.overview = await api.call('team_overview', {p_token:token()}).catch(() => null);
     if (S.tab === 'team' && S.me.team.mode === 'team' && S.me.role === 'coach') S.members = await api.call('list_members', {p_token:token()}).catch(() => null);
+    if (S.me.team.mode === 'team' && !S.adm) await loadActivity(); else S.act = null;
+    if (S.me.role === 'coach' && S.me.team.mode === 'team' && !S.adm && !demo) S.aiOn = await api.call('ai_status', {p_token:token()}).catch(() => false);
     S.offlineToast = false;
     syncConsent();
     if (!S.adm && !demo) { saveProf({team:S.me.team.name, sport:S.me.team.sport, mode:S.me.team.mode, role:S.me.role, name:S.me.name, code:store.get('login_code') || undefined});
@@ -712,7 +767,7 @@ function render(){
   if ($('#swipeGo')) $('#swipeGo').onclick = openSwipe;
   if ($('#rateGo')) { $('#rateGo').onclick = () => { store.set('rate_done', true); openFeedback('rating'); }; $('#rateShare').onclick = () => { store.set('rate_done', true); openShareApp(); }; $('#rateLater').onclick = () => { store.set('rate_later', Date.now()); render(); }; }
   if (S.adm) $('#admBack').onclick = adminBack;
-  bindPosts(); bindMode(); bindHelp(); bindInstall(); if (S.tab === 'training') bindSessions(); if (S.tab === 'discover') bindDiscover(); if (S.tab === 'team') bindTeam();
+  markSeenCur(); setTabBadges(); bindPosts(); bindMode(); bindHelp(); bindInstall(); if (S.tab === 'training') bindSessions(); if (S.tab === 'discover') bindDiscover(); if (S.tab === 'team') bindTeam();
 }
 
 function emptyView(){
@@ -738,7 +793,7 @@ function postCard(p){
       ${p.done_count ? `<button class="btn alt" data-undo="${esc(p.id)}" aria-label="Letzten Eintrag zurücknehmen">↶</button>
         <span class="small">zuletzt ${fmtDay(p.last_done)}</span>` : ''}</div>` : '';
   const vote = solo ? '' : `<div class="vote">
-        <button class="up" data-up="${esc(p.id)}" aria-pressed="${p.voted}"${p.mine ? ' title="Dein Video: deinen Upvote kannst du jederzeit zurücknehmen"' : ''}>▲ ${p.upvotes}</button>
+        <button class="up" data-up="${esc(p.id)}" aria-pressed="${p.voted}"${p.mine ? ' title="Dein Video: deinen Upvote kannst du jederzeit zurücknehmen"' : ''}>▲ ${p.upvotes}</button>${flame(p.upvotes, FL.post)}
         <button class="up cbtn" data-cmt="${esc(p.id)}" aria-label="Kommentare: ${p.comments || 0}">💬 ${p.comments || 0}</button>
         ${p.status === 'new' ? `<div class="meter" aria-hidden="true"><i style="width:${pct}%"></i></div><span class="mlab">${p.upvotes}/${th}</span>`
           : `<a class="link small" href="${esc(p.url)}" target="_blank" rel="noopener">In ${esc(PL[p.platform] || 'Browser')} öffnen</a>`}
@@ -749,7 +804,7 @@ function postCard(p){
       <span class="pl">${esc(PL[p.platform] || 'Link')}</span></a>
     <div>
       <div class="meta">${solo ? '' : `<span>${who}</span>`}<span>${fmtDay(p.created_at)}</span>
-        <span class="chip s-${esc(p.status)}">${esc((solo ? SOLO_STATUS : STATUS)[p.status])}</span></div>
+        <span class="chip s-${esc(p.status)}">${esc((solo ? SOLO_STATUS : STATUS)[p.status])}</span>${!solo && (bestPost() || {}).id === p.id ? '<span class="chip crown" title="Die meisten Upvotes aller Zeiten in eurer Mannschaft">🏆 Allzeit-Bestes</span>' : ''}</div>
       ${p.category ? `<div style="margin-top:4px"><span class="cat">${esc(p.category)}</span></div>` : ''}
       <div class="title">${esc(p.title || PL[p.platform] + '-Video')}</div>
       ${p.comment ? `<div class="comment">„${esc(p.comment)}“</div>` : ''}
@@ -833,6 +888,8 @@ function itemsBySection(items){
   let out = '', cur = null, open = false;
   items.forEach(it => {
     const sec = it.section || '';
+    if (!it.post_id) { if (open) out += '</ol>'; open = false; cur = null;
+      out += `<div class="sec note">📝 ${esc(sec || 'Notiz')}</div>${it.note && it.note !== sec ? `<div class="small notetxt">${esc(it.note)}</div>` : ''}`; return; }
     if (sec !== cur) { if (open) out += '</ol>'; out += (sec ? `<div class="sec">${esc(sec)}</div>` : '') + '<ol class="items">'; cur = sec; open = true; }
     out += `<li><a class="link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title || (PL[it.platform] || 'Video'))}</a>
       ${it.minutes ? `<span class="small nowrap">${it.minutes} Min.</span>` : ''}${it.category ? ` <span class="cat">${esc(it.category)}</span>` : ''}${it.note ? `<div class="small">${esc(it.note)}</div>` : ''}</li>`;
@@ -842,7 +899,7 @@ function itemsBySection(items){
 function tplCard(t){
   const secs = [...new Set(t.items.map(i => i.section).filter(Boolean))];
   return `<article class="card sess tpl"><h3>⭐ ${esc(t.title)}</h3>
-    <div class="small">${t.items.length} Übung${t.items.length === 1 ? '' : 'en'}${secs.length ? ' · ' + secs.map(esc).join(' → ') : ''} · ${t.duration_min} Min.</div>
+    <div class="small">${t.items.filter(i => i.post_id).length} Übung${t.items.filter(i => i.post_id).length === 1 ? '' : 'en'}${secs.length ? ' · ' + secs.map(esc).join(' → ') : ''} · ${t.duration_min} Min.</div>
     <details class="small"><summary class="link">Übungen ansehen</summary>${itemsBySection(t.items)}</details>
     <div class="row" style="margin-top:10px"><button class="btn acc" data-plantpl="${esc(t.id)}">📅 Einplanen</button>
       <button class="btn alt" data-edsess="${esc(t.id)}">Bearbeiten</button><button class="btn alt" data-delsess="${esc(t.id)}">Löschen</button></div></article>`;
@@ -917,6 +974,11 @@ function rollRandom(){
   openSessionEditor({id:null, rand:true, title:'Zufallstraining', starts_at:d.toISOString(), duration_min:R.dur, place:'', note:'', status:'draft',
     items:pick.map(p => ({post_id:p.id, minutes:per}))});
 }
+function noteRow(i, after, secOpts){
+  return `<div class="noterow"><div class="row" style="flex-wrap:nowrap;gap:6px"><input list="secList" data-nt data-mic maxlength="40" placeholder="Titel, z. B. Trinkpause" value="${esc(i && i.section || '')}" style="flex:1"><button type="button" class="btn alt sm" data-nrm aria-label="Notiz entfernen">×</button></div>
+    <div class="row" style="flex-wrap:nowrap;gap:6px;margin-top:6px"><input type="text" data-nx data-mic maxlength="300" placeholder="Beschreibung, z. B. Max macht das Tor-Training" value="${esc(i && i.note && i.note !== i.section ? i.note : '')}" style="flex:1"></div>
+    <label class="small" style="margin-top:6px">Einfügen nach Abschnitt</label><select data-na><option value="">Am Ende</option>${[...new Set([...secOpts, after].filter(Boolean))].map(o => `<option ${o === after ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select></div>`;
+}
 function openSessionEditor(s){
   const tpl = !!(s && s.template), pub0 = !!(s && s.status === 'published');
   const inS = p => s && s.items.some(i => i.post_id === p.id);
@@ -940,6 +1002,8 @@ function openSessionEditor(s){
           <div class="row" style="flex-wrap:nowrap;gap:6px;margin-left:30px"><input list="secList" data-sps="${esc(p.id)}" maxlength="40" placeholder="Abschnitt, z. B. Aufwärmen" value="${esc(c && c.section || guess(p))}" style="flex:2">
           <input type="number" min="1" max="240" placeholder="Min." data-spm="${esc(p.id)}" value="${c && c.minutes ? c.minutes : ''}" aria-label="Minuten" style="flex:1;max-width:90px"></div></div>`; }).join('')}</div>`
         : '<p class="small">Noch keine Videos aufgenommen. Nimm im Coach-Tab Videos „Ins Training“, dann kannst du sie hier einplanen.</p>'}
+      <div id="noteRows">${(s ? s.items : []).map((i, k, arr) => i.post_id ? '' : noteRow(i, (arr.slice(0, k).reverse().find(x => x.post_id) || {}).section || '', secOpts)).join('')}</div>
+      <div class="row" style="margin:6px 0"><button type="button" class="btn alt sm" id="addNote">📝 Notiz oder Pause einfügen</button>${S.aiOn ? '<button type="button" class="btn alt sm" id="aiPlan">✨ Von KI ordnen lassen</button>' : ''}</div>
       <label for="se_n">${tpl ? 'Notiz' : 'Notiz für die Mannschaft'} <span class="small">(optional)</span></label><textarea id="se_n" maxlength="2000" placeholder="z. B. Hütchen und Leibchen mitbringen">${esc(s && s.note || '')}</textarea>
       ${tpl ? '' : `<label>Sichtbarkeit</label>
         <label class="chk"><input type="radio" name="vis" value="secret" ${pub0 ? '' : 'checked'}><span>🔒 <b>Geheim</b>, nur für mich (Entwurf)</span></label>
@@ -952,9 +1016,32 @@ function openSessionEditor(s){
   const vis = () => (document.querySelector('input[name=vis]:checked') || {}).value;
   document.querySelectorAll('input[name=vis]').forEach(r => r.onchange = () => { const nr = $('#notifyRow'); if (nr) nr.hidden = pub0 || vis() !== 'pub'; });
   if ($('#notifyRow')) $('#notifyRow').hidden = pub0 || vis() !== 'pub';
-  const items = () => [...document.querySelectorAll('[data-sp]')].filter(c => c.checked).map((c, k) => ({post_id:c.dataset.sp, k,
+  const items = () => {
+    const vids = [...document.querySelectorAll('[data-sp]')].filter(c => c.checked).map((c, k) => ({post_id:c.dataset.sp, k,
       minutes:(document.querySelector(`[data-spm="${c.dataset.sp}"]`) || {}).value || null, section:((document.querySelector(`[data-sps="${c.dataset.sp}"]`) || {}).value || '').trim() || null}))
-    .sort((a, b) => secRank(a.section) - secRank(b.section) || a.k - b.k).map(({k, ...i}) => i);
+      .sort((a, b) => secRank(a.section) - secRank(b.section) || a.k - b.k).map(({k, ...i}) => i);
+    document.querySelectorAll('.noterow').forEach(r => { const title = r.querySelector('[data-nt]').value.trim(), text = r.querySelector('[data-nx]').value.trim(), after = r.querySelector('[data-na]').value;
+      if (!title && !text) return;
+      const n = {post_id:null, minutes:null, section:title || null, note:text || title};
+      let at = vids.length; if (after) { for (let j = vids.length - 1; j >= 0; j--) if (vids[j].section === after) { at = j + 1; break; } }
+      vids.splice(at, 0, n); });
+    return vids; };
+  const an = $('#addNote'); if (an) an.onclick = () => { $('#noteRows').insertAdjacentHTML('beforeend', noteRow(null, '', secOpts)); bindNotes(); enhanceMics($('#noteRows')); };
+  const bindNotes = () => document.querySelectorAll('[data-nrm]').forEach(b => b.onclick = () => b.closest('.noterow').remove()); bindNotes();
+  const ai = $('#aiPlan'); if (ai) ai.onclick = async () => {
+    const sel = [...document.querySelectorAll('[data-sp]')].filter(c => c.checked).map(c => { const p = S.posts.find(x => x.id === c.dataset.sp) || {};
+      return {id:c.dataset.sp, title:p.title || (PL[p.platform] || 'Video'), category:p.category || '', section:((document.querySelector(`[data-sps="${c.dataset.sp}"]`) || {}).value || '').trim()}; });
+    if (!sel.length) return toast('Hake zuerst ein paar Übungen an.');
+    ai.disabled = true; const old = ai.textContent; ai.textContent = '✨ Die KI denkt nach …';
+    try {
+      const r = await fetch(`${CFG.url}/functions/v1/ai-plan`, {method:'POST', headers:{'Content-Type':'application/json', 'apikey':CFG.key}, body:JSON.stringify({token:token(), title:$('#se_t').value, duration:parseInt($('#se_m').value, 10) || 90, items:sel})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error === 'ai_limit' ? 'Das Limit für KI-Anfragen ist erreicht. Versuche es in einer Stunde wieder.' : 'Die KI ist gerade nicht erreichbar.');
+      const list = $('.pickl'), rows = new Map([...document.querySelectorAll('.pickrow2')].map(r => [r.querySelector('[data-sp]').dataset.sp, r]));
+      j.items.slice().reverse().forEach(it => { const row = rows.get(it.id); if (!row) return; list.prepend(row);
+        if (it.section) row.querySelector('[data-sps]').value = it.section; if (it.minutes) row.querySelector('[data-spm]').value = it.minutes; });
+      toast(j.tip ? '✨ ' + j.tip : '✨ Vorschlag übernommen. Du kannst alles noch ändern.');
+    } catch (err) { toast(err.message); } finally { ai.disabled = false; ai.textContent = old; } };
   const at = $('#alsoTpl'); if (at) at.onclick = () => saveAsTemplate({title:$('#se_t').value || 'Vorlage', duration_min:parseInt($('#se_m').value, 10) || 90, place:'', note:$('#se_n').value, items:items()});
   $('#sessForm').onsubmit = async e => { e.preventDefault();
     let d = null; if (!tpl) { d = new Date($('#se_d').value); if (isNaN(d)) return toast('Bitte Tag und Uhrzeit angeben.'); }
@@ -1134,24 +1221,29 @@ function discoverView(){
   const sport = S.discSport || S.me.team.sport, days = S.discDays === undefined ? 30 : S.discDays, sort = S.discSort || 'popular', solo = isSolo();
   const sports = [...new Set([S.me.team.sport, ...(S.discSports || []).map(x => x.sport)])];
   const chip = (attr, val, cur, label) => `<button class="pick" ${attr}="${val}" aria-pressed="${String(val) === String(cur)}">${label}</button>`;
-  const list = S.disc || [];
+  const list = S.disc || [], dcats = [...new Set(list.map(v => v.category).filter(Boolean))];
+  if (S.discCat && !dcats.includes(S.discCat)) S.discCat = '';
+  const shown = list.map((v, i) => [v, i]).filter(([v]) => !S.discCat || v.category === S.discCat);
   return `<div class="dhead"><h2 style="font-size:26px">Entdecken</h2>
       <select id="dSport" aria-label="Sportart">${sports.map(x => `<option ${x === sport ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>
-    <p class="hint" style="margin-top:4px">Was andere Mannschaften in ${esc(sport)} gerade feiern und trainieren. Nur Zahlen, keine Namen.</p>
-    <div class="filters">${chip('data-ds', 'popular', sort, 'Beliebt')}${chip('data-ds', 'training', sort, 'Im Training')}${chip('data-ds', 'new', sort, 'Neu')}
+    <p class="hint" style="margin-top:4px">Was andere Mannschaften in ${esc(sport)} gerade feiern und trainieren. Vereinsnamen siehst du nur, wenn der Verein sie freigegeben hat.</p>
+    <div class="filters">${chip('data-ds', 'hot', sort, '🔥 Heißeste')}${chip('data-ds', 'popular', sort, 'Beliebt')}${chip('data-ds', 'training', sort, 'Im Training')}${chip('data-ds', 'new', sort, 'Neu')}
       <span style="width:10px"></span>${chip('data-dd', 7, days, '7 Tage')}${chip('data-dd', 30, days, '30 Tage')}${chip('data-dd', 'all', days === null ? 'all' : days, 'Immer')}</div>
-    ${list.length ? '<div class="grid">' + list.map((v, i) => discCard(v, i, solo)).join('') + '</div>'
+    ${dcats.length > 1 ? `<div class="filters" role="group" aria-label="Kategorie"><button class="pick" data-dc="" aria-pressed="${!S.discCat}">Alle</button>${dcats.map(c => `<button class="pick" data-dc="${esc(c)}" aria-pressed="${S.discCat === c}">${esc(c)}</button>`).join('')}</div>` : ''}
+    ${shown.length ? '<div class="grid">' + shown.map(([v, i], r) => discCard(v, i, solo, r)).join('') + '</div>'
       : `<div class="empty"><h2>Noch nichts zu sehen</h2><p>Sobald in ${esc(sport)} Videos geteilt und gevotet werden, erscheinen sie hier. Je mehr Mannschaften mitmachen, desto besser die Übersicht.</p></div>`}`;
 }
-function discCard(v, i, solo){
-  const stats = [v.upvotes ? `<span title="Upvotes insgesamt">▲ ${v.upvotes}</span>` : '',
+function discCard(v, i, solo, rank){
+  const clubs = v.clubs || [], anon = Math.max(0, (v.teams || 0) - clubs.length);
+  const stats = [v.upvotes ? `<span title="Upvotes insgesamt">▲ ${v.upvotes}</span>${flame(v.upvotes, FL.disc)}` : '',
+    clubs.length ? `<span>🏟️ ${clubs.map(esc).join(', ')}${anon ? ` und ${anon} weitere` : ''}</span>` : '',
     v.teams > 1 ? `<span>in ${v.teams} Teams</span>` : '<span>1 Team</span>',
     v.adopted_teams ? `<span class="good">${v.adopted_teams}× im Training</span>` : '',
     v.done ? `<span>✓ ${v.done}× gemacht</span>` : '', v.coach_stars ? `<span>Coach ★ ${String(v.coach_stars).replace('.', ',')}</span>` : ''].filter(Boolean).join('');
   return `<article class="card post disc">
     <a class="thumb p-${esc(v.platform)}" href="${esc(v.url)}" data-dplay="${i}" target="_blank" rel="noopener" aria-label="Video ansehen">
       ${thumbHtml(v)}<span class="pl">${esc(PL[v.platform] || 'Link')}</span></a>
-    <div><div class="meta"><span class="rank">#${i + 1}</span>${v.category ? `<span class="cat">${esc(v.category)}</span>` : ''}${v.in_my_team ? '<span class="chip s-adopted">Schon bei euch</span>' : ''}</div>
+    <div><div class="meta"><span class="rank">#${(rank === undefined ? i : rank) + 1}</span>${v.category ? `<span class="cat">${esc(v.category)}</span>` : ''}${v.in_my_team ? '<span class="chip s-adopted">Schon bei euch</span>' : ''}</div>
       <div class="title">${esc(v.title || PL[v.platform] + '-Video')}</div>
       <div class="dstats">${stats}</div>
       <div class="row" style="margin-top:10px">${v.in_my_team ? '' : `<button class="btn" data-take="${i}">${solo ? 'In meine Sammlung' : 'In unseren Pool'}</button>`}
@@ -1160,6 +1252,7 @@ function discCard(v, i, solo){
 function bindDiscover(){
   const sel = $('#dSport'); if (sel) sel.onchange = () => { S.discSport = sel.value === S.me.team.sport ? null : sel.value; load(); };
   document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { S.discSort = b.dataset.ds; load(); });
+  document.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { S.discCat = b.dataset.dc; render(); });
   document.querySelectorAll('[data-dd]').forEach(b => b.onclick = () => { S.discDays = b.dataset.dd === 'all' ? null : +b.dataset.dd; load(); });
   document.querySelectorAll('[data-dplay]').forEach(a => a.onclick = e => { const v = (S.disc || [])[+a.dataset.dplay]; if (!v) return; e.preventDefault(); openPlayer({...v, id:null}); });
   document.querySelectorAll('[data-take]').forEach(b => b.onclick = async () => {
@@ -1219,7 +1312,8 @@ function teamView(coach){
       <label for="th">Upvotes bis zum Coach</label>
       <div class="row"><input id="th" type="number" min="1" max="100" value="${t.threshold}" style="max-width:120px"><button class="btn" id="saveTh">Speichern</button></div>
       <label class="switch"><input type="checkbox" id="shareDisc" ${t.share_discover !== false ? 'checked' : ''}> Unsere Videos anonym in „Entdecken“ zeigen</label>
-      <p class="small">Andere Mannschaften derselben Sportart sehen dann nur Link, Titel, Kategorie und Zahlen (Upvotes, im Training), keine Namen, Kommentare oder Notizen.</p>`}
+      <label class="switch"><input type="checkbox" id="shareName" ${t.share_name ? 'checked' : ''}> Unseren Vereinsnamen dabei anzeigen</label>
+      <p class="small">Andere Mannschaften derselben Sportart sehen Link, Titel, Kategorie und Zahlen (Upvotes, im Training). Euren Namen sehen sie nur, wenn du den zweiten Schalter einschaltest. Kommentare, Notizen und Spielernamen bleiben immer bei euch.</p>`}
       <label for="tn2">${solo ? 'Name der Sammlung' : 'Mannschaft'}</label><input id="tn2" type="text" maxlength="80" value="${esc(t.name)}">
       <label for="sp">Sportart</label>${sportPicker(t.sport)}
       <div class="row" style="margin-top:10px"><button class="btn" id="saveTeam">Speichern</button></div></section>
@@ -1360,6 +1454,7 @@ function bindTeam(){
     document.querySelectorAll('[data-delcat]').forEach(b => b.onclick = async () => {
       try { await api.call('delete_category', {p_token:token(), p_name:b.dataset.delcat}); await load(); } catch (e) { toast(e.message); } });
   }
+  const sn = $('#shareName'); if (sn) sn.onchange = async () => { try { await api.call('set_share_name', {p_token:token(), p_on:sn.checked}); toast(sn.checked ? 'Euer Vereinsname ist in „Entdecken“ sichtbar.' : 'Euer Name wird nicht mehr gezeigt.'); } catch (e) { sn.checked = !sn.checked; toast(e.message); } };
   const sd = $('#shareDisc'); if (sd) sd.onchange = async () => { try { await api.call('set_share_discover', {p_token:token(), p_on:sd.checked}); toast(sd.checked ? 'Ihr seid in „Entdecken“ dabei.' : 'Eure Videos erscheinen nicht mehr in „Entdecken“.'); } catch (e) { sd.checked = !sd.checked; toast(e.message); } };
   ($('#saveName') || {}).onclick = async () => { const v = $('#myName').value.trim(); if (!v || v === S.me.name) return;
     try { await api.call('rename_me', {p_token:token(), p_name:v}); toast('Name geändert'); await load(); } catch (e) { toast(e.message); } };
@@ -1382,7 +1477,7 @@ function bindTeam(){
 }
 
 // ---------- sheets ----------
-function sheet(html){ $('#sheetBody').innerHTML = html; $('#sheet').classList.add('open'); }
+function sheet(html){ $('#sheetBody').innerHTML = html; $('#sheet').classList.add('open'); enhanceMics($('#sheetBody')); }
 function closeSheet(){ $('#sheet').classList.remove('open'); }
 $('#sheet').addEventListener('click', e => { if ((e.target.id === 'sheet' && !S.lockSheet) || e.target.dataset.close != null) closeSheet(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !S.lockSheet) closeSheet(); });
@@ -1780,19 +1875,34 @@ function openShareApp(){
   document.querySelectorAll('[data-sfb]').forEach(b => b.onclick = () => openFeedback(b.dataset.sfb));
 }
 const fbContext = () => ({version:APP_VERSION, device:(IN_APP ? 'App ' : '') + (navigator.userAgent.match(/\(([^)]+)\)/) || [, ''])[1].slice(0, 100), view:S.tab || ''});
+function shrinkImage(file){
+  return new Promise((res, rej) => { const u = URL.createObjectURL(file), im = new Image();
+    im.onload = () => { URL.revokeObjectURL(u); const sc = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(im.naturalWidth * sc)); c.height = Math.max(1, Math.round(im.naturalHeight * sc));
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      let q = .72, d = c.toDataURL('image/jpeg', q); while (d.length > 650000 && q > .3) { q -= .1; d = c.toDataURL('image/jpeg', q); }
+      d.length > 650000 ? rej(new Error('Das Bild ist zu groß.')) : res(d); };
+    im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Das Bild konnte nicht gelesen werden.')); }; im.src = u; });
+}
 function openFeedback(kind){
   const T = {rating:['⭐ App bewerten', 'Was gefällt dir, was fehlt dir? (freiwillig)'], idea:['💡 Idee oder Wunsch', 'Was soll die App können?'], bug:['🐞 Fehler melden', 'Was ist passiert? Was hast du gerade gemacht?']}[kind];
-  let stars = 0;
+  let stars = 0; const imgs = [];
   sheet(`<h2>${T[0]}</h2>
     ${kind === 'rating' ? `<div class="stars" role="radiogroup" aria-label="Sterne">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star" data-star="${n}" aria-label="${n} Sterne">☆</button>`).join('')}</div>` : ''}
     <form id="fbForm"><label for="fbText" class="small">${T[1]}</label><textarea id="fbText" maxlength="2000" rows="4" ${kind === 'rating' ? '' : 'required'}></textarea>
-      <p class="small">Geht direkt an den Entwickler der App. Mitgeschickt werden ${S.me ? 'dein Name, deine Mannschaft, ' : ''}die App-Version und der Gerätetyp.</p>
+      <div class="row" style="margin-top:8px"><input type="file" id="fbImg" accept="image/*" multiple hidden><button type="button" class="btn alt sm" id="fbAdd">📎 Bild oder Screenshot hinzufügen</button><span class="small">freiwillig, bis zu 3</span></div>
+      <div class="fbthumbs" id="fbThumbs"></div>
+      <p class="small">Geht direkt an den Entwickler der App. Mitgeschickt werden ${S.me ? 'dein Name, deine Mannschaft, ' : ''}die App-Version und der Gerätetyp. Bilder sieht nur der Entwickler. Achte darauf, dass keine anderen Personen oder privaten Daten zu sehen sind.</p>
       <div class="row"><button class="btn acc">Senden</button><button type="button" class="btn alt" data-close>Abbrechen</button></div></form>`);
   document.querySelectorAll('[data-star]').forEach(b => b.onclick = () => { stars = +b.dataset.star; document.querySelectorAll('[data-star]').forEach(x => { const on = +x.dataset.star <= stars; x.textContent = on ? '★' : '☆'; x.classList.toggle('on', on); }); });
+  const paint = () => { $('#fbThumbs').innerHTML = imgs.map((d, i) => `<figure><img src="${d}" alt="Bild ${i + 1}"><button type="button" data-fbrm="${i}" aria-label="Bild entfernen">×</button></figure>`).join('');
+    document.querySelectorAll('[data-fbrm]').forEach(b => b.onclick = () => { imgs.splice(+b.dataset.fbrm, 1); paint(); }); $('#fbAdd').hidden = imgs.length >= 3; };
+  $('#fbAdd').onclick = () => $('#fbImg').click();
+  $('#fbImg').onchange = async () => { for (const f of [...$('#fbImg').files].slice(0, 3 - imgs.length)) { try { imgs.push(await shrinkImage(f)); } catch (err) { toast(err.message); } } $('#fbImg').value = ''; paint(); };
   $('#fbForm').onsubmit = async e => { e.preventDefault();
     if (kind === 'rating' && !stars) return toast('Bitte Sterne antippen.');
     if (demo) { closeSheet(); return toast('Danke! (Im Demo-Modus wird nichts gesendet.)'); }
-    try { await api.call('send_feedback', {p_token:store.get('token') || null, p_kind:kind, p_rating:kind === 'rating' ? stars : null, p_body:$('#fbText').value, p_context:fbContext()});
+    try { await api.call('send_feedback', {p_token:store.get('token') || null, p_kind:kind, p_rating:kind === 'rating' ? stars : null, p_body:$('#fbText').value, p_context:fbContext(), p_images:imgs.length ? imgs : null});
       store.set('rate_done', true); closeSheet(); toast(kind === 'rating' && stars >= 4 ? 'Danke! Magst du die App auch weiterempfehlen? ↗' : 'Danke für deine Rückmeldung!'); }
     catch (err) { toast(err.message); } };
 }
@@ -1819,7 +1929,7 @@ async function openComments(p, back){
   let list;
   try { list = await api.call('list_comments', {p_token:token(), p_post_id:p.id}); } catch (e) { return toast(e.message); }
   const coach = S.me.role === 'coach';
-  const item = c => `<li class="cmt"><div style="min-width:0;flex:1"><div class="small"><b>${esc(c.author)}</b> · ${fmtDay(c.created_at)}</div>
+  const item = c => `<li class="cmt"><div style="min-width:0;flex:1"><div class="small"><b>${esc(c.author)}</b> · ${fmtDay(c.created_at)}${flame(c.votes, FL.cmt)}</div>
       <div style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(c.body)}</div>
       ${c.mine || coach ? `<button class="link small" data-cdel="${esc(c.id)}" style="background:none;border:0;padding:4px 0;cursor:pointer">Löschen</button>` : ''}</div>
     <button class="up" data-cv="${esc(c.id)}" aria-pressed="${c.voted}" ${c.mine || S.adm ? 'disabled' : ''} aria-label="Kommentar upvoten">▲ ${c.votes}</button></li>`;
@@ -1954,6 +2064,7 @@ function adminHome(){
       <div class="row" style="margin-top:10px"><button class="btn acc" data-aopen="${esc(t.id)}">Öffnen</button><button class="btn alt" data-amem="${esc(t.id)}">Mitglieder &amp; Rollen</button></div></section>`).join('')
       : '<section class="card"><p>Noch keine Vereine angelegt.</p></section>'}
     ${adminFeedback()}
+    ${adminSettings()}
     ${adminMedia()}
     <section class="card"><h2 style="font-size:22px">Konto</h2><div class="row"><button class="btn alt" id="admPw">Passwort ändern</button><button class="btn alt" id="admOut">Administrator abmelden</button></div>
       <p class="small">Solo-Sammlungen einzelner Personen sind privat und hier nicht sichtbar.</p></section></main>`;
@@ -1967,11 +2078,38 @@ function adminFeedback(){
     ${it.length ? it.map(x => `<div class="fb ${x.status}"><div class="small"><b>${FBK[x.kind]}</b>${x.rating ? ' · ' + '★'.repeat(x.rating) + '☆'.repeat(5 - x.rating) : ''} · ${fmtDay(x.last_at)}${x.count > 1 ? ` · ${x.count}×` : ''}${x.member ? ' · ' + esc(x.member) : ''}${x.team ? ' (' + esc(x.team) + ')' : ''}</div>
         ${x.body ? `<div style="white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0">${esc(x.body)}</div>` : ''}
         <div class="small" style="opacity:.75">${esc([x.context.version && 'v' + x.context.version, x.context.view, x.context.device, x.context.where].filter(Boolean).join(' · '))}</div>
+        ${x.images ? `<button class="btn alt sm" data-fbimg="${x.id}" style="margin-top:6px">🖼️ ${x.images} Bild${x.images > 1 ? 'er' : ''} ansehen</button>` : ''}
         <div class="row" style="margin-top:6px">${x.status === 'new' ? `<button class="btn alt sm" data-fbset="${x.id}" data-st="done">✓ Erledigt</button>` : `<button class="btn alt sm" data-fbset="${x.id}" data-st="new">Wieder öffnen</button>`}<button class="btn alt sm" data-fbset="${x.id}" data-st="delete">Löschen</button></div></div>`).join('')
       : '<p class="small">Keine neuen Rückmeldungen. 👍</p>'}
     <div class="row" style="margin-top:8px"><button class="btn alt sm" id="fbAll">${S.admFbAll ? 'Nur neue zeigen' : 'Auch erledigte zeigen'}</button></div></section>`;
 }
-async function adminLoadFeedback(){ try { S.admFb = (await api.call('admin_list_feedback', {p_admin_token:admTok()})) || {new:0, items:[]}; } catch { S.admFb = S.admFb || {new:0, items:[]}; } }
+async function adminLoadFeedback(){ try { S.admFb = (await api.call('admin_list_feedback', {p_admin_token:admTok()})) || {new:0, items:[]}; } catch { S.admFb = S.admFb || {new:0, items:[]}; }
+  try { S.admSet = await api.call('admin_get_settings', {p_admin_token:admTok()}); } catch {} }
+function adminSettings(){
+  const c = S.admSet || {};
+  return `<section class="card" id="admSet"><h2 style="font-size:24px">Hinweise &amp; KI</h2>
+    <p class="small">Neue Rückmeldungen kannst du dir direkt auf Telegram oder Discord schicken lassen. Außerdem kannst du optional eine KI anschließen, die Coaches beim Trainingsplan hilft.</p>
+    <form id="admSetForm" autocomplete="off">
+      <h3>Discord ${c.discord ? '<span class="chip">aktiv</span>' : ''}</h3>
+      <label for="as_dc" class="small">Webhook-URL (Kanal → Einstellungen → Integrationen → Webhooks)</label><input id="as_dc" type="text" placeholder="${c.discord ? 'gespeichert, leer lassen zum Behalten' : 'https://discord.com/api/webhooks/…'}">
+      <h3>Telegram ${c.telegram ? '<span class="chip">aktiv</span>' : ''}</h3>
+      <label for="as_tt" class="small">Bot-Token (von @BotFather) und deine Chat-ID</label>
+      <input id="as_tt" type="text" placeholder="${c.telegram ? 'gespeichert, leer lassen zum Behalten' : '123456:ABC…'}"><input id="as_tc" type="text" inputmode="numeric" placeholder="Chat-ID, z. B. 123456789" style="margin-top:6px">
+      <h3>KI (OpenAI-kompatibel) ${c.ai_key ? '<span class="chip">aktiv</span>' : ''}</h3>
+      <label for="as_au" class="small">API-Adresse, z. B. https://api.openai.com/v1</label><input id="as_au" type="text" value="${esc(c.ai_url || '')}" placeholder="https://api.openai.com/v1">
+      <label for="as_am" class="small">Modell</label><input id="as_am" type="text" value="${esc(c.ai_model || '')}" placeholder="z. B. gpt-4o-mini">
+      <label for="as_ak" class="small">API-Schlüssel</label><input id="as_ak" type="password" autocomplete="new-password" placeholder="${c.ai_key ? 'gespeichert, leer lassen zum Behalten' : 'sk-…'}">
+      <p class="small">Die Schlüssel liegen nur in der Datenbank und werden nie an Apps ausgeliefert. An die KI gehen nur Titel, Kategorien und Abschnitte der gewählten Videos. Limit: 20 Anfragen pro Mannschaft und Stunde.</p>
+      <div class="row"><button class="btn acc">Speichern</button>${c.discord ? '<button type="button" class="btn alt" data-aclr="discord">Discord entfernen</button>' : ''}${c.telegram ? '<button type="button" class="btn alt" data-aclr="telegram">Telegram entfernen</button>' : ''}${c.ai_key ? '<button type="button" class="btn alt" data-aclr="ai">KI entfernen</button>' : ''}</div></form></section>`;
+}
+function bindAdminSettings(){
+  const f = $('#admSetForm'); if (!f) return;
+  const save = async a => { try { await api.call('admin_set_settings', {p_admin_token:admTok(), p_discord:null, p_tg_token:null, p_tg_chat:null, p_ai_url:null, p_ai_model:null, p_ai_key:null, ...a}); toast('Gespeichert'); await adminLoadFeedback(); render(); }
+    catch (e) { toast(/invalid_setting/.test(e.message) ? 'Eine Angabe hat das falsche Format.' : e.message); } };
+  const v = id => ($('#' + id).value || '').trim() || null;
+  f.onsubmit = e => { e.preventDefault(); save({p_discord:v('as_dc'), p_tg_token:v('as_tt'), p_tg_chat:v('as_tc'), p_ai_url:v('as_au'), p_ai_model:v('as_am'), p_ai_key:v('as_ak')}); };
+  document.querySelectorAll('[data-aclr]').forEach(b => b.onclick = () => save({discord:{p_discord:''}, telegram:{p_tg_token:'', p_tg_chat:''}, ai:{p_ai_key:'', p_ai_url:'', p_ai_model:''}}[b.dataset.aclr]));
+}
 const MEDIA = [
   {f:'HearMeCoach_Pitch_Kurz.mp4', p:'poster_kurz.jpg', t:'Kurz (18 s)', d:'Für WhatsApp-Status und Stories: Übung gefunden, Team upvotet, Coach übernimmt. Mit Musik.'},
   {f:'HearMeCoach_Pitch_Text.mp4', p:'poster_text.jpg', t:'Story mit Text (29 s)', d:'Die ganze Geschichte vom Schäm-Moment bis zum Training, mit Texteinblendungen und Musik. Läuft auch ohne Ton.'},
@@ -2004,6 +2142,9 @@ async function shareMedia(k){
 function bindAdminHome(){
   if (!S.admFb && !adminLoadFeedback.busy) { adminLoadFeedback.busy = true; adminLoadFeedback().then(() => { adminLoadFeedback.busy = false; if (S.adm && !S.admTeam) render(); }); }
   document.querySelectorAll('[data-fbset]').forEach(b => b.onclick = async () => { try { await api.call('admin_set_feedback', {p_admin_token:admTok(), p_id:+b.dataset.fbset, p_status:b.dataset.st}); await adminLoadFeedback(); render(); } catch (e) { toast(e.message); } });
+  bindAdminSettings();
+  document.querySelectorAll('[data-fbimg]').forEach(b => b.onclick = async () => { try { const im = await api.call('admin_feedback_images', {p_admin_token:admTok(), p_id:+b.dataset.fbimg});
+    sheet(`<h2>Bilder zur Rückmeldung</h2><div class="fbimgs">${im.map((d, i) => `<img src="${esc(d)}" alt="Bild ${i + 1}">`).join('')}</div><div class="row"><button class="btn alt" data-close>Schließen</button></div>`); } catch (e) { toast(e.message); } });
   if ($('#fbAll')) $('#fbAll').onclick = () => { S.admFbAll = !S.admFbAll; render(); };
   document.querySelectorAll('[data-mshare]').forEach(b => b.onclick = () => shareMedia(b.dataset.mshare));
   document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.copy); toast('Kopiert'); } catch { toast(b.dataset.copy); } });

@@ -5,9 +5,17 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.19.0"
+VERSION = "1.20.0"
 
 CHANGELOG = [
+ {"v":"1.20.0","date":"29.11.2026","title":"Bilder im Feedback, rote Zähler, Flammen, Notizen im Plan","items":[
+   "Feedback, Ideen und Fehlermeldungen: Du kannst jetzt bis zu 3 Bilder oder Screenshots anhängen. Sehen kann sie nur der Entwickler.",
+   "Per Sprache eingeben: Neben Textfeldern gibt es ein 🎤. Dein Browser wandelt Sprache in Text um, eine Aufnahme wird nicht gespeichert.",
+   "Rote Zähler an den Reitern zeigen, was neu ist: neue Videos und Upvotes im Pool, veröffentlichte Trainingspläne, neue Mitglieder.",
+   "Flammen 🔥: Je mehr Upvotes ein Video oder Kommentar hat, desto höher brennt die Flamme. Das beste Video eurer Mannschaft aller Zeiten bekommt einen 🏆.",
+   "Entdecken: neue Sortierung „Heißeste“, Kategorien zum Filtern und, wenn ein Verein es erlaubt, sein Name.",
+   "Trainingsplan: eigene Notizen und Pausen als Abschnitte, z. B. „Trinkpause“ oder „Max macht das Tor-Training“.",
+   "Optional für den Administrator: Rückmeldungen auf Telegram oder Discord erhalten und eine KI (OpenAI-kompatibel) für den Trainingsplan anschließen."]},
  {"v":"1.19.0","date":"29.11.2026","title":"Trainingspläne mit Abschnitten und Vorlagen","items":[
    "Übungen im Trainingsplan bekommen Abschnitte wie Aufwärmen, Spiel oder Abschluss, auch mit eigenen Bezeichnungen.",
    "Vorlagen: Speichere einen Plan mit eigenem Namen ohne Datum (z. B. „Standard Dienstag“) und plane ihn später mit einem Tipp für einen Tag ein.",

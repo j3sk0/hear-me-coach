@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.19.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.20.0)
 
 ## Links zum Verteilen
 
@@ -41,7 +41,7 @@
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0022`. Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0023`. Die Edge Function `supabase/functions/ai-plan` ist die optionale KI-Hilfe für Trainingspläne (Schlüssel, Adresse und Modell trägt der Administrator unter „Hinweise & KI“ ein). Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
@@ -80,3 +80,15 @@ Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supaba
 ## Werbematerial selbst ändern
 
 Die Videos entstehen aus `marketing/story.html` (Szenen und Texte), `marketing/render.py` (Bilder → MP4) und `marketing/music.py` (selbst erzeugte Musik). Die Stimme ist „Thorsten“ aus Piper (CC0). Musik und Stimme sind frei verwendbar.
+
+
+## Neu in 1.20.0
+- Feedback, Ideen und Fehlermeldungen: bis zu 3 Bilder anhängen (verkleinert, nur im Admin-Bereich sichtbar), Eingabe per Sprache (🎤, Browser-Spracherkennung, keine Aufnahme).
+- Admin: „Hinweise & KI“ mit Discord-Webhook, Telegram-Bot und OpenAI-kompatibler KI. Die Zugangsdaten liegen nur in `admin_config`.
+- Rote Zähler an den Reitern (`activity`), Flammen für Videos und Kommentare, 🏆 für das beste Video der Mannschaft.
+- Entdecken: „Heißeste“, Kategorie-Filter, Vereinsname nur wenn der Coach ihn freigibt (`team.share_name`).
+- Trainingsplan: Notiz-Abschnitte ohne Video (`session_item.post_id` ist jetzt leer erlaubt).
+
+## Ideen, noch nicht gebaut
+- Verein als eigene Ebene mit Vorstand (Rolle über den Coaches, kann Coaches ernennen) und Vereinspool über mehrere Mannschaften (Mannschaft, Verein, öffentlich). Entwurf im Chat besprechen, bevor es gebaut wird.
+- Echte Sprachaufnahme am Feedback (bewusst nicht gewünscht).
