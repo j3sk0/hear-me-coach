@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.22.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.22.1)
 
 ## Links zum Verteilen
 

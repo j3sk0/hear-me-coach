@@ -5,9 +5,11 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.22.0"
+VERSION = "1.22.1"
 
 CHANGELOG = [
+ {"v":"1.22.1","date":"29.11.2026","title":"Passwort anzeigen","items":[
+   "Bei Passwort-Feldern gibt es jetzt „Passwort anzeigen“. Die Tastatur schreibt dort nicht mehr automatisch groß und korrigiert nichts, damit sich beim Anmelden niemand vertippt."]},
  {"v":"1.22.0","date":"29.11.2026","title":"Administrator kann löschen","items":[
    "Der Administrator kann Mannschaften löschen. Zur Sicherheit muss er den Namen der Mannschaft eintippen.",
    "Neue Liste „Vereine (Vorstand)“ im Administrator-Bereich. Beim Löschen eines Vereins bleiben die Mannschaften bestehen."]},
