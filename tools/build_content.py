@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.20.0"
+VERSION = "1.21.0"
 
 CHANGELOG = [
+ {"v":"1.21.0","date":"29.11.2026","title":"Verein und Vorstand","items":[
+   "Neu: Verein. Der Vorstand legt den Verein an (unten auf der Startseite: „Verein (Vorstand)“) und nimmt Mannschaften mit ihrem Coach-Code auf.",
+   "Der Vorstand sieht alle Mannschaften des Vereins, ernennt Coaches und sieht, welche Videos der Woche, des Monats und aller Zeiten am heißesten brennen. Er ist kein Administrator der App.",
+   "Coaches bleiben in ihrer Mannschaft. Nur der Vorstand ändert Rollen oder entfernt eine Mannschaft aus dem Verein.",
+   "Unter „Entdecken“ gibt es jetzt den Vereinspool: Videos aus den Mannschaften deines Vereins, mit Mannschaftsnamen. Jede Mannschaft kann das Teilen im Verein ausschalten."]},
  {"v":"1.20.0","date":"29.11.2026","title":"Bilder im Feedback, rote Zähler, Flammen, Notizen im Plan","items":[
    "Feedback, Ideen und Fehlermeldungen: Du kannst jetzt bis zu 3 Bilder oder Screenshots anhängen. Sehen kann sie nur der Entwickler.",
    "Per Sprache eingeben: Neben Textfeldern gibt es ein 🎤. Dein Browser wandelt Sprache in Text um, eine Aufnahme wird nicht gespeichert.",

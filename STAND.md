@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.20.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.21.0)
 
 ## Links zum Verteilen
 
@@ -41,7 +41,7 @@
 
 ## Technik in einem Satz
 
-Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0023`. Die Edge Function `supabase/functions/ai-plan` ist die optionale KI-Hilfe für Trainingspläne (Schlüssel, Adresse und Modell trägt der Administrator unter „Hinweise & KI“ ein). Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
+Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supabase-Datenbank in Frankfurt. Alle Zugriffe laufen über geprüfte Funktionen, die Tabellen sind direkt gesperrt. Migrationen: `supabase/migrations/0001–0024`. Die Edge Function `supabase/functions/ai-plan` ist die optionale KI-Hilfe für Trainingspläne (Schlüssel, Adresse und Modell trägt der Administrator unter „Hinweise & KI“ ein). Die Edge Function `supabase/functions/media` holt Vorschaubilder (ausgelöst per Datenbank-Trigger beim Teilen, nachts räumt sie Bilder gelöschter Beiträge auf).
 
 ## Checkliste vor dem Verteilen
 
@@ -89,6 +89,13 @@ Die Videos entstehen aus `marketing/story.html` (Szenen und Texte), `marketing/r
 - Entdecken: „Heißeste“, Kategorie-Filter, Vereinsname nur wenn der Coach ihn freigibt (`team.share_name`).
 - Trainingsplan: Notiz-Abschnitte ohne Video (`session_item.post_id` ist jetzt leer erlaubt).
 
+## Neu in 1.21.0: Verein und Vorstand
+- Tabellen `club` und `club_board`; Vorstand meldet sich mit eigenem Token an (Startseite → „Verein (Vorstand)“), weitere Vorstandsmitglieder treten mit dem Vorstands-Code bei.
+- Der Vorstand nimmt Mannschaften per Coach-Code auf, sieht Mitglieder, Rollen und Zahlen, ernennt Coaches (`club_set_role`) und sieht die heißesten Videos (Woche, Monat, Immer, Kategorie).
+- Coaches bleiben in ihrer Mannschaft; nur der Vorstand ändert Rollen oder entfernt eine Mannschaft.
+- Entdecken: Vereinspool (`club_pool`) mit Mannschaftsnamen; Mannschaften können das Teilen im Verein ausschalten (`team.share_club`).
+
 ## Ideen, noch nicht gebaut
-- Verein als eigene Ebene mit Vorstand (Rolle über den Coaches, kann Coaches ernennen) und Vereinspool über mehrere Mannschaften (Mannschaft, Verein, öffentlich). Entwurf im Chat besprechen, bevor es gebaut wird.
+- Coach zwischen Mannschaften des Vereins verschieben (aktuell: über Rollen und Coach-Code).
+- Eigene Pool-Stufe für eine Region (öffentlich, freiwillig).
 - Echte Sprachaufnahme am Feedback (bewusst nicht gewünscht).
