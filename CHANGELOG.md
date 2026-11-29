@@ -2,6 +2,12 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.14.0 (29.11.2026): Weiterempfehlen, bewerten, Fehler melden
+
+- Neu oben rechts: ↗ Teilen. Damit gibst du die App mit Kurzvideo, Link, WhatsApp oder QR-Code an andere Mannschaften weiter.
+- Du kannst die App jetzt bewerten und Ideen oder Fehler direkt an den Entwickler schicken (unter ↗ oder unter „Hilfe und Version“).
+- Unerwartete Fehler meldet die App automatisch, ohne persönliche Inhalte, damit sie schnell behoben werden können.
+
 ## 1.13.0 (29.11.2026): Pitch-Videos und Werbematerial
 
 - Drei kurze Werbevideos (Story mit Text, Story mit Sprecher, Kurzfassung für Status und Stories) mit selbst erzeugter Musik.
