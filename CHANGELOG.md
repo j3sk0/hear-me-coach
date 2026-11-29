@@ -2,6 +2,11 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.13.0 (29.11.2026): Pitch-Videos und Werbematerial
+
+- Drei kurze Werbevideos (Story mit Text, Story mit Sprecher, Kurzfassung für Status und Stories) mit selbst erzeugter Musik.
+- Für den Administrator: Bereich „Teilen & Werbung“ mit allen Videos, dem GIF, QR-Code, Einladungstext und Links an einem Ort.
+
 ## 1.12.0 (28.11.2026): Kommentare
 
 - Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.

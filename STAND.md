@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.12.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.13.0)
 
 ## Links zum Verteilen
 
@@ -10,6 +10,8 @@
 | **Administrator** (nur du) | App → ganz unten „Administrator-Zugang“ |
 | Datenschutz / Impressum | `…/datenschutz.html`, `…/impressum.html` |
 | Animiertes GIF zum Posten | `docs/hear-me-coach.gif` |
+| **Pitch-Videos** (Hochformat 1080×1920, mit Ton) | Kurz 18 s: `…/media/HearMeCoach_Pitch_Kurz.mp4` · Story mit Text 29 s: `…/media/HearMeCoach_Pitch_Text.mp4` · Story mit Sprecher 33 s: `…/media/HearMeCoach_Pitch_Sprecher.mp4` |
+| **Alles gesammelt** | App → Administrator-Zugang → „Teilen & Werbung“ (Videos teilen/herunterladen, GIF, QR-Code, Einladungstext, Links) |
 
 **Faustregel:** Freunde und Kollegen bekommen die **Info-Seite**. Wer in eine schon bestehende Mannschaft soll, bekommt den **Einladungs-QR des Coaches**.
 
@@ -69,3 +71,7 @@ Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supaba
 - Native App (Expo): wartet auf Expo-, Apple- und Google-Konten
 - Weiterleitung für den Domain-Umzug
 - Wiederherstellen aus Backup
+
+## Werbematerial selbst ändern
+
+Die Videos entstehen aus `marketing/story.html` (Szenen und Texte), `marketing/render.py` (Bilder → MP4) und `marketing/music.py` (selbst erzeugte Musik). Die Stimme ist „Thorsten“ aus Piper (CC0). Musik und Stimme sind frei verwendbar.

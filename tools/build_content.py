@@ -5,9 +5,12 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.12.0"
+VERSION = "1.13.0"
 
 CHANGELOG = [
+ {"v":"1.13.0","date":"29.11.2026","title":"Pitch-Videos und Werbematerial","items":[
+   "Drei kurze Werbevideos (Story mit Text, Story mit Sprecher, Kurzfassung für Status und Stories) mit selbst erzeugter Musik.",
+   "Für den Administrator: Bereich „Teilen & Werbung“ mit allen Videos, dem GIF, QR-Code, Einladungstext und Links an einem Ort."]},
  {"v":"1.12.0","date":"28.11.2026","title":"Kommentare","items":[
    "Neu: Kommentare zu jedem Video, z. B. „Starke Passübung“ oder „Haben wir letzte Woche schon gemacht“. Tippe auf 💬 neben dem Upvote oder im Player auf „Kommentare“.",
    "Kommentare kannst du upvoten, die besten stehen oben. Eigene Kommentare kannst du löschen, der Coach jeden.",

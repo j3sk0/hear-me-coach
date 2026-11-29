@@ -1,0 +1,194 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Inter,"Noto Color Emoji",sans-serif;background:#0b4d33;color:#f3f7f1;position:relative}
+.bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 50% 40%,#13704a,#0b4d33 60%,#07331f)}
+.lines{position:absolute;inset:40px;border:4px dashed rgba(243,247,241,.12);border-radius:40px}
+.lines:after{content:"";position:absolute;left:0;right:0;top:50%;border-top:4px dashed rgba(243,247,241,.1)}
+.sc{position:absolute;inset:0;opacity:0}
+.cap{position:absolute;left:60px;right:60px;top:140px;text-align:center;font-weight:800;font-size:78px;line-height:1.12;letter-spacing:-1px;text-shadow:0 6px 30px rgba(0,0,0,.35)}
+.cap em{font-style:normal;background:#ff5a3c;color:#fff;padding:0 18px;border-radius:16px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sub{position:absolute;left:70px;right:70px;top:1620px;text-align:center;font-size:46px;font-weight:600;opacity:.92}
+.phone{position:absolute;left:50%;top:470px;width:600px;height:1080px;margin-left:-300px;background:#0f1512;border-radius:72px;border:10px solid #e9efe9;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.45)}
+.notch{position:absolute;left:50%;top:18px;width:160px;height:34px;margin-left:-80px;background:#000;border-radius:20px;z-index:5}
+.feed{position:absolute;left:0;right:0;top:0}
+.tile{height:1060px;position:relative;overflow:hidden}
+.tile .art{position:absolute;inset:0}
+.tile .who{position:absolute;left:34px;bottom:120px;font-size:34px;font-weight:700}
+.tile .desc{position:absolute;left:34px;right:120px;bottom:60px;font-size:28px;opacity:.85}
+.side{position:absolute;right:26px;bottom:160px;display:flex;flex-direction:column;gap:34px;align-items:center;font-size:58px}
+.side span{display:block;text-align:center;font-size:22px;font-weight:700}
+.ball{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d9d9d9 60%,#9a9a9a);box-shadow:0 20px 30px rgba(0,0,0,.35)}
+.ball:after{content:"";position:absolute;inset:34px;background:#222;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.cone{position:absolute;width:0;height:0;border-left:40px solid transparent;border-right:40px solid transparent;border-bottom:90px solid #ff7a1a}
+.heart{position:absolute;left:50%;top:45%;font-size:300px;transform:translate(-50%,-50%) scale(0);opacity:0}
+/* chat */
+.chat{position:absolute;inset:0;background:#e9e2d6;color:#111}
+.chead{height:150px;background:#1f6f54;color:#fff;display:flex;align-items:flex-end;padding:0 36px 26px;gap:20px;font-size:36px;font-weight:700}
+.chead i{display:inline-block;width:70px;height:70px;border-radius:50%;background:#ffd86b;font-style:normal;text-align:center;line-height:70px;font-size:40px}
+.bub{position:absolute;right:30px;max-width:520px;background:#d9fdd3;border-radius:28px 28px 6px 28px;padding:22px 28px;font-size:34px;box-shadow:0 2px 3px rgba(0,0,0,.1)}
+.bub.in{left:30px;right:auto;background:#fff;border-radius:28px 28px 28px 6px}
+.input{position:absolute;left:24px;right:24px;bottom:30px;height:100px;background:#fff;border-radius:50px;padding:0 34px;display:flex;align-items:center;font-size:34px;color:#111}
+.caret{display:inline-block;width:3px;height:40px;background:#1f6f54;margin-left:3px;vertical-align:middle}
+.think{position:absolute;left:60px;right:60px;top:1590px;text-align:center;font-size:52px;font-weight:800;line-height:1.15}
+.sweat{font-size:64px;margin-right:12px}
+/* share sheet */
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:520px;background:#f3f7f1;color:#151a17;border-radius:46px 46px 0 0;padding:34px 30px}
+.sheet h4{font-size:32px;margin-bottom:26px}
+.icons{display:flex;justify-content:space-between}
+.ic{width:130px;text-align:center;font-size:22px;font-weight:600}
+.ic b{display:block;width:110px;height:110px;margin:0 auto 10px;border-radius:30px;background:#c9d1cb}
+.ic.wa b{background:#25d366}.ic.ml b{background:#5aa0ff}.ic.hm b{background:#ff5a3c;color:#fff;font-size:58px;line-height:110px}
+.ring{position:absolute;border:8px solid #ff5a3c;border-radius:40px}
+.tap{position:absolute;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.55);border:6px solid #fff;transform:translate(-50%,-50%) scale(0);opacity:0}
+/* app */
+.app{position:absolute;inset:0;background:#f3f7f1;color:#151a17}
+.ahead{height:180px;background:#0b4d33;color:#fff;padding:70px 34px 0;font-size:40px;font-weight:800}
+.ahead small{display:block;font-size:24px;font-weight:600;opacity:.8}
+.card{position:absolute;left:26px;right:26px;background:#fff;border-radius:34px;padding:26px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.thumb{width:170px;height:230px;border-radius:22px;float:left;margin-right:24px;background:linear-gradient(135deg,#1c3a2d,#3f8a63);position:relative}
+.thumb:after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:56px}
+.ttl{font-size:36px;font-weight:800;margin:6px 0 12px}
+.meta{font-size:24px;color:#5d6862}
+.up{display:inline-block;margin-top:18px;border:3px solid #d5dbd6;border-radius:22px;padding:12px 24px;font-size:36px;font-weight:800}
+.up.on{background:#ff5a3c;border-color:#ff5a3c;color:#fff}
+.bar{height:16px;border-radius:9px;background:#e2e6e1;margin-top:20px;overflow:hidden;clear:both}.bar i{display:block;height:100%;background:#ff5a3c;width:0}
+.av{position:absolute;width:76px;height:76px;border-radius:50%;color:#fff;font-weight:800;font-size:34px;text-align:center;line-height:76px;border:5px solid #f3f7f1}
+.cmt{position:absolute;left:26px;right:26px;background:#fff;border-radius:28px;padding:20px 24px;font-size:30px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.cmt b{display:block;font-size:22px;color:#5d6862;margin-bottom:4px}
+.pill{display:inline-block;background:#ffe4dc;color:#c2381d;font-weight:800;font-size:28px;border-radius:30px;padding:8px 20px}
+.btn{display:inline-block;background:#ff5a3c;color:#fff;font-weight:800;font-size:36px;border-radius:24px;padding:24px 34px}
+.check{position:absolute;font-size:150px;transform:scale(0)}
+.session{position:absolute;left:26px;right:26px;background:#0b4d33;color:#fff;border-radius:34px;padding:30px}
+.session h5{font-size:40px;margin-bottom:14px}.session p{font-size:30px;margin:8px 0}
+/* end */
+.logo{position:absolute;left:50%;top:560px;width:260px;height:260px;margin-left:-130px;border-radius:64px;background:#ff5a3c;display:grid;place-items:center;font-size:140px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.brand{position:absolute;left:0;right:0;top:880px;text-align:center;font-size:120px;font-weight:900;letter-spacing:-3px}
+.claim{position:absolute;left:60px;right:60px;top:1060px;text-align:center;font-size:62px;font-weight:700;line-height:1.2}
+.url{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:44px;font-weight:800;color:#ffd0c4}
+.free{position:absolute;left:0;right:0;top:1420px;text-align:center;font-size:36px;opacity:.85}
+.steps{position:absolute;left:80px;right:80px;top:1560px;display:flex;justify-content:space-between;font-size:34px;font-weight:700}
+.steps span{background:rgba(255,255,255,.12);border-radius:24px;padding:16px 22px}
+</style></head><body><div class="bg"></div><div class="lines"></div>
+
+<!-- 0 scroll -->
+<div class="sc" id="s0"><div class="cap" id="c0"></div>
+ <div class="phone"><div class="notch"></div><div class="feed" id="feed">
+  <div class="tile" style="background:linear-gradient(160deg,#3b2a5e,#a04a7a)"><div class="who">@katzenvideos</div><div class="desc">Er wollte nur kurz …😹</div><div class="side">♥<span>88K</span>💬<span>901</span></div></div>
+  <div class="tile" style="background:linear-gradient(160deg,#1d3557,#457b9d)"><div class="who">@kochenmitmo</div><div class="desc">Pasta in 5 Minuten 🍝</div><div class="side">♥<span>12K</span>💬<span>310</span></div></div>
+  <div class="tile" style="background:linear-gradient(160deg,#5a3d1e,#c58b3f)"><div class="who">@dancefloor</div><div class="desc">Neuer Trend 💃</div><div class="side">♥<span>1M</span>💬<span>8K</span></div></div>
+  <div class="tile" id="drill" style="background:linear-gradient(170deg,#2f7d32,#69b84b 70%,#7fca5c)">
+    <div class="art"><div class="cone" style="left:110px;top:640px"></div><div class="cone" style="left:430px;top:420px"></div><div class="cone" style="left:450px;top:800px"></div>
+    <div class="ball" id="ball" style="left:90px;top:520px"></div></div>
+    <div class="who">@fussball.drills</div><div class="desc">Pass-Dreieck mit Abschluss ⚽🔥</div><div class="side">♥<span>240K</span>💬<span>2K</span>↗<span>Teilen</span></div><div class="heart" id="heart">❤️</div></div>
+ </div></div><div class="sub" id="u0"></div></div>
+
+<!-- 1 chat / shame -->
+<div class="sc" id="s1"><div class="cap" id="c1"></div>
+ <div class="phone"><div class="notch"></div><div class="chat"><div class="chead"><i>🏆</i>Coach Malte</div>
+  <div class="bub in" style="top:200px">Training Samstag 10 Uhr. Seid pünktlich! ⏰</div>
+  <div class="bub" id="b1" style="top:360px;opacity:0">👍</div>
+  <div class="input"><span id="typed"></span><span class="caret" id="caret"></span></div></div></div>
+ <div class="think" id="think"><span class="sweat">😬</span><span id="ttxt"></span></div></div>
+
+<!-- 2 share sheet -->
+<div class="sc" id="s2"><div class="cap" id="c2"></div>
+ <div class="phone"><div class="notch"></div>
+  <div class="tile" style="height:100%;background:linear-gradient(170deg,#2f7d32,#69b84b 70%,#7fca5c)"><div class="art"><div class="cone" style="left:110px;top:640px"></div><div class="cone" style="left:430px;top:420px"></div><div class="ball" style="left:300px;top:560px"></div></div></div>
+  <div class="dim" id="dim"></div>
+  <div class="sheet" id="sheet"><h4>Teilen mit …</h4><div class="icons">
+   <div class="ic wa"><b></b>WhatsApp</div><div class="ic ml"><b></b>Mail</div><div class="ic"><b></b>Kopieren</div><div class="ic hm" id="hm"><b>▶</b>Hear Me Coach</div></div></div>
+  <div class="tap" id="tap2"></div></div><div class="sub" id="u2"></div></div>
+
+<!-- 3 pool + upvotes + comments -->
+<div class="sc" id="s3"><div class="cap" id="c3"></div>
+ <div class="phone"><div class="notch"></div><div class="app"><div class="ahead">Pool<small>BV Bockhorn II · Fußball</small></div>
+  <div class="card" style="top:220px"><div class="thumb"></div><div class="meta">Julien · gerade eben</div><div class="ttl">Pass-Dreieck mit Abschluss</div>
+   <div class="up" id="upv">▲ 0</div><div class="bar"><i id="bar3"></i></div></div>
+  <div class="av" id="a1" style="left:40px;top:620px;background:#3f8a63">D</div><div class="av" id="a2" style="left:96px;top:620px;background:#2d6cdf">K</div>
+  <div class="av" id="a3" style="left:152px;top:620px;background:#a63fd9">T</div><div class="av" id="a4" style="left:208px;top:620px;background:#e0a000">L</div>
+  <div class="cmt" id="m1" style="top:730px"><b>Daniel</b>Starke Übung 💪 ▲3</div>
+  <div class="cmt" id="m2" style="top:870px"><b>Tobi</b>Endlich mal was mit Ball 😂 ▲2</div>
+  <div class="cmt" id="m3" style="top:1010px"><b>Lena</b>Bin dabei! ▲1</div>
+ </div></div><div class="sub" id="u3"></div></div>
+
+<!-- 4 coach -->
+<div class="sc" id="s4"><div class="cap" id="c4"></div>
+ <div class="phone"><div class="notch"></div><div class="app"><div class="ahead">Coach<small>Genug Upvotes – bitte ansehen</small></div>
+  <div class="card" style="top:220px"><span class="pill">🔥 5 Upvotes · 3 Kommentare</span><div style="height:20px"></div><div class="thumb" style="float:none;width:100%;height:190px;margin:0 0 18px"></div>
+   <div class="ttl">Pass-Dreieck mit Abschluss</div><div class="btn" id="adopt">Ins Training aufnehmen</div></div>
+  <div class="tap" id="tap4"></div>
+  <div class="session" id="sess" style="top:770px;opacity:0"><h5>📅 Training Samstag, 10 Uhr</h5><p>✅ Aufwärmen</p><p>✅ Pass-Dreieck mit Abschluss</p><p>✅ Abschlussspiel</p></div>
+ </div></div><div class="sub" id="u4"></div></div>
+
+<!-- 5 end -->
+<div class="sc" id="s5"><div class="logo" id="lg">▶</div><div class="brand">Hear Me Coach</div><div class="claim" id="claim"></div>
+ <div class="url">j3sk0.github.io/hear-me-coach</div><div class="free">Kostenlos · ohne E-Mail · für jede Sportart</div>
+ <div class="steps" id="steps"><span>1 Teilen</span><span>2 Upvoten</span><span>3 Trainieren</span></div></div>
+
+<script>
+const P = new URLSearchParams(location.search);
+const DUR = (P.get('dur') || '4.5,5.5,4,5.5,5,4.5').split(',').map(Number);
+const T = JSON.parse(decodeURIComponent(P.get('txt') || '%7B%7D'));
+const txt = (k, d) => T[k] ?? d;
+const $ = id => document.getElementById(id), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ez = x => x * x * (3 - 2 * x);
+const pop = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 + 0.25 * Math.sin(x * Math.PI) * (1 - x) * 2 - 0 * x;
+$('c0').innerHTML = txt('c0', 'Sonntag. Sofa. <em>Scrollen.</em>');
+$('c1').innerHTML = txt('c1', 'Dem Coach schicken?');
+$('c2').innerHTML = txt('c2', 'Teil’s mit dem <em>ganzen Team.</em>');
+$('c3').innerHTML = txt('c3', 'Die Mannschaft <em>ist dabei.</em>');
+$('c4').innerHTML = txt('c4', 'Der Coach sieht: <em>Das will das Team.</em>');
+$('claim').innerHTML = txt('claim', 'Kein Schämen.<br>Einfach teilen.');
+const U = {u0:txt('u0', ''), u2:txt('u2', 'Statt Privatnachricht: ab in den Pool.'), u3:txt('u3', 'Upvotes und Kommentare statt Augenrollen.'), u4:txt('u4', '')};
+Object.entries(U).forEach(([k, v]) => $(k).textContent = v);
+const TYPE = txt('type', 'Hey Coach, schau mal, die Übung könnten wir doch auch mal …');
+const THINK = txt('think', 'Denkt der jetzt, ich will ihm sein Training erklären?');
+const starts = DUR.reduce((a, d, i) => (a.push(i ? a[i - 1] + DUR[i - 1] : 0), a), []);
+window.TOTAL = DUR.reduce((a, b) => a + b, 0);
+window.setT = t => {
+  let i = 0; while (i < DUR.length - 1 && t >= starts[i + 1]) i++;
+  const l = t - starts[i], d = DUR[i], f = 0.3;
+  document.querySelectorAll('.sc').forEach((s, k) => s.style.opacity = k === i ? (i === 0 ? 1 : cl(l / f)) * (i === DUR.length - 1 ? 1 : cl((d - l) / f)) : 0);
+  const capIn = (id, delay = 0.1) => { const c = $(id); const x = ez(cl((l - delay) / 0.45)); c.style.opacity = x; c.style.transform = `translateY(${(1 - x) * 40}px)`; };
+  if (i === 0) { capIn('c0');
+    const s = d - 1.6, p = ez(cl(l / s));                    // scroll through three tiles, stop at the drill
+    $('feed').style.transform = `translateY(${-3 * 1060 * p}px)`;
+    $('ball').style.transform = `translate(${220 * ez(cl((l - s) / 1.2))}px, ${-120 * Math.sin(Math.PI * cl((l - s) / 1.2))}px)`;
+    const h = cl((l - s - 0.4) / 0.7); $('heart').style.opacity = h > 0 && h < 1 ? 1 - h * h : 0; $('heart').style.transform = `translate(-50%,-50%) scale(${h > 0 ? 0.6 + 0.7 * ez(cl(h * 2)) : 0})`;
+    $('c0').innerHTML = l > s - 0.2 ? txt('c0b', 'Und dann: <em>die</em> Übung. 🔥') : txt('c0', 'Sonntag. Sofa. <em>Scrollen.</em>');
+  }
+  if (i === 1) { capIn('c1');
+    const typeEnd = d * 0.45, n = Math.floor(TYPE.length * cl((l - 0.4) / (typeEnd - 0.4)));
+    const del = cl((l - typeEnd - 0.9) / 0.8), shown = l < typeEnd + 0.9 ? n : Math.floor(TYPE.length * (1 - del));
+    { const v = TYPE.slice(0, shown); $('typed').textContent = v.length > 30 ? '…' + v.slice(-29) : v; }
+    $('caret').style.opacity = (Math.floor(t * 2.5) % 2) ? 1 : 0.15;
+    const th = ez(cl((l - typeEnd + 0.1) / 0.5)); $('think').style.opacity = th; $('think').style.transform = `scale(${0.9 + 0.1 * th})`; $('ttxt').textContent = THINK;
+  }
+  if (i === 2) { capIn('c2'); capIn('u2', 1.6);
+    const sh = ez(cl((l - 0.4) / 0.5)); $('sheet').style.transform = `translateY(${(1 - sh) * 560}px)`; $('dim').style.opacity = sh;
+    const tp = cl((l - 1.6) / 0.6); const hm = $('hm').getBoundingClientRect(), ph = document.querySelector('#s2 .phone').getBoundingClientRect();
+    $('tap2').style.left = (hm.left - ph.left + hm.width / 2) + 'px'; $('tap2').style.top = (hm.top - ph.top + 55) + 'px';
+    $('tap2').style.opacity = tp > 0 && tp < 1 ? 1 - tp : 0; $('tap2').style.transform = `translate(-50%,-50%) scale(${0.5 + tp})`;
+    $('hm').style.transform = `scale(${1 + 0.15 * Math.sin(Math.PI * tp)})`;
+  }
+  if (i === 3) { capIn('c3'); capIn('u3', 2.4);
+    const n = Math.min(5, Math.floor(cl((l - 0.5) / 2.0) * 5.999)); $('upv').textContent = '▲ ' + n; $('upv').className = 'up' + (n ? ' on' : '');
+    $('bar3').style.width = Math.min(100, n / 3 * 100) + '%';
+    ['a1', 'a2', 'a3', 'a4'].forEach((a, k) => { const x = cl((l - 0.6 - k * 0.4) / 0.25); $(a).style.opacity = x; $(a).style.transform = `scale(${0.5 + 0.5 * x})`; });
+    ['m1', 'm2', 'm3'].forEach((m, k) => { const x = ez(cl((l - 2.2 - k * 0.5) / 0.4)); $(m).style.opacity = x; $(m).style.transform = `translateX(${(1 - x) * 80}px)`; });
+  }
+  if (i === 4) { capIn('c4');
+    const tp = cl((l - 1.4) / 0.6), ad = $('adopt').getBoundingClientRect(), ph = document.querySelector('#s4 .phone').getBoundingClientRect();
+    $('tap4').style.left = (ad.left - ph.left + ad.width / 2) + 'px'; $('tap4').style.top = (ad.top - ph.top + ad.height / 2) + 'px';
+    $('tap4').style.opacity = tp > 0 && tp < 1 ? 1 - tp : 0; $('tap4').style.transform = `translate(-50%,-50%) scale(${0.5 + tp})`;
+    $('adopt').textContent = l > 1.6 ? '✅ Im Training' : 'Ins Training aufnehmen'; $('adopt').style.background = l > 1.6 ? '#0b4d33' : '#ff5a3c';
+    const se = ez(cl((l - 2.0) / 0.5)); $('sess').style.opacity = se; $('sess').style.transform = `translateY(${(1 - se) * 60}px)`;
+  }
+  if (i === 5) {
+    const lg = cl(l / 0.6); $('lg').style.transform = `scale(${lg < 1 ? 0.6 + 0.5 * ez(lg) - 0.1 * Math.sin(Math.PI * lg) : 1})`;
+    capIn('claim', 0.4); capIn('steps', 1.0);
+  }
+};
+setT(0);
+</script></body></html>
