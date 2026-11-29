@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.21.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.21.1)
 
 ## Links zum Verteilen
 
@@ -90,7 +90,7 @@ Die Videos entstehen aus `marketing/story.html` (Szenen und Texte), `marketing/r
 - Trainingsplan: Notiz-Abschnitte ohne Video (`session_item.post_id` ist jetzt leer erlaubt).
 
 ## Neu in 1.21.0: Verein und Vorstand
-- Tabellen `club` und `club_board`; Vorstand meldet sich mit eigenem Token an (Startseite → „Verein (Vorstand)“), weitere Vorstandsmitglieder treten mit dem Vorstands-Code bei.
+- Tabellen `club` und `club_board`; Vorstand meldet sich mit eigenem Token an (Team-Reiter ganz unten „Verein (Vorstand)“, oder die App-Adresse mit ?verein), weitere Vorstandsmitglieder treten mit dem Vorstands-Code bei.
 - Der Vorstand nimmt Mannschaften per Coach-Code auf, sieht Mitglieder, Rollen und Zahlen, ernennt Coaches (`club_set_role`) und sieht die heißesten Videos (Woche, Monat, Immer, Kategorie).
 - Coaches bleiben in ihrer Mannschaft; nur der Vorstand ändert Rollen oder entfernt eine Mannschaft.
 - Entdecken: Vereinspool (`club_pool`) mit Mannschaftsnamen; Mannschaften können das Teilen im Verein ausschalten (`team.share_club`).
