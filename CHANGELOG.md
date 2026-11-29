@@ -2,6 +2,13 @@
 
 Neueste Version zuerst. Derselbe Text steht in der App unter „Team → Versionsverlauf“.
 
+## 1.16.0 (29.11.2026): Mehrere Mannschaften
+
+- Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.
+- „+ Weitere Mannschaft“: mit Einladungs-Code beitreten, neue Mannschaft anlegen oder mit dem Zugangscode einer anderen Mannschaft anmelden.
+- Beim Teilen wählst du, in welche Mannschaft das Video kommt.
+- Öffnest du eine Einladung, während du schon angemeldet bist, kannst du zusätzlich beitreten.
+
 ## 1.15.0 (29.11.2026): Besser auf dem iPhone
 
 - Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.

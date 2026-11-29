@@ -1,4 +1,4 @@
-# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.14.0)
+# Hear Me Coach: aktueller Stand (28.11.2026, Version 1.16.0)
 
 ## Links zum Verteilen
 
@@ -53,8 +53,8 @@ Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supaba
 
 ## Grenzen, die man kennen sollte
 
-- **Eine Mannschaft pro Gerät.** Wer in zwei Vereinen ist, muss sich ab- und mit dem anderen Zugangscode anmelden. Mehrere Profile sind geplant.
-- **iPhone:** Teilen direkt aus TikTok/Instagram geht erst mit der nativen App oder dem Kurzbefehl. Sonst: Link kopieren, „+ Link teilen“, einfügen.
+- **Mehrere Mannschaften** gehen jetzt: oben auf den Mannschaftsnamen tippen → wechseln oder „+ Weitere Mannschaft“. Jede Mannschaft hat ihren eigenen Zugangscode.
+- **iPhone:** Apple lässt Web-Apps nicht ins Teilen-Menü. Lösung: Kurzbefehl „Hear Me Coach“ (Reiter Team, oben, bis er eingerichtet ist) oder später die native App. Auf Android erscheint Hear Me Coach direkt im Teilen-Menü.
 - **Zugangscode merken:** Wer ihn verliert und den Browser-Speicher löscht, kommt nicht mehr in sein Profil. Der Coach kann aber ein neues Mitglied zusammenführen.
 - **Kostenloser Supabase-Tarif:** 500 MB Datenbank. Da nur Links und Texte gespeichert werden, reicht das für Freunde und etliche Vereine weit.
 
@@ -68,7 +68,6 @@ Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supaba
 
 ## Noch nicht gebaut
 
-- Mehrere Mannschaften pro Gerät mit Umschalter und Mannschaftswahl beim Teilen
 - Anleitungsschritt „App auf den Startbildschirm“ (Android / iPhone)
 - Native App (Expo): wartet auf Expo-, Apple- und Google-Konten
 - Weiterleitung für den Domain-Umzug

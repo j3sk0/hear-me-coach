@@ -5,9 +5,14 @@ Writes the block between the @@CONTENT markers in app/index.html and the Markdow
 Usage: python3 tools/build_content.py   (run from the repo root)"""
 import json, re, pathlib
 
-VERSION = "1.15.0"
+VERSION = "1.16.0"
 
 CHANGELOG = [
+ {"v":"1.16.0","date":"29.11.2026","title":"Mehrere Mannschaften","items":[
+   "Du kannst jetzt in mehreren Mannschaften sein, als Coach oder Spieler, und schnell wechseln: Tippe oben auf den Mannschaftsnamen.",
+   "„+ Weitere Mannschaft“: mit Einladungs-Code beitreten, neue Mannschaft anlegen oder mit dem Zugangscode einer anderen Mannschaft anmelden.",
+   "Beim Teilen wählst du, in welche Mannschaft das Video kommt.",
+   "Öffnest du eine Einladung, während du schon angemeldet bist, kannst du zusätzlich beitreten."]},
  {"v":"1.15.0","date":"29.11.2026","title":"Besser auf dem iPhone","items":[
    "Die Zustimmung beim ersten Start wird auf dem iPhone jetzt sauber dargestellt.",
    "iPhone: Der Kurzbefehl „Hear Me Coach“ steht jetzt oben im Reiter „Team“, bis er eingerichtet ist. Damit teilst du direkt aus Instagram und TikTok, ohne Kopieren."]},
