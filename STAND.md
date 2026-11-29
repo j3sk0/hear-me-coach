@@ -41,7 +41,7 @@ Eine einzelne Web-App (`docs/index.html`, GitHub Pages) spricht mit einer Supaba
 
 | | Punkt | Status |
 |---|---|---|
-| ⚠️ | Impressum und Datenschutzerklärung ausgefüllt. **Im Impressum muss der volle Nachname stehen**, „Julien B.“ reicht nach § 5 DDG nicht. | Nachname nachtragen |
+| ✅ | Impressum und Datenschutzerklärung ausgefüllt | erledigt |
 | ❗ | **Administrator-Passwort anlegen** (Code steht in Supabase → Table Editor → `admin_setup`) | offen |
 | ❗ | **Supabase-Auftragsverarbeitung (DPA)** im Dashboard abschließen | offen |
 | ✅ | Datenbank-Wachhalter (GitHub Action alle 3 Tage) | läuft, am 28.11. getestet |
